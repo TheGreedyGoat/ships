@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DefaultCannonStats
   m_EditorClassIdentifier: Assembly-CSharp::CannonStats
   CannonBall: {fileID: 5285272931615804240, guid: 3be9a87baa6bc074d9ff98b71256e209, type: 3}
-  FireForce: 30
+  CannonBallSpeed: 20
   ReloadTimeSeconds: 5
   ElevationLimitDeg: 20
   TraversalLimitDeg: 20

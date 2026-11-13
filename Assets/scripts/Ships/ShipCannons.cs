@@ -1,18 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Transactions;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem.XR.Haptics;
-using UnityEngine.PlayerLoop;
 
 public class ShipCannons : MonoBehaviour
 {
     [SerializeField]
     Cannon[] cannons;
 
-    private float currentCannonPitchLocal = 0;
+    private Vector2[] currentLocalCannonAngles;
 
     Quaternion[] defaultCannonRotations;
 
@@ -53,33 +49,29 @@ public class ShipCannons : MonoBehaviour
     public Cannon[] Cannons => cannons;
     Rigidbody cannonBallPrefab => Stats.CannonBall;
     public int CannonsPerBroadSide => CannonColumns * CannonDecks;
-    public float CurrentCannonPitch => currentCannonPitchLocal;
-
     public float[] ReloadTimes => reloadTimes;
 
-    Vector3 CannonEulers
+    public float GetCannonPitchLocal(int side)
     {
-        get
+        if (currentLocalCannonAngles == null)
+            return 0;
+        return currentLocalCannonAngles[side].x;
+    }
+
+    public float GetCannonYawLocal(int side)
+    {
+        if (currentLocalCannonAngles == null)
+            return 0;
+        return currentLocalCannonAngles[side].y;
+    }
+
+    public Vector3 GetCannonWorldEulers(int side)
+    {
+        if (cannons.Length == 0)
         {
-            if (cannons.Length == 0)
-            {
-                return Vector3.zero;
-            }
-            else
-            {
-                return cannons[0].transform.eulerAngles;
-            }
+            return Vector3.zero;
         }
-        set
-        {
-            for (int s = 0; s < 2; s++)
-            {
-                for (int d = 0; d < CannonDecks; d++)
-                {
-                    for (int c = 0; c < CannonColumns; c++) { }
-                }
-            }
-        }
+        return cannons[Index(side, 0, 0)].transform.eulerAngles;
     }
 
     bool IsReloading(int broadSide)
@@ -176,6 +168,13 @@ public class ShipCannons : MonoBehaviour
                     .GetComponent<Cannon>();
             }
         }
+
+        currentLocalCannonAngles = new Vector2[2]
+        {
+            Vector2.zero,
+            Vector2.zero,
+        };
+        ResetCannonRotations();
     }
 
     //
@@ -215,49 +214,85 @@ public class ShipCannons : MonoBehaviour
     //TODO: Move this to PlayerCannons
     public void PlayerAim(int side, float deltaP)
     {
-        SetLocalCannonRotation(
+        SetCannonRotationRelativeToShip(
             side,
-            currentCannonPitchLocal + deltaP,
+            GetCannonPitchLocal(side) + deltaP,
             cam.CurrentYaw
         );
     }
 
-    public void SetLocalCannonRotation(
-        int side,
+    /// <summary>
+    /// Rotatates the cannons to the passed angles relative to the ship, limited by the corresponding limits
+    ///
+    /// Returns the differenced between requested and clamped pitch and yaw as a V2 (pitch, yaw)
+    /// </summary>
+    /// <param name="broadSide"></param>
+    /// <param name="desiredPitchDeg"></param>
+    /// <param name="desiredYawDeg"></param>
+    public Vector2 SetCannonRotationRelativeToShip(
+        int broadSide,
         float desiredPitchDeg,
         float desiredYawDeg
     )
     {
-        currentCannonPitchLocal = Mathf.Clamp(
+        float pitchDeg = Mathf.Clamp(
             desiredPitchDeg,
             -Stats.ElevationLimitDeg,
             Stats.ElevationLimitDeg
         );
-        float shipRoll = Ship.transform.eulerAngles.z;
 
-        float shipYaw = Ship.transform.eulerAngles.y;
-        float sideStraightYaw = shipYaw + (side == 0 ? 180f : 0f);
-        float yawDelta = Mathf.DeltaAngle(sideStraightYaw, desiredYawDeg - 90f);
-        float clampedDelta = Mathf.Clamp(
-            yawDelta,
+        float shipYawDeg = Ship.transform.eulerAngles.y;
+        float sideStraightYawDeg = shipYawDeg + (broadSide == 0 ? 180f : 0f);
+
+        // Convert the ship-relative aim angle to the cannon's world yaw.
+        float desiredWorldYawDeg = shipYawDeg + desiredYawDeg - 90f;
+
+        float requestedTraversalDeg = Mathf.DeltaAngle(
+            sideStraightYawDeg,
+            desiredWorldYawDeg
+        );
+        float appliedTraversalDeg = Mathf.Clamp(
+            requestedTraversalDeg,
             -Stats.TraversalLimitDeg,
             Stats.TraversalLimitDeg
         );
 
-        Quaternion rot = Quaternion.Euler(
+        float yawDeg = sideStraightYawDeg + appliedTraversalDeg;
+        Quaternion rotation = Quaternion.Euler(
             0f,
-            sideStraightYaw + clampedDelta,
-            shipRoll + currentCannonPitchLocal
+            yawDeg,
+            Ship.transform.eulerAngles.z + pitchDeg
         );
 
-        for (int d = 0; d < CannonDecks; d++)
+        currentLocalCannonAngles[broadSide] = new(pitchDeg, yawDeg);
+
+        for (int deck = 0; deck < CannonDecks; deck++)
         {
-            for (int c = 0; c < CannonColumns; c++)
+            for (int column = 0; column < CannonColumns; column++)
             {
-                var cannon = cannons[Index(side, d, c)];
-                cannon.transform.rotation = rot;
+                cannons[Index(broadSide, deck, column)].transform.rotation =
+                    rotation;
             }
         }
+
+        return new(
+            desiredPitchDeg - pitchDeg,
+            requestedTraversalDeg - appliedTraversalDeg
+        );
+    }
+
+    public Vector2 AimInWorldDirection(int side, Vector3 worldDirection)
+    {
+        Vector3 shipSpaceDirection = transform.InverseTransformDirection(
+            worldDirection
+        );
+
+        float x = shipSpaceDirection.x;
+        float z = shipSpaceDirection.z;
+        float yaw = Mathf.Atan2(x, z) * Mathf.Rad2Deg;
+        float hLength = new Vector2(x, z).magnitude;
+        float pitch = Mathf.Atan2(shipSpaceDirection.y, hLength);
+        return SetCannonRotationRelativeToShip(side, pitch, yaw);
     }
 
     public void ResetCannonRotations()
@@ -272,6 +307,9 @@ public class ShipCannons : MonoBehaviour
                     defaultCannonRotations[1];
             }
         }
+
+        currentLocalCannonAngles[0] = Vector2.zero;
+        currentLocalCannonAngles[1] = Vector2.zero;
     }
 
     public Vector3[] GetShotPrediction(int side, float heightLimit = -5)
@@ -318,6 +356,7 @@ public class ShipCannons : MonoBehaviour
 
     public void Fire(int side)
     {
+        print("FIIIRE!!");
         if (side != 0 && side != 1)
         {
             Debug.LogWarning(

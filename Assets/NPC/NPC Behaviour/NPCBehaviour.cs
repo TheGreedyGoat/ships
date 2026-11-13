@@ -47,11 +47,6 @@ public abstract class NPCBehaviour : MonoBehaviour
     void Update()
     {
         state = UpdateState();
-        Debug.DrawLine(
-            transform.position,
-            transform.position + DesiredHeading,
-            Color.antiqueWhite
-        );
     }
 
     protected Vector3 InterpolateByRangeDeviation(

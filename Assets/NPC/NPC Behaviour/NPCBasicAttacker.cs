@@ -16,6 +16,10 @@ class BasicAttacker : NPCBehaviour
             {
                 velocity = tBody.linearVelocity;
             }
+            print(transform);
+            print(target);
+            print(velocity);
+            print($"stats {Ship.CannonStats}");
             return PreAim.PredictPreaimPosition(
                 transform,
                 target,
@@ -26,10 +30,26 @@ class BasicAttacker : NPCBehaviour
         }
     }
 
+    Vector3 TargetVelocity
+    {
+        get
+        {
+            var tBody = target.GetComponent<Rigidbody>();
+            Vector3 velocity = Vector3.zero;
+            if (tBody != null)
+            {
+                velocity = tBody.linearVelocity;
+            }
+
+            return velocity;
+        }
+    }
+
     float AimTargetDistance => Vector3.Distance(AimTarget, transform.position);
 
     protected override BehaviourState UpdateState()
     {
+        // return OnPerpareFire();
         BehaviourState nextState = state switch
         {
             BehaviourState.ApproachDistance => OnApproach(),
@@ -39,7 +59,7 @@ class BasicAttacker : NPCBehaviour
 
         if (nextState != state)
         {
-            Debug.Break();
+            // Debug.Break();
         }
         return nextState;
     }
@@ -55,14 +75,14 @@ class BasicAttacker : NPCBehaviour
 
     BehaviourState OnPerpareFire()
     {
-        print("In Range. Preparing fire");
+        // print("In Range. Preparing fire");
         if (AimTargetDistance > Ship.Data.MaxFireRange * 2)
         {
             print("Got out ouf range, need to approach again");
             return BehaviourState.ApproachDistance;
         }
         var aimTarget = AimTarget;
-        CannonController.AimAndFire(aimTarget);
+        CannonController.AimAndFire(aimTarget, TargetVelocity);
         desiredHeading = GetHeadingForClosestBroadSide(aimTarget);
         //todo check fire
         return BehaviourState.PrepareToFire;

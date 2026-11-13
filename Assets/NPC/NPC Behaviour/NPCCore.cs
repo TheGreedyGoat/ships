@@ -100,18 +100,16 @@ public class NPCCore : MonoBehaviour
     {
         if (target == null || target.GetComponent<Rigidbody>() == null)
             return;
-        print($"Target: {target}");
-        print($"CannonStats: {ship.CannonStats}");
-        Debug.DrawLine(
-            transform.position,
-            PreAim.PredictPreaimPosition(
-                transform,
-                target,
-                target.GetComponent<Rigidbody>().linearVelocity,
-                ship.CannonStats.CannonBallSpeed,
-                5
-            ),
-            Color.green
-        );
+        // Debug.DrawLine(
+        //     transform.position,
+        //     PreAim.PredictPreaimPosition(
+        //         transform,
+        //         target,
+        //         target.GetComponent<Rigidbody>().linearVelocity,
+        //         ship.CannonStats.CannonBallSpeed,
+        //         5
+        //     ),
+        //     Color.green
+        // );
     }
 }

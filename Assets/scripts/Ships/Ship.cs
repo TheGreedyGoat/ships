@@ -88,7 +88,7 @@ public class Ship : MonoBehaviour
         float longestDistance = 0;
         for (; currentAngle <= angleLimit; currentAngle += angleStep)
         {
-            cannons.SetLocalCannonRotation(0, currentAngle, 0);
+            cannons.SetCannonRotationRelativeToShip(0, currentAngle, 0);
             longestDistance = Mathf.Max(
                 cannons.GetDistancePrediction(0, 0),
                 longestDistance

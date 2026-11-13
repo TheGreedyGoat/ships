@@ -197,7 +197,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
             ? maxPitchAngleDegFP
             : maxPitchAngleDeg3rd;
         float desiredPitch = IsFirstPerson
-            ? -player.Cannons.CurrentCannonPitch
+            ? -player.Cannons.GetCannonPitchLocal(FacedBroadSide)
             : CurrentPitch + delta * pitchRotationSpeed * Time.deltaTime;
 
         float newPitch = Mathf.Clamp(
