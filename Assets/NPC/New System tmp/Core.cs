@@ -6,16 +6,26 @@ public class Core : MonoBehaviour
 
     Ship ship => GetComponent<Ship>();
 
-    Behaviour2 Behaviour => GetComponent<Behaviour2>();
+    Behaviour2 Behaviour;
 
     public NPCHealthBar HealthBar;
+
+    NPCCannons CannonController;
+    ShipMovement movement;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public void Setup<BehaviourType>()
-        where BehaviourType : NPCBehaviour
+        where BehaviourType : Behaviour2
     {
+        Behaviour = gameObject.AddComponent<BehaviourType>();
+        movement = GetComponent<ShipMovement>();
         gameObject.AddComponent<BehaviourType>();
+        if (CannonController == null)
+        {
+            GetComponentInChildren<ShipCannons>()
+                .gameObject.AddComponent<NPCCannons>();
+        }
 
         HealthBar = Instantiate(
             GlobalValues.Instance.healthbarAsset,

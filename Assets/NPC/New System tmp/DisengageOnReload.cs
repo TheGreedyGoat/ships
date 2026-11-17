@@ -17,16 +17,20 @@ public class AttackAndDisengage : Behaviour2
     [HideInInspector]
     DisengageState disengage;
 
-    [SerializeField]
     private float maxAttackDistance;
 
-    [SerializeField]
     protected IDamagable target;
 
     public IDamagable Target => target;
 
     public override void InitializeStates()
     {
+        if (target == null)
+        {
+            target = Player.Instance.Ship;
+        }
+        maxAttackDistance = Ship.Data.MaxFireRange;
+
         approach = new(
             target,
             transform,
@@ -34,12 +38,26 @@ public class AttackAndDisengage : Behaviour2
             ApproachState.ApproachType.AimPoint
         );
         prepare = new(target, transform, maxAttackDistance);
-        disengage = new();
+        disengage = new(target, transform);
 
         approach.onInRange = prepare;
         prepare.onFired = disengage;
         prepare.onOutOfRange = approach;
 
+        disengage.onDistanceReached = approach;
+
         CurrentState = approach;
+    }
+
+    public override void Update()
+    {
+        base.Update();
+        if (
+            CurrentState is DisengageState && cannons.IsReloading(0)
+            || cannons.IsReloading(1)
+        )
+        {
+            CurrentState = approach;
+        }
     }
 }

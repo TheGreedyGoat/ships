@@ -14,7 +14,7 @@ namespace StatePattern
             get => currentState;
             set
             {
-                currentState.ExitState();
+                currentState?.ExitState();
                 currentState = value;
                 currentState.Enterstate(this);
             }

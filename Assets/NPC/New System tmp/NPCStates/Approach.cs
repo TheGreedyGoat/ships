@@ -1,5 +1,6 @@
 using StatePattern;
 using UnityEngine;
+using UnityEngine.InputSystem.Interactions;
 
 public class ApproachState : NPCState
 {
@@ -26,8 +27,8 @@ public class ApproachState : NPCState
     )
     {
         Target = target;
+        this.self = self;
         this.desiredDistance = desiredDistance;
-        this.onInRange = onInRange;
         this.approachType = approachType;
     }
 
@@ -35,6 +36,7 @@ public class ApproachState : NPCState
 
     public override void UpdateState()
     {
+        Debug.Log(desiredDistance);
         var targetTransform = Target.GetTransform();
         if (
             Vector3.Distance(self.position, targetTransform.position)

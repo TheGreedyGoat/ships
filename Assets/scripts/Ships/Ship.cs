@@ -2,7 +2,7 @@ using JetBrains.Annotations;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class Ship : MonoBehaviour
+public class Ship : MonoBehaviour, IDamagable
 {
     [SerializeField]
     public ShipStatBlock stats;
@@ -24,6 +24,8 @@ public class Ship : MonoBehaviour
         get => isBaked;
     }
 
+    private Rigidbody body;
+
     void Start()
     {
         Unbake();
@@ -44,6 +46,7 @@ public class Ship : MonoBehaviour
             WaveField.Instance.GetHeight(transform.position),
             transform.position.z
         );
+        body = GetComponent<Rigidbody>();
     }
 
     public void SetPlayer()
@@ -60,8 +63,8 @@ public class Ship : MonoBehaviour
             );
             return;
         }
-        var core = gameObject.AddComponent<NPCCore>();
-        core.Setup<BasicAttacker>();
+        var core = gameObject.AddComponent<Core>();
+        core.Setup<AttackAndDisengage>();
     }
 
     public void Bake()
@@ -145,5 +148,26 @@ public class Ship : MonoBehaviour
             transform.position - transform.right * Data.MaxFireRange,
             1
         );
+    }
+
+    //
+    // #### ########     ###    ##     ##    ###     ######      ###    ########  ##       ########
+    //  ##  ##     ##   ## ##   ###   ###   ## ##   ##    ##    ## ##   ##     ## ##       ##
+    //  ##  ##     ##  ##   ##  #### ####  ##   ##  ##         ##   ##  ##     ## ##       ##
+    //  ##  ##     ## ##     ## ## ### ## ##     ## ##   #### ##     ## ########  ##       ######
+    //  ##  ##     ## ######### ##     ## ######### ##    ##  ######### ##     ## ##       ##
+    //  ##  ##     ## ##     ## ##     ## ##     ## ##    ##  ##     ## ##     ## ##       ##
+    // #### ########  ##     ## ##     ## ##     ##  ######   ##     ## ########  ######## ########
+    //
+
+    public Vector3 GetVelocity() => body.linearVelocity;
+
+    public Vector3 GetPosition() => transform.position;
+
+    public Transform GetTransform() => transform;
+
+    public void TakeDamage(float amount)
+    {
+        Condition.TakeDamage(amount);
     }
 }

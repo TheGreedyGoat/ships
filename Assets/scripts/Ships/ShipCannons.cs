@@ -74,7 +74,7 @@ public class ShipCannons : MonoBehaviour
         return cannons[Index(side, 0, 0)].transform.eulerAngles;
     }
 
-    bool IsReloading(int broadSide)
+    public bool IsReloading(int broadSide)
     {
         if (broadSide < 0 || broadSide > 1)
         {

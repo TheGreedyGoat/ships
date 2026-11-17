@@ -12,7 +12,12 @@ public abstract class Behaviour2 : MonoContext<NPCState>
         PrepareToFire,
     }
 
+    protected Ship ship;
+    public Ship Ship => ship;
+
     protected NPCCannons cannonController;
+    protected ShipCannons cannons => cannonController.Cannons;
+    public NPCCannons CannonController => cannonController;
 
     float maxYawSpeed = 20;
 
@@ -25,11 +30,6 @@ public abstract class Behaviour2 : MonoContext<NPCState>
     Sail sail;
 
     Rigidbody body;
-    protected Ship ship;
-
-    public Ship Ship => ship;
-
-    public NPCCannons CannonController => cannonController;
 
     public Vector3 DesiredHeading = Vector3.forward;
 

@@ -13,7 +13,7 @@ public class CannonBall : MonoBehaviour
 
         if (lifeTime >= 10 || transform.position.y < -5)
         {
-            Destroy(gameObject);
+            ObjectDestroyer.Destroy(gameObject);
         }
     }
 
@@ -21,9 +21,9 @@ public class CannonBall : MonoBehaviour
     {
         if (other.isTrigger)
             return;
-        if (other.TryGetComponent(out Ship ship))
+        if (other.TryGetComponent(out IDamagable damagable))
         {
-            ship.Condition.TakeDamage(1);
+            damagable.TakeDamage(1);
         }
 
         ObjectDestroyer.Destroy(gameObject);
