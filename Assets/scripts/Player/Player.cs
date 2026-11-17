@@ -8,11 +8,11 @@ using UnityEngine.InputSystem;
 
 class Player : MonoSingleton<Player>
 {
+    [SerializeField]
     private Ship ship;
     private ShipMovement _movement => Ship.GetComponent<ShipMovement>();
-    private Sail _sail => Ship.gameObject.GetComponentInChildren<Sail>();
-    private ShipCannons _cannons =>
-        Ship.gameObject.GetComponentInChildren<ShipCannons>();
+    private Sail _sail => Ship.GetComponentInChildren<Sail>();
+    private ShipCannons _cannons => Ship.GetComponentInChildren<ShipCannons>();
 
     private CameraMovement _cam => CameraMovement.Instance;
 
@@ -32,7 +32,7 @@ class Player : MonoSingleton<Player>
     public Ship Ship
     {
         get => ship;
-        private set => ship = value;
+        private set { ship = value; }
     }
 
     public ShipMovement Movement => _movement;
@@ -46,6 +46,7 @@ class Player : MonoSingleton<Player>
     void Start()
     {
         SubscribeActions();
+        // SetPlayerShip(ship);
     }
 
     public static void Clear()
@@ -61,7 +62,7 @@ class Player : MonoSingleton<Player>
 
     public void SetPlayerShip(Ship ship)
     {
-        var npc = ship.GetComponent<NPCCore>();
+        var npc = ship.GetComponent<Core>();
         if (npc != null)
         {
             npc.UnassignNPC();
@@ -81,8 +82,6 @@ class Player : MonoSingleton<Player>
     // ##    ## ##     ## ##   ###    ##    ##    ##  ##     ## ##       ##    ##
     //  ######   #######  ##    ##    ##    ##     ##  #######  ########  ######
     //
-
-    bool invertAxisY = true;
 
     enum InputMode
     {

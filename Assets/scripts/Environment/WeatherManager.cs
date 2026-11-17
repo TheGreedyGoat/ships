@@ -22,8 +22,6 @@ public class WeatherManager : MonoSingleton<WeatherManager>
     [SerializeField]
     bool constantWind = false;
 
-    private float t = 0;
-
     private float currentAngle = 0;
     private float currentStrength = 3;
 

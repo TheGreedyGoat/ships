@@ -36,7 +36,6 @@ public class ApproachState : NPCState
 
     public override void UpdateState()
     {
-        Debug.Log(desiredDistance);
         var targetTransform = Target.GetTransform();
         if (
             Vector3.Distance(self.position, targetTransform.position)

@@ -3,33 +3,34 @@ using Unity.Jobs;
 using UnityEditor;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
+
 public class WaveFunctionManager : MonoBehaviour
 {
     private static WaveFunctionManager _instance;
     public static WaveFunctionManager instance
     {
-        get
-        {
-            return _instance;
-        }
+        get { return _instance; }
     }
+
     [SerializeField]
     WaveFunction[] functions;
-
 
     [SerializeField]
     [Range(0, 1)]
     float spacing = 0.5f;
+
     [SerializeField]
     [Range(0, 5)]
     float amplitude;
 
     [SerializeField]
     bool debugDraw = false;
+
     void Awake()
     {
         _instance = this;
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,14 +50,8 @@ public class WaveFunctionManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
     public Vector3 GetWaveOffset(Vector3 point)
     {
-
-
         Vector3 offset = Vector3.zero;
 
         foreach (WaveFunction f in functions)

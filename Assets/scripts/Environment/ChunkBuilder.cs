@@ -18,7 +18,7 @@ public class ChunkBuilder : MonoSingleton<ChunkBuilder>
 
     Mesh chunkMesh;
 
-    void Awake()
+    protected override void Awake()
     {
         List<Vector3> vertices = new();
         List<int> triangles = new();

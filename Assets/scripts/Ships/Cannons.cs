@@ -48,10 +48,6 @@ public class CannonGroup : MonoBehaviour
     Cannon[] cannons;
     float[] reloadCooldowns;
 
-    [Header("Gizmos")]
-    [SerializeField]
-    bool drawGizmos = true;
-
     public float reloadTime;
 
     int cannonDecks;
@@ -239,7 +235,6 @@ public class CannonGroup : MonoBehaviour
             * transform.right
             * cannonforce
             * sign;
-        int counter = 0;
         for (int i = 0; i < cannons.GetLength(1); i++)
         {
             // Vector3 cannonPosition = GetFirePosition(side, i);

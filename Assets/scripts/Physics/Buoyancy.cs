@@ -29,9 +29,10 @@ public class Buoyancy : MonoBehaviour
     {
         get => GetComponentsInChildren<Swimmer>();
     }
-    Transform swimmerParent;
 
     Rigidbody body;
+
+    bool isSinking;
 
     //
     //  ######  ########    ###    ########  ########
@@ -82,6 +83,11 @@ public class Buoyancy : MonoBehaviour
                 weights == null ? 1f / localPositions.Count : weights[i];
             swimmer.buoyancy = this;
         }
+    }
+
+    void Sink()
+    {
+        isSinking = true;
     }
 
     void FixedUpdate()

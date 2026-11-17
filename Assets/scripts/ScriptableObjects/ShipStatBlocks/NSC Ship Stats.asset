@@ -18,3 +18,4 @@ MonoBehaviour:
   acceleration: 1.9
   reloadTimeSeconds: 10
   MinPropulsionAngle: 0
+  MaxHP: 20

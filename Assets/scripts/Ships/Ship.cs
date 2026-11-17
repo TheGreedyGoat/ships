@@ -67,6 +67,15 @@ public class Ship : MonoBehaviour, IDamagable
         core.Setup<AttackAndDisengage>();
     }
 
+    public void RemoveNPC()
+    {
+        var npc = GetComponent<Core>();
+        if (npc != null)
+        {
+            npc.UnassignNPC();
+        }
+    }
+
     public void Bake()
     {
         if (isBaked)
@@ -109,15 +118,6 @@ public class Ship : MonoBehaviour, IDamagable
 
     public void Unbake()
     {
-        // for (int i = transform.childCount - 1; i >= 0; i--)
-        // {
-        //     var child = transform.GetChild(i).gameObject;
-
-        //     if (Application.isPlaying)
-        //         Destroy(child);
-        //     else
-        //         DestroyImmediate(child);
-        // }
         foreach (var comp in GetComponents<Component>())
         {
             if (

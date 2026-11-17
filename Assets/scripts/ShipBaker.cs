@@ -19,13 +19,6 @@ public class Shipbaker : MonoSingleton<Shipbaker>
     [SerializeField]
     GameObject CannonPrefab;
 
-    [Header("Values")]
-    [SerializeField]
-    int cannonDecks = 2;
-
-    [SerializeField]
-    int cannonColumns = 4;
-
     [SerializeField]
     float topCenterExtraScale = 0.1f;
 
@@ -46,6 +39,208 @@ public class Shipbaker : MonoSingleton<Shipbaker>
     [Header("PhysicsPresets")]
     [SerializeField, Range(0, 1)]
     float YawInertiaTensorFactor = 0.5f;
+
+    public void BakeShip(Ship ship)
+    {
+        var shipData = ship.Data;
+
+        SetupMesh(ship, shipData, out float lowestZ);
+        Vector3 shipDimensions = shipData.MeshDimensions;
+
+        SetupSwimmers(ship, shipDimensions, lowestZ);
+        SetupCannons(ship);
+        SetupSails(ship);
+        SetupRigidBody(ship);
+    }
+
+    List<Vector3> GetAllCannonSlotPositions(int cannonDecks, int cannonColumns)
+    {
+        List<Vector3> positions = new();
+        Vector3 dimensions = GetMeshDimensions(CannonDeckPrefabs[1].sharedMesh);
+        for (int c = 0; c < cannonColumns; c++)
+        {
+            for (int d = 0; d < cannonDecks; d++)
+            {
+                positions.Add(GetCannonSlotPosition(d, c, dimensions));
+            }
+        }
+
+        return positions;
+    }
+
+    /// <summary>
+    /// returns the positions for each cannon grouped by broadside (
+    ///  0 => Left
+    ///  1 => Right
+    /// )
+    ///  the cannon deck.
+    ///
+    ///   eg [0, 3, 0] would refer to the first cannon on the left side on the 4th cannondeck, counting bottom up, tail to front
+    ///
+    /// </summary>
+    /// <param name="cannonDecks"></param>
+    /// <param name="cannonColumns"></param>
+    /// <returns></returns>
+    Vector3[,,] CannonsByBroadSideAndDeck(int cannonDecks, int cannonColumns)
+    {
+        Vector3[,,] result = new Vector3[2, cannonDecks, cannonColumns];
+        Vector3 dim = GetMeshDimensions(CannonDeckPrefabs[1].sharedMesh);
+        Vector3 xOff = new(dim.x * 0.5f, 0, 0);
+        for (int c = 0; c < cannonColumns; c++)
+        {
+            for (int d = 0; d < cannonDecks; d++)
+            {
+                var slotPos = GetCannonSlotPosition(d, c, dim);
+                result[0, d, c] = slotPos - xOff;
+                result[1, d, c] = slotPos + xOff;
+            }
+        }
+        return result;
+    }
+
+    Vector3 GetCannonSlotPosition(int deck, int column, Vector3 dimensions)
+    {
+        return new(
+            0,
+            dimensions.y * (0.5f + deck),
+            dimensions.z * (0.5f + column)
+        );
+    }
+
+    Vector3 GetMeshDimensions(Mesh mesh)
+    {
+        return GetMeshDimensions(mesh, out float dump);
+    }
+
+    Vector3 GetMeshDimensions(Mesh mesh, out float lowestZ)
+    {
+        lowestZ = mesh.bounds.min.z;
+        return mesh.bounds.size;
+    }
+
+    private void SetupMesh(Ship ship, ShipData shipData, out float lowestZ)
+    {
+        int cannonDecks = ship.Data.CannonDecks;
+        int cannonColumns = ship.Data.CannonColumns;
+        var mesh = BakeShipMesh(
+            cannonDecks,
+            cannonColumns,
+            out shipData.CannonSlotDimensions,
+            out shipData.DeckHeight
+        );
+
+        Vector3 shipDimensions = GetMeshDimensions(mesh, out lowestZ);
+        shipData.MeshDimensions = shipDimensions;
+        var shipBodyObject = ship.gameObject;
+        var shipTransform = ship.transform;
+
+        var filter = shipBodyObject.AddComponent<MeshFilter>();
+        var collider = shipBodyObject.AddComponent<MeshCollider>();
+        int numCannons = cannonColumns * cannonDecks;
+        Material[] matList = materials;
+        if (numCannons == 0)
+        {
+            matList = new Material[1] { materials[0] };
+        }
+        shipBodyObject.AddComponent<MeshRenderer>().sharedMaterials = matList;
+        collider.convex = true;
+
+        collider.convex = true;
+        collider.sharedMesh = mesh;
+
+        filter.mesh = mesh;
+        mesh.SetPreBakeCollisionMesh(true, true);
+    }
+
+    void SetupSwimmers(Ship ship, Vector3 shipDimensions, float lowestZ)
+    {
+        int cannonColumns = ship.Data.CannonColumns;
+        List<Vector3> swimmerPositions = new();
+        float xOffSetAbs = shipDimensions.x * 0.5f;
+        int numSwimmersPerSide = 2 + cannonColumns / 4;
+        float swimmerSpacing = shipDimensions.z / numSwimmersPerSide;
+        for (int i = 0; i <= numSwimmersPerSide; i++)
+        {
+            swimmerPositions.Add(
+                new(
+                    -xOffSetAbs,
+                    buoyancySettings.YOffset,
+                    lowestZ + swimmerSpacing * i
+                )
+            );
+            swimmerPositions.Add(
+                new(
+                    xOffSetAbs,
+                    buoyancySettings.YOffset,
+                    lowestZ + swimmerSpacing * i
+                )
+            );
+        }
+
+        Buoyancy buoyancy = ship.gameObject.AddComponent<Buoyancy>();
+        buoyancy.Build(swimmerPositions, buoyancySettings);
+    }
+
+    private void SetupCannons(Ship ship)
+    {
+        int cannonDecks = ship.Data.CannonDecks;
+        int cannonColumns = ship.Data.CannonColumns;
+        var cannonPositions = CannonsByBroadSideAndDeck(
+            cannonDecks,
+            cannonColumns
+        );
+        var cannons = new GameObject() { name = "Cannons" };
+        cannons.transform.parent = ship.transform;
+        cannons.transform.localPosition = Vector3.zero;
+        cannons.transform.localRotation = Quaternion.identity;
+
+        var cMono = cannons.AddComponent<ShipCannons>();
+
+        cMono.Setup(cannonPositions, CannonPrefab, ship.gameObject.transform);
+    }
+
+    private void SetupSails(Ship ship)
+    {
+        var sail = Instantiate(
+            sailPrefab,
+            ship.transform.position
+                + new Vector3(0, ship.Data.DeckHeight, 0.5f),
+            ship.transform.rotation,
+            ship.transform
+        );
+    }
+
+    private void SetupRigidBody(Ship ship)
+    {
+        var body = ship.GetComponent<Rigidbody>();
+        body.automaticCenterOfMass = true;
+        var autoCOM = body.centerOfMass;
+        body.automaticCenterOfMass = false;
+        body.centerOfMass = new(0, 0, autoCOM.z);
+
+        body.automaticInertiaTensor = true;
+        var autoTensor = body.inertiaTensor;
+        body.automaticInertiaTensor = false;
+        body.inertiaTensor =
+            new Vector3(
+                autoTensor.x * YawInertiaTensorFactor,
+                autoTensor.y * YawInertiaTensorFactor,
+                autoTensor.z
+            ) / body.mass;
+    }
+
+    string GetShipName(int cannonDecks, int cannonColumns) =>
+        $"Ship ({cannonColumns} x {cannonDecks})";
+
+    //
+    // ##     ## ########  ######  ##     ##
+    // ###   ### ##       ##    ## ##     ##
+    // #### #### ##       ##       ##     ##
+    // ## ### ## ######    ######  #########
+    // ##     ## ##             ## ##     ##
+    // ##     ## ##       ##    ## ##     ##
+    // ##     ## ########  ######  ##     ##
+    //
 
     public Mesh BakeShipMesh(
         int cannonDecks,
@@ -218,16 +413,6 @@ public class Shipbaker : MonoSingleton<Shipbaker>
                 }
             );
         }
-        // for (int c = 0; c < cannonColumns; c++)
-        // {
-        //     for (int d = 0; d < cannonDecks; d++)
-        //     {
-        //         var transform = Matrix4x4.TRS(GetCannonSlotPosition(d, c, cannonSlotDimensions), Quaternion.identity, new(1, 1, 1));
-        //         cannonSlotPositions.Add(GetCannonSlotPosition(d, c, cannonSlotDimensions));
-
-        //     }
-        // }
-
         var hullMesh = new Mesh();
         var windowMesh = new Mesh();
 
@@ -254,196 +439,4 @@ public class Shipbaker : MonoSingleton<Shipbaker>
         combined.name = GetShipName(cannonDecks, cannonColumns);
         return combined;
     }
-
-    //
-    // ######## ##    ## ########     ########     ###    ##    ## ########    ##     ## ########  ######  ##     ##
-    // ##       ###   ## ##     ##    ##     ##   ## ##   ##   ##  ##          ###   ### ##       ##    ## ##     ##
-    // ##       ####  ## ##     ##    ##     ##  ##   ##  ##  ##   ##          #### #### ##       ##       ##     ##
-    // ######   ## ## ## ##     ##    ########  ##     ## #####    ######      ## ### ## ######    ######  #########
-    // ##       ##  #### ##     ##    ##     ## ######### ##  ##   ##          ##     ## ##             ## ##     ##
-    // ##       ##   ### ##     ##    ##     ## ##     ## ##   ##  ##          ##     ## ##       ##    ## ##     ##
-    // ######## ##    ## ########     ########  ##     ## ##    ## ########    ##     ## ########  ######  ##     ##
-    //
-
-    List<Vector3> GetAllCannonSlotPositions(int cannonDecks, int cannonColumns)
-    {
-        List<Vector3> positions = new();
-        Vector3 dimensions = GetMeshDimensions(CannonDeckPrefabs[1].sharedMesh);
-        for (int c = 0; c < cannonColumns; c++)
-        {
-            for (int d = 0; d < cannonDecks; d++)
-            {
-                positions.Add(GetCannonSlotPosition(d, c, dimensions));
-            }
-        }
-
-        return positions;
-    }
-
-    /// <summary>
-    /// returns the positions for each cannon grouped by broadside (
-    ///  0 => Left
-    ///  1 => Right
-    /// )
-    ///  the cannon deck.
-    ///
-    ///   eg [0, 3, 0] would refer to the first cannon on the left side on the 4th cannondeck, counting bottom up, tail to front
-    ///
-    /// </summary>
-    /// <param name="cannonDecks"></param>
-    /// <param name="cannonColumns"></param>
-    /// <returns></returns>
-    Vector3[,,] CannonsByBroadSideAndDeck(int cannonDecks, int cannonColumns)
-    {
-        Vector3[,,] result = new Vector3[2, cannonDecks, cannonColumns];
-        Vector3 dim = GetMeshDimensions(CannonDeckPrefabs[1].sharedMesh);
-        Vector3 xOff = new(dim.x * 0.5f, 0, 0);
-        for (int c = 0; c < cannonColumns; c++)
-        {
-            for (int d = 0; d < cannonDecks; d++)
-            {
-                var slotPos = GetCannonSlotPosition(d, c, dim);
-                result[0, d, c] = slotPos - xOff;
-                result[1, d, c] = slotPos + xOff;
-            }
-        }
-        return result;
-    }
-
-    Vector3 GetCannonSlotPosition(int deck, int column, Vector3 dimensions)
-    {
-        return new(
-            0,
-            dimensions.y * (0.5f + deck),
-            dimensions.z * (0.5f + column)
-        );
-    }
-
-    Vector3 GetMeshDimensions(Mesh mesh)
-    {
-        return GetMeshDimensions(mesh, out float dump);
-    }
-
-    Vector3 GetMeshDimensions(Mesh mesh, out float lowestZ)
-    {
-        lowestZ = mesh.bounds.min.z;
-        return mesh.bounds.size;
-    }
-
-    public void BakeShip(Ship ship)
-    {
-        var shipData = ship.Data;
-        var cannonDecks = shipData.CannonDecks;
-        var cannonColumns = shipData.CannonColumns;
-        var mesh = BakeShipMesh(
-            cannonDecks,
-            cannonColumns,
-            out shipData.CannonSlotDimensions,
-            out shipData.DeckHeight
-        );
-
-        Vector3 shipDimensions = GetMeshDimensions(mesh, out float lowestZ);
-        shipData.MeshDimensions = shipDimensions;
-        var shipBodyObject = ship.gameObject;
-        var shipTransform = ship.transform;
-
-        var filter = shipBodyObject.AddComponent<MeshFilter>();
-        var collider = shipBodyObject.AddComponent<MeshCollider>();
-        int numCannons = cannonColumns * cannonDecks;
-        Material[] matList = materials;
-        if (numCannons == 0)
-        {
-            matList = new Material[1] { materials[0] };
-        }
-        shipBodyObject.AddComponent<MeshRenderer>().sharedMaterials = matList;
-        collider.convex = true;
-
-        collider.convex = true;
-        collider.sharedMesh = mesh;
-
-        filter.mesh = mesh;
-        mesh.SetPreBakeCollisionMesh(true, true);
-
-        List<Vector3> swimmerPositions = new();
-        float xOffSetAbs = shipDimensions.x * 0.5f;
-        int numSwimmersPerSide = 2 + cannonColumns / 4;
-        float swimmerSpacing = shipDimensions.z / numSwimmersPerSide;
-        for (int i = 0; i <= numSwimmersPerSide; i++)
-        {
-            swimmerPositions.Add(
-                new(
-                    -xOffSetAbs,
-                    buoyancySettings.YOffset,
-                    lowestZ + swimmerSpacing * i
-                )
-            );
-            swimmerPositions.Add(
-                new(
-                    xOffSetAbs,
-                    buoyancySettings.YOffset,
-                    lowestZ + swimmerSpacing * i
-                )
-            );
-        }
-
-        Buoyancy buoyancy = shipBodyObject.AddComponent<Buoyancy>();
-        buoyancy.Build(swimmerPositions, buoyancySettings);
-
-        //
-        //  ######     ###    ##    ## ##    ##  #######  ##    ##  ######
-        // ##    ##   ## ##   ###   ## ###   ## ##     ## ###   ## ##    ##
-        // ##        ##   ##  ####  ## ####  ## ##     ## ####  ## ##
-        // ##       ##     ## ## ## ## ## ## ## ##     ## ## ## ##  ######
-        // ##       ######### ##  #### ##  #### ##     ## ##  ####       ##
-        // ##    ## ##     ## ##   ### ##   ### ##     ## ##   ### ##    ##
-        //  ######  ##     ## ##    ## ##    ##  #######  ##    ##  ######
-        //
-        var cannonPositions = CannonsByBroadSideAndDeck(
-            cannonDecks,
-            cannonColumns
-        );
-        var cannons = new GameObject() { name = "Cannons" };
-        cannons.transform.parent = ship.transform;
-        cannons.transform.localPosition = Vector3.zero;
-        cannons.transform.localRotation = Quaternion.identity;
-
-        var cMono = cannons.AddComponent<ShipCannons>();
-
-        cMono.Setup(cannonPositions, CannonPrefab, shipBodyObject.transform);
-        //
-        //  ######     ###    #### ##
-        // ##    ##   ## ##    ##  ##
-        // ##        ##   ##   ##  ##
-        //  ######  ##     ##  ##  ##
-        //       ## #########  ##  ##
-        // ##    ## ##     ##  ##  ##
-        //  ######  ##     ## #### ########
-        //
-
-        var sail = Instantiate(
-            sailPrefab,
-            shipTransform.position + new Vector3(0, shipData.DeckHeight, 0.5f),
-            shipTransform.rotation,
-            shipTransform
-        );
-
-        var body = ship.GetComponent<Rigidbody>();
-        body.automaticCenterOfMass = true;
-        var autoCOM = body.centerOfMass;
-        body.automaticCenterOfMass = false;
-        body.centerOfMass = new(0, 0, autoCOM.z);
-
-        body.automaticInertiaTensor = true;
-        var autoTensor = body.inertiaTensor;
-        body.automaticInertiaTensor = false;
-        body.inertiaTensor =
-            new Vector3(
-                autoTensor.x * YawInertiaTensorFactor,
-                autoTensor.y * YawInertiaTensorFactor,
-                autoTensor.z
-            ) / body.mass;
-    }
-
-    string GetShipName(int cannonDecks, int cannonColumns) =>
-        $"Ship ({cannonColumns} x {cannonDecks})";
 }

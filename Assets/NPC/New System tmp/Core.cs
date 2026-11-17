@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Core : MonoBehaviour
 {
-    float yawGain = 0.5f;
-
     Ship ship => GetComponent<Ship>();
 
     Behaviour2 Behaviour;
@@ -20,7 +18,6 @@ public class Core : MonoBehaviour
     {
         Behaviour = gameObject.AddComponent<BehaviourType>();
         movement = GetComponent<ShipMovement>();
-        gameObject.AddComponent<BehaviourType>();
         if (CannonController == null)
         {
             GetComponentInChildren<ShipCannons>()
