@@ -22,6 +22,8 @@ public class NPCCore : MonoBehaviour
 
     NPCCannons CannonController => GetComponentInChildren<NPCCannons>();
 
+    public NPCHealthBar HealthBar;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public void Setup<BehaviourType>()
@@ -34,6 +36,25 @@ public class NPCCore : MonoBehaviour
             GetComponentInChildren<ShipCannons>()
                 .gameObject.AddComponent<NPCCannons>();
         }
+
+        HealthBar = Instantiate(
+            GlobalValues.Instance.healthbarAsset,
+            transform.position + (ship.Data.DeckHeight + 10) * Vector3.up,
+            Quaternion.identity,
+            transform
+        );
+        HealthBar.UpdateHealth(
+            ship.stats.MaxHP,
+            ship.Condition.CurrentHitpoints
+        );
+    }
+
+    void Update()
+    {
+        HealthBar.UpdateHealth(
+            ship.stats.MaxHP,
+            ship.Condition.CurrentHitpoints
+        );
     }
 
     void FixedUpdate()

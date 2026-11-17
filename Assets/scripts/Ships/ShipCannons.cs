@@ -291,7 +291,8 @@ public class ShipCannons : MonoBehaviour
         float z = shipSpaceDirection.z;
         float yaw = Mathf.Atan2(x, z) * Mathf.Rad2Deg;
         float hLength = new Vector2(x, z).magnitude;
-        float pitch = Mathf.Atan2(shipSpaceDirection.y, hLength);
+        float pitch =
+            Mathf.Atan2(shipSpaceDirection.y, hLength) * Mathf.Rad2Deg;
         return SetCannonRotationRelativeToShip(side, pitch, yaw);
     }
 
@@ -356,7 +357,6 @@ public class ShipCannons : MonoBehaviour
 
     public void Fire(int side)
     {
-        print("FIIIRE!!");
         if (side != 0 && side != 1)
         {
             Debug.LogWarning(
@@ -371,7 +371,7 @@ public class ShipCannons : MonoBehaviour
         var broadSide = GetBroadSide(side);
         foreach (var c in broadSide)
         {
-            c.Fire(cannonBallPrefab, Stats.CannonBallSpeed);
+            c.Fire(cannonBallPrefab, Stats.CannonBallSpeed, Stats.SpreadDeg);
         }
         reloadTimes[side] = Stats.ReloadTimeSeconds;
     }

@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Ship : MonoBehaviour
@@ -8,11 +9,14 @@ public class Ship : MonoBehaviour
 
     public CannonStats CannonStats;
 
+    public ShipCondition Condition;
+
     [SerializeField]
     bool isPlayer = false;
 
     [SerializeField]
     public ShipData Data;
+
     private bool isBaked = false;
 
     public bool IsBaked
@@ -24,13 +28,15 @@ public class Ship : MonoBehaviour
     {
         Unbake();
         Bake();
+        Condition = ScriptableObject.CreateInstance<ShipCondition>();
+        Condition.Init(stats.MaxHP);
         if (isPlayer)
         {
             SetPlayer();
         }
         else
         {
-            SetNPCBehaviour();
+            SetupNPC();
         }
 
         transform.position = new(
@@ -45,7 +51,7 @@ public class Ship : MonoBehaviour
         Player.Instance.SetPlayerShip(this);
     }
 
-    public void SetNPCBehaviour()
+    public void SetupNPC()
     {
         if (Player.Instance.Ship == this)
         {
@@ -100,15 +106,15 @@ public class Ship : MonoBehaviour
 
     public void Unbake()
     {
-        for (int i = transform.childCount - 1; i >= 0; i--)
-        {
-            var child = transform.GetChild(i).gameObject;
+        // for (int i = transform.childCount - 1; i >= 0; i--)
+        // {
+        //     var child = transform.GetChild(i).gameObject;
 
-            if (Application.isPlaying)
-                Destroy(child);
-            else
-                DestroyImmediate(child);
-        }
+        //     if (Application.isPlaying)
+        //         Destroy(child);
+        //     else
+        //         DestroyImmediate(child);
+        // }
         foreach (var comp in GetComponents<Component>())
         {
             if (

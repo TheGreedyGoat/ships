@@ -6,6 +6,9 @@ class BasicAttacker : NPCBehaviour
     [SerializeField, Range(0, 1)]
     float toleranceDeviationPercentace;
 
+    [SerializeField, Range(0, 1)]
+    float FireRangePerc = 0.5f;
+
     Vector3 AimTarget
     {
         get
@@ -16,10 +19,6 @@ class BasicAttacker : NPCBehaviour
             {
                 velocity = tBody.linearVelocity;
             }
-            print(transform);
-            print(target);
-            print(velocity);
-            print($"stats {Ship.CannonStats}");
             return PreAim.PredictPreaimPosition(
                 transform,
                 target,
@@ -49,7 +48,6 @@ class BasicAttacker : NPCBehaviour
 
     protected override BehaviourState UpdateState()
     {
-        // return OnPerpareFire();
         BehaviourState nextState = state switch
         {
             BehaviourState.ApproachDistance => OnApproach(),
@@ -57,34 +55,39 @@ class BasicAttacker : NPCBehaviour
             _ => BehaviourState.ApproachDistance,
         };
 
-        if (nextState != state)
-        {
-            // Debug.Break();
-        }
         return nextState;
     }
 
     BehaviourState OnApproach()
     {
-        print("Im approaching my target");
         desiredHeading = AimTarget - transform.position;
-        return AimTargetDistance < Ship.Data.MaxFireRange
+        return AimTargetDistance < Ship.Data.MaxFireRange * FireRangePerc
             ? BehaviourState.PrepareToFire
             : BehaviourState.ApproachDistance;
     }
 
     BehaviourState OnPerpareFire()
     {
-        // print("In Range. Preparing fire");
-        if (AimTargetDistance > Ship.Data.MaxFireRange * 2)
+        if (AimTargetDistance > Ship.Data.MaxFireRange)
         {
-            print("Got out ouf range, need to approach again");
             return BehaviourState.ApproachDistance;
         }
         var aimTarget = AimTarget;
-        CannonController.AimAndFire(aimTarget, TargetVelocity);
+        CannonController.AimAndFire(target.position, TargetVelocity);
         desiredHeading = GetHeadingForClosestBroadSide(aimTarget);
-        //todo check fire
+
         return BehaviourState.PrepareToFire;
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.blue;
+        MyGizmos.DrawCircle(
+            target.position,
+            Ship.Data.MaxFireRange * FireRangePerc,
+            10
+        );
+
+        Gizmos.DrawSphere(AimTarget, 0.3f);
     }
 }

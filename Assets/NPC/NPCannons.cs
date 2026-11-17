@@ -6,7 +6,31 @@ public class NPCCannons : MonoBehaviour
     NPCCore NPC => GetComponentInParent<NPCCore>();
     public ShipCannons Cannons => GetComponent<ShipCannons>();
 
-    public void AimAndFire(Vector3 targetWorldPoint, Vector3 targetVelocity)
+    public bool AimAndFire(Vector3 targetWorldPoint, Vector3 targetVelocity)
+    {
+        Vector3 v0t = GetWorldAimingVector(targetWorldPoint, targetVelocity);
+        Debug.DrawRay(transform.position, v0t);
+        Vector2 deltaLeft = Cannons.AimInWorldDirection(0, v0t);
+        Vector2 deltaRight = Cannons.AimInWorldDirection(1, v0t);
+
+        bool hasShot = false;
+        if (deltaLeft == Vector2.zero)
+        {
+            Cannons.Fire(0);
+            hasShot = true;
+        }
+        if (deltaRight == Vector2.zero)
+        {
+            Cannons.Fire(1);
+            hasShot = true;
+        }
+        return hasShot;
+    }
+
+    Vector3 GetWorldAimingVector(
+        Vector3 targetWorldPoint,
+        Vector3 targetVelocity
+    )
     {
         float cannonBallSpeed = Cannons.Stats.CannonBallSpeed;
         Vector3 r = targetWorldPoint - transform.position;
@@ -23,9 +47,8 @@ public class NPCCannons : MonoBehaviour
         for (int i = 0; i < 10; i++)
         {
             t = (upperT + lowerT) * 0.5f;
-            v0t = (r - u * t - halfG * t * t) / t;
+            v0t = (r + u * t - halfG * t * t) / t;
             if (v0t.magnitude > cannonBallSpeed)
-            // too fast => higher t
             {
                 lowerT = t;
             }
@@ -34,17 +57,6 @@ public class NPCCannons : MonoBehaviour
                 upperT = t;
             }
         }
-        Debug.DrawRay(transform.position, v0t);
-        Vector2 deltaLeft = Cannons.AimInWorldDirection(0, v0t);
-        Vector2 deltaRight = Cannons.AimInWorldDirection(1, v0t);
-        if (deltaLeft == Vector2.zero)
-        {
-            Cannons.Fire(0);
-        }
-        if (deltaRight == Vector2.zero)
-        {
-            Cannons.Fire(1);
-        }
-        // Vector3 localDir = transform.InverseTransformDirection(v0t.normalized);
+        return v0t;
     }
 }

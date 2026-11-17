@@ -17,4 +17,7 @@ public class CannonStats : ScriptableObject
 
     [Range(0, 90)]
     public float TraversalLimitDeg = 10f;
+
+    [Range(0, 10)]
+    public float SpreadDeg = 3;
 }

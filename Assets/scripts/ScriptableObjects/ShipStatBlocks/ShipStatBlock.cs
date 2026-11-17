@@ -51,4 +51,8 @@ public class ShipStatBlock : ScriptableObject
             reloadTimeSeconds = reloadTimeSeconds ?? this.reloadTimeSeconds,
             MinPropulsionAngle = MinPropulsionAngle ?? this.MinPropulsionAngle,
         };
+
+    [Header("Survivalbility")]
+    [Min(20)]
+    public float MaxHP = 100;
 }

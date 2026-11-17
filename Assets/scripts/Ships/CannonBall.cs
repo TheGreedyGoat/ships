@@ -17,14 +17,15 @@ public class CannonBall : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider other)
     {
-        // var other = collision.gameObject;
-        // if (other.TryGetComponent<CannonBall>(out var _))
-        // {
-        //     return;
-        // }
-        // print(other.name);
-        // Destroy(gameObject);
+        if (other.isTrigger)
+            return;
+        if (other.TryGetComponent(out Ship ship))
+        {
+            ship.Condition.TakeDamage(1);
+        }
+
+        ObjectDestroyer.Destroy(gameObject);
     }
 }

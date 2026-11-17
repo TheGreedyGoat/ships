@@ -1,20 +1,14 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class Cannon : MonoBehaviour
 {
     Vector3 directionOfFire = new Vector3(1, 0, 0);
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start() { }
-
-    // Update is called once per frame
-    void Update() { }
-
-    public void Fire(Rigidbody prefab, float force)
+    public void Fire(Rigidbody prefab, float force, float spread)
     {
-        Vector3 fireAxis = transform.TransformDirection(directionOfFire);
+        Vector3 fireAxis = transform.TransformDirection(
+            RandomizeDirection(spread) * directionOfFire
+        );
         var ball = Instantiate(
             prefab,
             transform.position + fireAxis * 0.2f,
@@ -22,5 +16,12 @@ public class Cannon : MonoBehaviour
         );
         ball.linearVelocity = fireAxis * force;
         // AddForce(fireAxis * force, ForceMode.Acceleration);
+    }
+
+    Quaternion RandomizeDirection(float spread)
+    {
+        return Quaternion.Euler(
+            new(0, Random.Range(-spread, spread), Random.Range(-spread, spread))
+        );
     }
 }

@@ -214,10 +214,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ba14eb9762cf8f4e8888b689a5cec18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
+  StayEven: 0
   minZoom: 6
   maxZoom: 25
   zoomSpeed: 100
   yawRotationSpeed: 20
-  minPitchAngleDeg: 10
-  maxPitchAngleDeg: 85
+  minPitchAngleDeg3rd: 0
+  maxPitchAngleDeg3rd: 85
+  minPitchAngleDegFP: 0
+  maxPitchAngleDegFP: 45
   pitchRotationSpeed: 10
+  transitionPitchSpeed: 1
+  transitionZoomSpeed: 10

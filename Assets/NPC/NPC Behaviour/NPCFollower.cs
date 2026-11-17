@@ -20,10 +20,11 @@ public class NPCFollower : NPCBehaviour
 
     protected override BehaviourState UpdateState()
     {
-        int rangeCheck = DesiredRange.CheckDistance(
-            transform.position,
-            target.position
-        );
+        int rangeCheck = 0;
+        // DesiredRange.CheckDistance(
+        //     transform.position,
+        //     target.position
+        // );
         return rangeCheck == 0
             ? BehaviourState.MatchHeading
             : BehaviourState.ApproachDistance;

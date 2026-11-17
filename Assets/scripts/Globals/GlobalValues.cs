@@ -22,4 +22,7 @@ public class GlobalValues : MonoSingleton<GlobalValues>
     public bool InvertCannonPitch;
 
     public Material AimMeshMaterial;
+
+    [SerializeField]
+    public NPCHealthBar healthbarAsset;
 }
