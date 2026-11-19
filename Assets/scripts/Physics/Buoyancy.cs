@@ -18,10 +18,11 @@ public class Buoyancy : MonoBehaviour
     [SerializeField]
     public BuoyancySettings settings;
 
-    public float buoyancy = .3f;
+    [SerializeField]
+    public float DecayRate = 1;
 
     [SerializeField]
-    public float damping = 1f;
+    float MinSinkRate = 0.2f;
 
     // [SerializeField]
 
@@ -30,9 +31,11 @@ public class Buoyancy : MonoBehaviour
         get => GetComponentsInChildren<Swimmer>();
     }
 
+    float[] sinkWeights;
+
     Rigidbody body;
 
-    bool isSinking;
+    private bool isSinking;
 
     //
     //  ######  ########    ###    ########  ########
@@ -77,21 +80,16 @@ public class Buoyancy : MonoBehaviour
                 $"Swimmer {i}"
             ).AddComponent<Swimmer>();
             swimmer.transform.parent = transform;
-            swimmer.body = body;
             swimmer.transform.localPosition = localPositions[i];
             swimmer.weight =
                 weights == null ? 1f / localPositions.Count : weights[i];
-            swimmer.buoyancy = this;
         }
-    }
-
-    void Sink()
-    {
-        isSinking = true;
     }
 
     void FixedUpdate()
     {
+        if (isSinking)
+            Decay();
         SimBuoyancy();
     }
 
@@ -114,6 +112,49 @@ public class Buoyancy : MonoBehaviour
                 forcePoint,
                 ForceMode.Acceleration
             );
+        }
+    }
+
+    public void StartSinking()
+    {
+        if (isSinking)
+            return;
+        isSinking = true;
+        var choice = Swimmers[Random.Range(0, Swimmers.Length - 1)];
+        sinkWeights = new float[Swimmers.Length];
+        float maxDist = 0;
+
+        float[] distancesFromChosen = new float[Swimmers.Length];
+        for (int i = 0; i < Swimmers.Length; i++)
+        {
+            float dist = Vector3.Distance(
+                Swimmers[i].transform.position,
+                choice.transform.position
+            );
+            distancesFromChosen[i] = dist;
+            maxDist = Mathf.Max(maxDist, dist);
+        }
+
+        for (int i = 0; i < Swimmers.Length; i++)
+        {
+            sinkWeights[i] = Mathf.Lerp(
+                MinSinkRate,
+                1,
+                distancesFromChosen[i] / maxDist
+            );
+        }
+    }
+
+    void Decay()
+    {
+        // buyFactor = Mathf.Max(buyFactor - DecayRate, minBuyFactor);
+        for (int i = 0; i < Swimmers.Length; i++)
+        {
+            var s = Swimmers[i];
+            s.transform.localPosition =
+                s.transform.localPosition
+                + Vector3.up
+                    * (DecayRate * Time.fixedDeltaTime * sinkWeights[i]);
         }
     }
 }

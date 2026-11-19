@@ -85,6 +85,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
+    - _BaseAlpha: 0.308
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
@@ -98,8 +99,8 @@ Material:
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _FadeAmount: 0
-    - _FadeEnd: 0.903
-    - _FadeStart: 0.698
+    - _FadeEnd: 0.881
+    - _FadeStart: 0.057
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -124,10 +125,10 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.9150943, g: 0.11654504, b: 0.11654504, a: 0.23921569}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CompleteColor: {r: 0.4772606, g: 0.7075472, b: 0.6978622, a: 0.2901961}
+    - _CompleteColor: {r: 0.47726053, g: 0.7075471, b: 0.6978622, a: 0.007843138}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _EmptyColor: {r: 0.8113208, g: 0.3829598, b: 0, a: 0.101960786}
-    - _ProgressColor: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 0.19215687}
+    - _EmptyColor: {r: 0.8113207, g: 0.38295978, b: 0, a: 0.078431375}
+    - _ProgressColor: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 0.078431375}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

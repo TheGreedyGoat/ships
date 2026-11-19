@@ -5,9 +5,12 @@ public class HitPoints : MonoHittable
 {
     public int max;
 
+    [SerializeField]
     private float current;
 
     public float Current => current;
+
+    public event Action OnDestroyed;
 
     void Start()
     {
@@ -26,7 +29,11 @@ public class HitPoints : MonoHittable
 
     public override void TakeDamage(float amount)
     {
-        current = Math.Min(current - amount, 0);
+        current = Math.Max(current - amount, 0);
+        if (current == 0)
+        {
+            OnDestroyed?.Invoke();
+        }
     }
 
     public void Restore(float amount)

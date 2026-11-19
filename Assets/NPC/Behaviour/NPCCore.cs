@@ -31,16 +31,8 @@ public class NPCCore : MonoBehaviour
             Quaternion.identity,
             transform
         );
-        HealthBar.UpdateHealth(
-            ship.stats.MaxHP,
-            ship.Condition.CurrentHitpoints
-        );
+        HealthBar.HP = ship.HP;
         Behaviour.Setup();
-    }
-
-    void Update()
-    {
-        HealthBar.UpdateHealth(ship.HP.max, ship.HP.Current);
     }
 
     public void UnassignNPC()
@@ -65,22 +57,5 @@ public class NPCCore : MonoBehaviour
         config?.Invoke(next);
         next.Setup();
         return next;
-    }
-
-    void ShowPreaim(Transform target)
-    {
-        if (target == null || target.GetComponent<Rigidbody>() == null)
-            return;
-        // Debug.DrawLine(
-        //     transform.position,
-        //     PreAim.PredictPreaimPosition(
-        //         transform,
-        //         target,
-        //         target.GetComponent<Rigidbody>().linearVelocity,
-        //         ship.CannonStats.CannonBallSpeed,
-        //         5
-        //     ),
-        //     Color.green
-        // );
     }
 }

@@ -2,7 +2,7 @@
     <ui:Template name="HealthBar" src="project://database/Assets/UI%20Toolkit/PlayerUI/Widgets/HealthBar.uxml?fileID=9197481963319205126&amp;guid=7a4ec07aef8a2e24aaed78b84c192273&amp;type=3#HealthBar"/>
     <ui:Template name="ShipInfo" src="project://database/Assets/UI%20Toolkit/PlayerUI/Widgets/ShipInfo.uxml?fileID=9197481963319205126&amp;guid=6183f4a778c24f94abecf760e8bc0fed&amp;type=3#ShipInfo"/>
     <ui:VisualElement name="Root" style="flex-grow: 1; position: absolute; height: 62px; width: 611px; top: 16px; left: auto; right: 13px;">
-        <ui:Instance template="HealthBar" style="height: 86px;"/>
+        <ui:Instance template="HealthBar" name="TemplateContainer" style="height: 86px; width: 100%;"/>
     </ui:VisualElement>
     <ui:Instance template="ShipInfo" style="height: 120px; width: 350px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; -unity-text-outline-color: rgba(0, 0, 0, 0);"/>
 </ui:UXML>

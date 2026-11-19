@@ -25,6 +25,8 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
 
     public Vector3 DesiredHeading = Vector3.forward;
 
+    public bool IsDisabled = false;
+
     public Vector3 GetAimPoint(IHittableObject target)
     {
         return PreAim.PredictPreaimPosition(
@@ -44,17 +46,24 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
 
         cannonController = GetComponentInChildren<NPCCannons>();
         sail = GetComponentInChildren<Sail>();
-
+        ship.SubscribeDestroyed(() =>
+        {
+            IsDisabled = true;
+        });
         InitializeStates();
     }
 
     public override void Update()
     {
+        if (IsDisabled)
+            return;
         base.Update();
     }
 
     void FixedUpdate()
     {
+        if (IsDisabled)
+            return;
         SteerTowardsHeading(DesiredHeading);
     }
 

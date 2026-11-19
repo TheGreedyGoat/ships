@@ -8,14 +8,11 @@ public class NPCHealthBar : MonoBehaviour
     [SerializeField]
     Image image;
 
+    public HitPoints HP;
+
     void Start()
     {
         cam = Camera.main;
-    }
-
-    public void UpdateHealth(float maxHP, float currentHP)
-    {
-        image.fillAmount = currentHP / maxHP;
     }
 
     void Update()
@@ -23,5 +20,7 @@ public class NPCHealthBar : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(
             transform.position - cam.transform.position
         );
+
+        image.fillAmount = HP.Current / HP.max;
     }
 }

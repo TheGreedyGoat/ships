@@ -8,6 +8,7 @@ Shader "Custom/AimingMesh"
         _Progress("Progress", Range(0,1)) = 0
         _FadeStart("Fade Start", Range(0,1)) = 0.1
         _FadeEnd("Fade End", Range(0,1)) = 0.1
+        _BaseAlpha("Base Alpha", Range(0,1)) = 0.1
     }
 
     SubShader
@@ -34,6 +35,7 @@ Shader "Custom/AimingMesh"
             float _Progress;
             float _FadeStart;
             float _FadeEnd;
+            float _BaseAlpha;
             struct Attributes
             {
                 float3 positionOS : POSITION;
@@ -72,7 +74,7 @@ Shader "Custom/AimingMesh"
 
                 float alphaPerc = clamp(invLerp(_FadeStart, _FadeEnd, percFromCenter), 0,1);
                 // lerp(_EmptyColor, _ProgressColor, posValue);
-                return half4(color.xyz, lerp(0.5, 0, alphaPerc));
+                return half4(color.xyz, alphaPerc * _BaseAlpha);
             }
             ENDHLSL
         }

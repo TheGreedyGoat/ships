@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76eb6f7d87d75c845b074eb4e4eb51a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CannonBall
+  impactBurst: {fileID: 7819942319620461813, guid: 29c447ba18d91514faf5bde088ade807, type: 3}
 --- !u!54 &5285272931615804240
 Rigidbody:
   m_ObjectHideFlags: 0

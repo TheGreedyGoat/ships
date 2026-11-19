@@ -1,4 +1,5 @@
 using System;
+using Mono.Cecil;
 using UnityEngine;
 
 [RequireComponent(typeof(Ship))]
@@ -23,6 +24,8 @@ public class ShipMovement : MonoBehaviour
     }
 
     float minPropulsionAngle => stats.MinPropulsionAngle;
+
+    public bool isDisabled = false;
 
     [Header("Debug")]
     // Debug
@@ -57,12 +60,12 @@ public class ShipMovement : MonoBehaviour
             transform.position + totalForce * 3,
             Color.crimson
         );
-
-        DrawPropulsionCircle();
     }
 
     void Move()
     {
+        if (isDisabled)
+            return;
         switch (sailState)
         {
             case -1:
@@ -110,6 +113,8 @@ public class ShipMovement : MonoBehaviour
 
     public void Steer(float steerValue)
     {
+        if (isDisabled)
+            return;
         if (rb == null)
             return;
         rb.AddTorque(

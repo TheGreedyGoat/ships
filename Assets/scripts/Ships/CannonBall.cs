@@ -7,6 +7,9 @@ public class CannonBall : MonoBehaviour
 {
     float lifeTime = 0;
 
+    [SerializeField]
+    ParticleSystem impactBurst;
+
     void Update()
     {
         lifeTime += Time.deltaTime;
@@ -24,6 +27,14 @@ public class CannonBall : MonoBehaviour
         if (other.TryGetComponent(out IHittableObject damagable))
         {
             damagable.TakeDamage(1);
+            if (impactBurst != null)
+            {
+                Instantiate(
+                    impactBurst,
+                    transform.position,
+                    transform.rotation
+                );
+            }
         }
 
         ObjectDestroyer.Destroy(gameObject);

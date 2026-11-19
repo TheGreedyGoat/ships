@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class Swimmer : MonoBehaviour
 {
-    public Rigidbody body;
-    public Buoyancy buoyancy;
     public float weight = 1;
 
     public float GetDepth() =>

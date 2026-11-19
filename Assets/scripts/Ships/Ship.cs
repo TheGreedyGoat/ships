@@ -11,8 +11,6 @@ public class Ship : MonoBehaviour
 
     public CannonStats CannonStats;
 
-    public ShipCondition Condition;
-
     [SerializeField]
     bool isPlayer = false;
 
@@ -30,13 +28,13 @@ public class Ship : MonoBehaviour
         get => isBaked;
     }
 
+    public Action OnDestroyed;
+
     private Rigidbody body;
 
     void Start()
     {
         Bake();
-        Condition = ScriptableObject.CreateInstance<ShipCondition>();
-        Condition.Init(stats.MaxHP);
         if (isPlayer)
         {
             SetPlayer();
@@ -52,6 +50,28 @@ public class Ship : MonoBehaviour
             transform.position.z
         );
         body = GetComponent<Rigidbody>();
+        // OnDestroyed
+    }
+
+    // public void SubscribeDestroyedEvent(Action action)
+    // {
+    //     if(OnDestroyed)
+    // }
+
+    void On0HitPoints()
+    {
+        if (TryGetComponent<ShipMovement>(out var movement))
+        {
+            movement.isDisabled = true;
+        }
+        // if (TryGetComponent<NPCBehaviour>(out var npc))
+        // {
+        //     npc.IsDisabled = true;
+        // }
+        if (TryGetComponent<Buoyancy>(out var buy))
+        {
+            buy.StartSinking();
+        }
     }
 
     public void SetPlayer()
@@ -76,9 +96,6 @@ public class Ship : MonoBehaviour
         core.Setup();
     }
 
-    /// <summary>
-    /// adswd
-    /// </summary>
     public void RemoveNPC()
     {
         var npc = GetComponent<NPCCore>();
@@ -106,6 +123,7 @@ public class Ship : MonoBehaviour
         hp = GetComponent<HitPoints>();
 
         hp.max = stats.MaxHP;
+        hp.OnDestroyed += On0HitPoints;
         CalculateCannonRange();
 
         isBaked = true;
@@ -153,5 +171,30 @@ public class Ship : MonoBehaviour
             transform.position - transform.right * Data.MaxFireRange,
             1
         );
+    }
+
+    //
+    // ######## ##     ## ######## ##    ## ########  ######
+    // ##       ##     ## ##       ###   ##    ##    ##    ##
+    // ##       ##     ## ##       ####  ##    ##    ##
+    // ######   ##     ## ######   ## ## ##    ##     ######
+    // ##        ##   ##  ##       ##  ####    ##          ##
+    // ##         ## ##   ##       ##   ###    ##    ##    ##
+    // ########    ###    ######## ##    ##    ##     ######
+    //
+
+    public void SubscribeDestroyed(Action action)
+    {
+        hp.OnDestroyed += action;
+    }
+
+    public void UnsubscribeDestroyed(Action action)
+    {
+        hp.OnDestroyed -= action;
+    }
+
+    void OnDestroy()
+    {
+        hp.OnDestroyed -= On0HitPoints;
     }
 }
