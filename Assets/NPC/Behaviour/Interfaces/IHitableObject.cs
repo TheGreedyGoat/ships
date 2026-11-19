@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-public interface IDamagable
+public interface IHittableObject
 {
     public Vector3 GetVelocity();
     public Vector3 GetPosition();

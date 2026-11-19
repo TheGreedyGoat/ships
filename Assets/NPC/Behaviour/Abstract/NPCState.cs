@@ -2,11 +2,11 @@ using StatePattern;
 
 public abstract class NPCState : IState
 {
-    protected Behaviour2 context;
+    protected NPCBehaviour context;
 
     public virtual void Enterstate(IStateContext context)
     {
-        this.context = (Behaviour2)context;
+        this.context = (NPCBehaviour)context;
     }
 
     public abstract void ExitState();

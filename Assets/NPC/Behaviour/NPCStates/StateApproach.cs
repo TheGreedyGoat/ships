@@ -2,7 +2,7 @@ using StatePattern;
 using UnityEngine;
 using UnityEngine.InputSystem.Interactions;
 
-public class ApproachState : NPCState
+public class StateApproach : NPCState
 {
     /// <summary>
     /// Decides if the npc is going to head for the target's position itself or the Aiming Point
@@ -13,14 +13,14 @@ public class ApproachState : NPCState
         AimPoint,
     }
 
-    public IDamagable Target;
+    public IHittableObject Target;
     private Transform self;
     public NPCState onInRange;
     private float desiredDistance;
     public ApproachType approachType;
 
-    public ApproachState(
-        IDamagable target,
+    public StateApproach(
+        IHittableObject target,
         Transform self,
         float desiredDistance,
         ApproachType approachType

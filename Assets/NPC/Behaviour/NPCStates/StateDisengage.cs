@@ -2,15 +2,15 @@ using StatePattern;
 using UnityEditor.UI;
 using UnityEngine;
 
-public class DisengageState : NPCState
+public class StateDisengage : NPCState
 {
-    public IDamagable target;
+    public IHittableObject target;
     private float? desiredDistance;
     public NPCState onDistanceReached;
     private Transform self;
 
-    public DisengageState(
-        IDamagable target,
+    public StateDisengage(
+        IHittableObject target,
         Transform self,
         float? desiredDistance = null
     )

@@ -1,16 +1,16 @@
 using StatePattern;
 using UnityEngine;
 
-public class PrepareBroadSide : NPCState
+public class StatePrepareBroadSide : NPCState
 {
-    public IDamagable target;
+    public IHittableObject target;
     private Transform self;
     private float maxDistance;
     public NPCState onFired;
     public NPCState onOutOfRange;
 
-    public PrepareBroadSide(
-        IDamagable target,
+    public StatePrepareBroadSide(
+        IHittableObject target,
         Transform self,
         float maxDistance
     )

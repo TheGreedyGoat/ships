@@ -1,10 +1,12 @@
+using System;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
-public class Core : MonoBehaviour
+public class NPCCore : MonoBehaviour
 {
     Ship ship => GetComponent<Ship>();
 
-    Behaviour2 Behaviour;
+    NPCBehaviour Behaviour;
 
     public NPCHealthBar HealthBar;
 
@@ -13,10 +15,9 @@ public class Core : MonoBehaviour
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    public void Setup<BehaviourType>()
-        where BehaviourType : Behaviour2
+    public void Setup()
     {
-        Behaviour = gameObject.AddComponent<BehaviourType>();
+        Behaviour = GetComponent<NPCBehaviour>();
         movement = GetComponent<ShipMovement>();
         if (CannonController == null)
         {
@@ -34,14 +35,12 @@ public class Core : MonoBehaviour
             ship.stats.MaxHP,
             ship.Condition.CurrentHitpoints
         );
+        Behaviour.Setup();
     }
 
     void Update()
     {
-        HealthBar.UpdateHealth(
-            ship.stats.MaxHP,
-            ship.Condition.CurrentHitpoints
-        );
+        HealthBar.UpdateHealth(ship.HP.max, ship.HP.Current);
     }
 
     public void UnassignNPC()
@@ -51,6 +50,21 @@ public class Core : MonoBehaviour
             ObjectDestroyer.Destroy(Behaviour);
         }
         ObjectDestroyer.Destroy(this);
+    }
+
+    public T SetBehaviour<T>(Action<T> config = null)
+        where T : NPCBehaviour
+    {
+        var next = GetComponent<T>() ?? gameObject.AddComponent<T>();
+        if (Behaviour != null && Behaviour != next)
+        {
+            Behaviour.enabled = false;
+            Destroy(Behaviour);
+        }
+
+        config?.Invoke(next);
+        next.Setup();
+        return next;
     }
 
     void ShowPreaim(Transform target)

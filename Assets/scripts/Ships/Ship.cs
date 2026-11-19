@@ -1,8 +1,10 @@
+using System;
 using JetBrains.Annotations;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class Ship : MonoBehaviour, IDamagable
+[RequireComponent(typeof(HitPoints))]
+public class Ship : MonoBehaviour
 {
     [SerializeField]
     public ShipStatBlock stats;
@@ -17,6 +19,10 @@ public class Ship : MonoBehaviour, IDamagable
     [SerializeField]
     public ShipData Data;
 
+    private HitPoints hp;
+
+    public HitPoints HP => hp;
+
     private bool isBaked = false;
 
     public bool IsBaked
@@ -28,7 +34,6 @@ public class Ship : MonoBehaviour, IDamagable
 
     void Start()
     {
-        Unbake();
         Bake();
         Condition = ScriptableObject.CreateInstance<ShipCondition>();
         Condition.Init(stats.MaxHP);
@@ -63,13 +68,20 @@ public class Ship : MonoBehaviour, IDamagable
             );
             return;
         }
-        var core = gameObject.AddComponent<Core>();
-        core.Setup<AttackAndDisengage>();
+        var core = gameObject.GetComponent<NPCCore>();
+        if (core == null)
+        {
+            core = gameObject.AddComponent<NPCCore>();
+        }
+        core.Setup();
     }
 
+    /// <summary>
+    /// adswd
+    /// </summary>
     public void RemoveNPC()
     {
-        var npc = GetComponent<Core>();
+        var npc = GetComponent<NPCCore>();
         if (npc != null)
         {
             npc.UnassignNPC();
@@ -86,10 +98,14 @@ public class Ship : MonoBehaviour, IDamagable
 
         Shipbaker.Instance.BakeShip(this);
         gameObject.AddComponent<ShipMovement>();
+
         if (CannonStats == null)
         {
             CannonStats = GlobalValues.Instance.DefaultCannonStats;
         }
+        hp = GetComponent<HitPoints>();
+
+        hp.max = stats.MaxHP;
         CalculateCannonRange();
 
         isBaked = true;
@@ -116,26 +132,15 @@ public class Ship : MonoBehaviour, IDamagable
         Data.MaxFireRange = longestDistance;
     }
 
-    public void Unbake()
-    {
-        foreach (var comp in GetComponents<Component>())
-        {
-            if (
-                comp == null
-                || comp is Transform
-                || comp is Rigidbody
-                || comp is NPCCore
-                || comp is NPCBehaviour
-                || comp == this
-            )
-                continue;
-            if (Application.isPlaying)
-                Destroy(comp);
-            else
-                DestroyImmediate(comp);
-        }
-        isBaked = false;
-    }
+    //
+    //  ######   #### ######## ##     ##  #######   ######
+    // ##    ##   ##       ##  ###   ### ##     ## ##    ##
+    // ##         ##      ##   #### #### ##     ## ##
+    // ##   ####  ##     ##    ## ### ## ##     ##  ######
+    // ##    ##   ##    ##     ##     ## ##     ##       ##
+    // ##    ##   ##   ##      ##     ## ##     ## ##    ##
+    //  ######   #### ######## ##     ##  #######   ######
+    //
 
     void OnDrawGizmos()
     {
@@ -148,26 +153,5 @@ public class Ship : MonoBehaviour, IDamagable
             transform.position - transform.right * Data.MaxFireRange,
             1
         );
-    }
-
-    //
-    // #### ########     ###    ##     ##    ###     ######      ###    ########  ##       ########
-    //  ##  ##     ##   ## ##   ###   ###   ## ##   ##    ##    ## ##   ##     ## ##       ##
-    //  ##  ##     ##  ##   ##  #### ####  ##   ##  ##         ##   ##  ##     ## ##       ##
-    //  ##  ##     ## ##     ## ## ### ## ##     ## ##   #### ##     ## ########  ##       ######
-    //  ##  ##     ## ######### ##     ## ######### ##    ##  ######### ##     ## ##       ##
-    //  ##  ##     ## ##     ## ##     ## ##     ## ##    ##  ##     ## ##     ## ##       ##
-    // #### ########  ##     ## ##     ## ##     ##  ######   ##     ## ########  ######## ########
-    //
-
-    public Vector3 GetVelocity() => body.linearVelocity;
-
-    public Vector3 GetPosition() => transform.position;
-
-    public Transform GetTransform() => transform;
-
-    public void TakeDamage(float amount)
-    {
-        Condition.TakeDamage(amount);
     }
 }

@@ -54,5 +54,5 @@ public class ShipStatBlock : ScriptableObject
 
     [Header("Survivalbility")]
     [Min(20)]
-    public float MaxHP = 100;
+    public int MaxHP = 100;
 }

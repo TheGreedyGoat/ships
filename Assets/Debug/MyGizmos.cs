@@ -10,7 +10,7 @@ static class MyGizmos
     {
         const float TAU = 2 * Mathf.PI;
         float deltaAngle = TAU / resolution;
-        for (float a = 0; a <= TAU; a++)
+        for (float a = 0; a <= TAU; a += deltaAngle)
         {
             Vector3 start =
                 position + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * radius;

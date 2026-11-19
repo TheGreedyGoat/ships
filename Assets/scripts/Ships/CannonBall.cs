@@ -21,7 +21,7 @@ public class CannonBall : MonoBehaviour
     {
         if (other.isTrigger)
             return;
-        if (other.TryGetComponent(out IDamagable damagable))
+        if (other.TryGetComponent(out IHittableObject damagable))
         {
             damagable.TakeDamage(1);
         }

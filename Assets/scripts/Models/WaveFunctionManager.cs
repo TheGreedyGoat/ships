@@ -16,10 +16,6 @@ public class WaveFunctionManager : MonoBehaviour
     WaveFunction[] functions;
 
     [SerializeField]
-    [Range(0, 1)]
-    float spacing = 0.5f;
-
-    [SerializeField]
     [Range(0, 5)]
     float amplitude;
 

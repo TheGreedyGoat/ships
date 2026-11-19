@@ -1,27 +1,47 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [Serializable]
 public class DistanceRange
 {
-    [SerializeField, Min(0f)]
-    float desiredDist;
+    [SerializeField]
+    private float minDistance;
 
-    [SerializeField, Min(0f)]
-    float tolerance;
+    [SerializeField]
+    private float maxDistance;
+    public float MinDistance => minDistance;
+    public float MaxDistance => maxDistance;
 
-    public float MinDistance => desiredDist + tolerance;
-    public float MaxDistance => desiredDist - tolerance;
+    public float DesiredDistance =>
+        minDistance + (maxDistance - minDistance) * 0.5f;
 
-    public float DesiredDistance => desiredDist;
-    public float Tolerance => tolerance;
-
-    // public DistanceRange() { }
-
-    public DistanceRange(float desiredDist, float tolerance)
+    /// <summary>
+    /// define the range by a median distance and a max deviation.
+    /// </summary>
+    /// <param name="desiredDist">
+    /// The ideal distance
+    /// </param>
+    /// <param name="tolerance">
+    /// </param>
+    public static DistanceRange FromTolerance(
+        float desiredDist,
+        float tolerance
+    )
     {
-        this.desiredDist = desiredDist;
-        this.tolerance = tolerance;
+        return new(
+            Mathf.Max(desiredDist - tolerance, 0),
+            desiredDist + tolerance
+        );
+    }
+
+    public static DistanceRange MinMax(float minDistance, float maxDistance) =>
+        new(minDistance, maxDistance);
+
+    private DistanceRange(float minDistance, float maxDistance)
+    {
+        this.minDistance = minDistance;
+        this.maxDistance = maxDistance;
     }
 
     /// <summary>

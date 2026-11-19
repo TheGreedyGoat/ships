@@ -6,28 +6,29 @@ using UnityEngine;
 ///
 /// After fireing it will disengage until they are on reload and then approach again
 /// </summary>
-public class AttackAndDisengage : Behaviour2
+public class AttackAndDisengage : NPCBehaviour
 {
     [HideInInspector]
-    ApproachState approach;
+    StateApproach approach;
 
     [HideInInspector]
-    PrepareBroadSide prepare;
+    StatePrepareBroadSide prepare;
 
     [HideInInspector]
-    DisengageState disengage;
+    StateDisengage disengage;
 
     private float maxAttackDistance;
 
-    protected IDamagable target;
+    [SerializeField]
+    protected MonoHittable target;
 
-    public IDamagable Target => target;
+    public MonoHittable Target => target;
 
     public override void InitializeStates()
     {
         if (target == null)
         {
-            target = Player.Instance.Ship;
+            target = Player.Instance.Ship.HP;
         }
         maxAttackDistance = Ship.Data.MaxFireRange;
 
@@ -35,7 +36,7 @@ public class AttackAndDisengage : Behaviour2
             target,
             transform,
             maxAttackDistance * 0.8f,
-            ApproachState.ApproachType.AimPoint
+            StateApproach.ApproachType.AimPoint
         );
         prepare = new(target, transform, maxAttackDistance);
         disengage = new(target, transform);
@@ -53,8 +54,9 @@ public class AttackAndDisengage : Behaviour2
     {
         base.Update();
         if (
-            CurrentState is DisengageState && cannons.IsReloading(0)
-            || cannons.IsReloading(1)
+            CurrentState is StateDisengage
+            && !cannons.IsReloading(0)
+            && !cannons.IsReloading(1)
         )
         {
             CurrentState = approach;

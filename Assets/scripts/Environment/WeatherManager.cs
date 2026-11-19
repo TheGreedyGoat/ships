@@ -60,6 +60,8 @@ public class WeatherManager : MonoSingleton<WeatherManager>
 
     void Update()
     {
+        if (constantWind)
+            return;
         if (isTurning)
         {
             UpdateWind();

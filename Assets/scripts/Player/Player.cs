@@ -62,7 +62,7 @@ class Player : MonoSingleton<Player>
 
     public void SetPlayerShip(Ship ship)
     {
-        var npc = ship.GetComponent<Core>();
+        var npc = ship.GetComponent<NPCCore>();
         if (npc != null)
         {
             npc.UnassignNPC();

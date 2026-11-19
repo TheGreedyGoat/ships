@@ -1,17 +1,9 @@
 using StatePattern;
 using UnityEngine;
 
-public abstract class Behaviour2 : MonoContext<NPCState>
+[RequireComponent(typeof(NPCCore))]
+public abstract class NPCBehaviour : MonoContext<NPCState>
 {
-    protected enum BehaviourState
-    {
-        Idle,
-        ApproachDistance,
-        MatchHeading,
-        Disengage,
-        PrepareToFire,
-    }
-
     protected Ship ship;
     public Ship Ship => ship;
 
@@ -33,7 +25,7 @@ public abstract class Behaviour2 : MonoContext<NPCState>
 
     public Vector3 DesiredHeading = Vector3.forward;
 
-    public Vector3 GetAimPoint(IDamagable target)
+    public Vector3 GetAimPoint(IHittableObject target)
     {
         return PreAim.PredictPreaimPosition(
             transform,
@@ -44,11 +36,8 @@ public abstract class Behaviour2 : MonoContext<NPCState>
         );
     }
 
-    void Start()
+    public void Setup()
     {
-        // if (target == null)
-        //     target = Player.Instance.Ship.transform;
-
         ship = GetComponent<Ship>();
         body = GetComponent<Rigidbody>();
         movement = GetComponent<ShipMovement>();
@@ -108,5 +97,10 @@ public abstract class Behaviour2 : MonoContext<NPCState>
     public void Steer(float direction)
     {
         movement.Steer(direction);
+    }
+
+    void OnDestroy()
+    {
+        CurrentState.ExitState();
     }
 }
