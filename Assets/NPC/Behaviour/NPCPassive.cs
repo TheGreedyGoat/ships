@@ -1,10 +1,10 @@
 using System.Numerics;
 
-class NPCPassive : NPCBehaviour
+class NPCPassive : NPCGoal
 {
     public override void InitializeStates()
     {
-        CurrentState = new StatePassive();
+        ActiveState = new StatePassive();
         DesiredHeading = MyUtility.RandomDirectionXZ;
     }
 }

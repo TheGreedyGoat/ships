@@ -2,6 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+/// <summary>
+/// Describes a min and max distance from a point.
+/// </summary>
 [Serializable]
 public class DistanceRange
 {
@@ -10,10 +13,21 @@ public class DistanceRange
 
     [SerializeField]
     private float maxDistance;
+
+    /// <summary>
+    /// The minimum distance two points need in order to CheckDistance returning true
+    /// </summary>
     public float MinDistance => minDistance;
+
+    /// <summary>
+    /// The maximum distance two points need in order to CheckDistance returning true
+    /// </summary>
     public float MaxDistance => maxDistance;
 
-    public float DesiredDistance =>
+    /// <summary>
+    /// The distance right between min and max
+    /// </summary>
+    public float MedianDistance =>
         minDistance + (maxDistance - minDistance) * 0.5f;
 
     /// <summary>
@@ -23,6 +37,7 @@ public class DistanceRange
     /// The ideal distance
     /// </param>
     /// <param name="tolerance">
+    /// how far the min and max distances shold be from the desired
     /// </param>
     public static DistanceRange FromTolerance(
         float desiredDist,
@@ -35,6 +50,12 @@ public class DistanceRange
         );
     }
 
+    /// <summary>
+    /// Define the range directly by it's min and max values
+    /// </summary>
+    /// <param name="minDistance"></param>
+    /// <param name="maxDistance"></param>
+    /// <returns></returns>
     public static DistanceRange MinMax(float minDistance, float maxDistance) =>
         new(minDistance, maxDistance);
 

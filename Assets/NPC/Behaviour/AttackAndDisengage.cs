@@ -6,7 +6,7 @@ using UnityEngine;
 ///
 /// After fireing it will disengage until they are on reload and then approach again
 /// </summary>
-public class AttackAndDisengage : NPCBehaviour
+public class AttackAndDisengage : NPCGoal
 {
     [HideInInspector]
     StateApproach approach;
@@ -19,11 +19,20 @@ public class AttackAndDisengage : NPCBehaviour
 
     private float maxAttackDistance;
 
+    /// <summary>
+    /// The target we want to attack
+    /// </summary>
     [SerializeField]
     protected MonoHittable target;
 
+    /// <summary>
+    /// The target we want to attack
+    /// </summary>
     public MonoHittable Target => target;
 
+    /// <summary>
+    ///
+    /// </summary>
     public override void InitializeStates()
     {
         if (target == null)
@@ -47,19 +56,22 @@ public class AttackAndDisengage : NPCBehaviour
 
         disengage.onDistanceReached = approach;
 
-        CurrentState = approach;
+        ActiveState = approach;
     }
 
+    /// <summary>
+    ///
+    /// </summary>
     public override void Update()
     {
         base.Update();
         if (
-            CurrentState is StateDisengage
+            ActiveState is StateDisengage
             && !cannons.IsReloading(0)
             && !cannons.IsReloading(1)
         )
         {
-            CurrentState = approach;
+            ActiveState = approach;
         }
     }
 }

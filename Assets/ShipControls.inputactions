@@ -122,12 +122,12 @@
                     "priority": 0
                 },
                 {
-                    "name": "3rdPErsonAim",
+                    "name": "Aim3rdPerson",
                     "type": "Button",
                     "id": "149a73b5-3020-4cfe-b6af-e31c5a455628",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold(duration=0.01)",
                     "initialStateCheck": false,
                     "priority": 0
                 },
@@ -167,11 +167,11 @@
                 {
                     "name": "",
                     "id": "9acf2bbd-0265-4733-b940-068d399ab835",
-                    "path": "",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "3rdPErsonAim",
+                    "action": "Aim3rdPerson",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

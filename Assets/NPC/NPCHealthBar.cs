@@ -3,6 +3,11 @@ using UnityEngine.UI;
 
 public class NPCHealthBar : MonoBehaviour
 {
+    [SerializeField]
+    float refDist = 10f;
+
+    [SerializeField]
+    float refScale = 0.01f;
     Camera cam;
 
     [SerializeField]
@@ -17,6 +22,12 @@ public class NPCHealthBar : MonoBehaviour
 
     void Update()
     {
+        float dist = Vector3.Distance(
+            cam.transform.position,
+            transform.position
+        );
+        transform.localScale = Vector3.one * refScale * dist / refDist;
+
         transform.rotation = Quaternion.LookRotation(
             transform.position - cam.transform.position
         );

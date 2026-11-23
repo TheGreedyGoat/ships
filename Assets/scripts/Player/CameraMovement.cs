@@ -72,6 +72,9 @@ public class CameraMovement : MonoSingleton<CameraMovement>
     private const float Inv180 = 1 / 180f;
     public int FacedBroadSide => 1 - Mathf.FloorToInt(CurrentYaw * Inv180);
 
+    [SerializeField]
+    private bool lockControls = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Awake()
     {
@@ -83,7 +86,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
     void Update()
     {
         var playerShip = Player.Instance.Ship;
-        if (playerShip == null)
+        if (lockControls || playerShip == null)
             return;
 
         if (StayEven && !IsFirstPerson)
@@ -170,7 +173,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
 
     public void RecieveRotationInput(Vector2 value)
     {
-        if (isInTransition)
+        if (isInTransition || lockControls)
             return;
         Yaw(value.x);
         Pitch(value.y);
@@ -178,7 +181,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
 
     public void RecieveZoomInput(float value)
     {
-        if (IsFirstPerson || isInTransition)
+        if (IsFirstPerson || isInTransition || lockControls)
             return;
         Zoom(value);
     }

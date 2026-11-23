@@ -1,13 +1,18 @@
 using System;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
+/// <summary>
+/// The main script for every NPC
+/// </summary>
 public class NPCCore : MonoBehaviour
 {
     Ship ship => GetComponent<Ship>();
 
-    NPCBehaviour Behaviour;
+    NPCGoal Behaviour;
 
+    /// <summary>
+    /// The health bar shown above the NPC
+    /// </summary>
     public NPCHealthBar HealthBar;
 
     NPCCannons CannonController;
@@ -17,7 +22,7 @@ public class NPCCore : MonoBehaviour
 
     public void Setup()
     {
-        Behaviour = GetComponent<NPCBehaviour>();
+        Behaviour = GetComponent<NPCGoal>();
         movement = GetComponent<ShipMovement>();
         if (CannonController == null)
         {
@@ -45,7 +50,7 @@ public class NPCCore : MonoBehaviour
     }
 
     public T SetBehaviour<T>(Action<T> config = null)
-        where T : NPCBehaviour
+        where T : NPCGoal
     {
         var next = GetComponent<T>() ?? gameObject.AddComponent<T>();
         if (Behaviour != null && Behaviour != next)

@@ -208,12 +208,12 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""3rdPErsonAim"",
+                    ""name"": ""Aim3rdPerson"",
                     ""type"": ""Button"",
                     ""id"": ""149a73b5-3020-4cfe-b6af-e31c5a455628"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold(duration=0.01)"",
                     ""initialStateCheck"": false,
                     ""priority"": 0
                 },
@@ -253,11 +253,11 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""9acf2bbd-0265-4733-b940-068d399ab835"",
-                    ""path"": """",
+                    ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""3rdPErsonAim"",
+                    ""action"": ""Aim3rdPerson"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -388,7 +388,7 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
         // Weaponry
         m_Weaponry = asset.FindActionMap("Weaponry", throwIfNotFound: true);
         m_Weaponry_FirstPersonFire = m_Weaponry.FindAction("FirstPersonFire", throwIfNotFound: true);
-        m_Weaponry__3rdPErsonAim = m_Weaponry.FindAction("3rdPErsonAim", throwIfNotFound: true);
+        m_Weaponry_Aim3rdPerson = m_Weaponry.FindAction("Aim3rdPerson", throwIfNotFound: true);
         m_Weaponry_DirectFireLeft = m_Weaponry.FindAction("DirectFireLeft", throwIfNotFound: true);
         m_Weaponry_DirectFireRight = m_Weaponry.FindAction("DirectFireRight", throwIfNotFound: true);
         // Camera
@@ -586,7 +586,7 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Weaponry;
     private List<IWeaponryActions> m_WeaponryActionsCallbackInterfaces = new List<IWeaponryActions>();
     private readonly InputAction m_Weaponry_FirstPersonFire;
-    private readonly InputAction m_Weaponry__3rdPErsonAim;
+    private readonly InputAction m_Weaponry_Aim3rdPerson;
     private readonly InputAction m_Weaponry_DirectFireLeft;
     private readonly InputAction m_Weaponry_DirectFireRight;
     /// <summary>
@@ -605,9 +605,9 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @FirstPersonFire => m_Wrapper.m_Weaponry_FirstPersonFire;
         /// <summary>
-        /// Provides access to the underlying input action "Weaponry/_3rdPErsonAim".
+        /// Provides access to the underlying input action "Weaponry/Aim3rdPerson".
         /// </summary>
-        public InputAction @_3rdPErsonAim => m_Wrapper.m_Weaponry__3rdPErsonAim;
+        public InputAction @Aim3rdPerson => m_Wrapper.m_Weaponry_Aim3rdPerson;
         /// <summary>
         /// Provides access to the underlying input action "Weaponry/DirectFireLeft".
         /// </summary>
@@ -645,9 +645,9 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
             @FirstPersonFire.started += instance.OnFirstPersonFire;
             @FirstPersonFire.performed += instance.OnFirstPersonFire;
             @FirstPersonFire.canceled += instance.OnFirstPersonFire;
-            @_3rdPErsonAim.started += instance.On_3rdPErsonAim;
-            @_3rdPErsonAim.performed += instance.On_3rdPErsonAim;
-            @_3rdPErsonAim.canceled += instance.On_3rdPErsonAim;
+            @Aim3rdPerson.started += instance.OnAim3rdPerson;
+            @Aim3rdPerson.performed += instance.OnAim3rdPerson;
+            @Aim3rdPerson.canceled += instance.OnAim3rdPerson;
             @DirectFireLeft.started += instance.OnDirectFireLeft;
             @DirectFireLeft.performed += instance.OnDirectFireLeft;
             @DirectFireLeft.canceled += instance.OnDirectFireLeft;
@@ -668,9 +668,9 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
             @FirstPersonFire.started -= instance.OnFirstPersonFire;
             @FirstPersonFire.performed -= instance.OnFirstPersonFire;
             @FirstPersonFire.canceled -= instance.OnFirstPersonFire;
-            @_3rdPErsonAim.started -= instance.On_3rdPErsonAim;
-            @_3rdPErsonAim.performed -= instance.On_3rdPErsonAim;
-            @_3rdPErsonAim.canceled -= instance.On_3rdPErsonAim;
+            @Aim3rdPerson.started -= instance.OnAim3rdPerson;
+            @Aim3rdPerson.performed -= instance.OnAim3rdPerson;
+            @Aim3rdPerson.canceled -= instance.OnAim3rdPerson;
             @DirectFireLeft.started -= instance.OnDirectFireLeft;
             @DirectFireLeft.performed -= instance.OnDirectFireLeft;
             @DirectFireLeft.canceled -= instance.OnDirectFireLeft;
@@ -865,12 +865,12 @@ public partial class @ShipControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnFirstPersonFire(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "3rdPErsonAim" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Aim3rdPerson" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void On_3rdPErsonAim(InputAction.CallbackContext context);
+        void OnAim3rdPerson(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "DirectFireLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

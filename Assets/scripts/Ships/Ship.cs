@@ -34,6 +34,8 @@ public class Ship : MonoBehaviour
 
     void Start()
     {
+        Vector3 eulerCache = transform.eulerAngles;
+        transform.eulerAngles = Vector3.zero;
         Bake();
         if (isPlayer)
         {
@@ -49,6 +51,7 @@ public class Ship : MonoBehaviour
             WaveField.Instance.GetHeight(transform.position),
             transform.position.z
         );
+        transform.eulerAngles = eulerCache;
         body = GetComponent<Rigidbody>();
         // OnDestroyed
     }
@@ -148,6 +151,7 @@ public class Ship : MonoBehaviour
         }
 
         Data.MaxFireRange = longestDistance;
+        cannons.ResetCannonRotations();
     }
 
     //

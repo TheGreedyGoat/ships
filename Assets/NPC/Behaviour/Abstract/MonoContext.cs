@@ -3,20 +3,34 @@ using UnityEngine;
 
 namespace StatePattern
 {
+    /// <summary>
+    /// A State machine context wich also inherits from Monovbehaviour
+    /// </summary>
+    /// <typeparam name="T">
+    /// The Type of States the context should use
+    /// </typeparam>
     public abstract class MonoContext<T> : MonoBehaviour, IStateContext
         where T : IState
     {
-        private T currentState;
+        private T activeState;
+
+        /// <summary>
+        /// Initilaize States is callede in Start.
+        /// Use to setup all state instances
+        /// </summary>
         public abstract void InitializeStates();
 
-        public T CurrentState
+        /// <summary>
+        /// The concrete state the State Machine is currently in.
+        /// </summary>
+        public T ActiveState
         {
-            get => currentState;
+            get => activeState;
             set
             {
-                currentState?.ExitState();
-                currentState = value;
-                currentState.Enterstate(this);
+                activeState?.ExitState();
+                activeState = value;
+                activeState.EnterState(this);
             }
         }
 
@@ -25,32 +39,12 @@ namespace StatePattern
             InitializeStates();
         }
 
+        /// <summary>
+        /// Unity Update
+        /// </summary>
         public virtual void Update()
         {
-            currentState.UpdateState();
+            activeState.UpdateState();
         }
-    }
-
-    // just some testing bs
-    public class TestImpl : MonoContext<TestState>
-    {
-        [HideInInspector]
-        public TestState state1;
-
-        public override void InitializeStates()
-        {
-            state1 = new();
-            CurrentState = state1;
-        }
-    }
-
-    [Serializable]
-    public class TestState : IState
-    {
-        public void Enterstate(IStateContext context) { }
-
-        public void ExitState() { }
-
-        public void UpdateState() { }
     }
 }

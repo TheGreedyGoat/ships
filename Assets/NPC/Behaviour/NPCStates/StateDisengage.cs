@@ -31,7 +31,7 @@ public class StateDisengage : NPCState
                 > desiredDistance
         )
         {
-            context.CurrentState = onDistanceReached;
+            context.ActiveState = onDistanceReached;
         }
     }
 }

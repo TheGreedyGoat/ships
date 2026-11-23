@@ -1,15 +1,31 @@
 using StatePattern;
 using UnityEngine;
 
+/// <summary>
+/// Defines what the NPC wants to achieve at the current moment. This could be attacking/ destroying a target, getting away from something or just heading for a destination
+/// </summary>
 [RequireComponent(typeof(NPCCore))]
-public abstract class NPCBehaviour : MonoContext<NPCState>
+public abstract class NPCGoal : MonoContext<NPCState>
 {
+    /// <summary>
+    /// The ship this NPC is controlling
+    /// </summary>
     protected Ship ship;
+
+    /// <summary>
+    /// The ship this NPC is controlling
+    /// </summary>
     public Ship Ship => ship;
 
+    /// <summary>
+    /// </summary>
     protected NPCCannons cannonController;
-    protected ShipCannons cannons => cannonController.Cannons;
+
+    ///
     public NPCCannons CannonController => cannonController;
+
+    ///
+    protected ShipCannons cannons => cannonController.Cannons;
 
     float maxYawSpeed = 20;
 
@@ -23,10 +39,21 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
 
     Rigidbody body;
 
+    /// <summary>
+    /// The NPC will always try steer towards this heading
+    /// </summary>
     public Vector3 DesiredHeading = Vector3.forward;
 
+    /// <summary>
+    /// disables Update and FixedUpdate (The states aswell as this lose control over the ship)
+    /// </summary>
     public bool IsDisabled = false;
 
+    /// <summary>
+    /// Returns the point the NPC would have to fire at to hit it's target
+    /// </summary>
+    /// <param name="target"></param>
+    /// <returns></returns>
     public Vector3 GetAimPoint(IHittableObject target)
     {
         return PreAim.PredictPreaimPosition(
@@ -38,6 +65,7 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
         );
     }
 
+    ///
     public void Setup()
     {
         ship = GetComponent<Ship>();
@@ -53,6 +81,7 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
         InitializeStates();
     }
 
+    ///
     public override void Update()
     {
         if (IsDisabled)
@@ -67,6 +96,12 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
         SteerTowardsHeading(DesiredHeading);
     }
 
+    /// <summary>
+    /// With his heading the NPC will face one of it's broadsides on the target.
+    /// It chooses the broadside that is already "closer" to face it
+    /// </summary>
+    /// <param name="aimTarget"></param>
+    /// <returns></returns>
     public Vector3 GetHeadingForClosestBroadSide(Vector3 aimTarget)
     {
         var dirToTarget = (aimTarget - transform.position).normalized;
@@ -98,11 +133,19 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
         Steer(steerValue);
     }
 
-    public void SetSailState(int state)
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="state"></param>
+    public void SetSailState(float state)
     {
         sail.sailState = state;
     }
 
+    /// <summary>
+    ///
+    /// </summary>
+    /// <param name="direction"></param>
     public void Steer(float direction)
     {
         movement.Steer(direction);
@@ -110,6 +153,6 @@ public abstract class NPCBehaviour : MonoContext<NPCState>
 
     void OnDestroy()
     {
-        CurrentState.ExitState();
+        ActiveState.ExitState();
     }
 }

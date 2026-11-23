@@ -174,7 +174,7 @@ public class ShipCannons : MonoBehaviour
             Vector2.zero,
             Vector2.zero,
         };
-        ResetCannonRotations();
+        // ResetCannonRotations();
     }
 
     //

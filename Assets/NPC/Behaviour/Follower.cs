@@ -1,26 +1,43 @@
 using UnityEditor.HardwareProfiles;
 using UnityEngine;
 
-public class Follower : NPCBehaviour
+/// <summary>
+/// This NPC just follows a target.
+/// It approaches up to a certain DistanceRange.
+/// While in range it then tries to align itself with the targets current heading
+/// </summary>
+public class Follower : NPCGoal
 {
     StateApproach approach;
     StateAlignWithTarget align;
 
     StateDisengage disengage;
 
+    /// <summary>
+    /// The target to follow
+    /// </summary>
     [SerializeField]
     protected MonoHittable target;
 
+    /// <summary>
+    /// The NPC will primarily try staying within this range before aligning it's heading
+    /// </summary>
     public DistanceRange DesiredRange;
 
+    /// <summary>
+    /// Turns Gizmos on and off
+    /// </summary>
     public bool ShowGizmos = true;
 
+    /// <summary>
+    /// s
+    /// </summary>
     public override void InitializeStates()
     {
         approach = new StateApproach(
             target,
             transform,
-            DesiredRange.DesiredDistance,
+            DesiredRange.MedianDistance,
             StateApproach.ApproachType.Postition
         );
 
@@ -29,7 +46,7 @@ public class Follower : NPCBehaviour
         disengage = new StateDisengage(
             target,
             transform,
-            DesiredRange.DesiredDistance
+            DesiredRange.MedianDistance
         );
 
         approach.onInRange = align;
@@ -39,7 +56,7 @@ public class Follower : NPCBehaviour
 
         disengage.onDistanceReached = align;
 
-        CurrentState = approach;
+        ActiveState = approach;
     }
 
     //
@@ -63,7 +80,7 @@ public class Follower : NPCBehaviour
         Gizmos.color = Color.green;
         MyGizmos.DrawCircle(
             target.GetPosition(),
-            DesiredRange.DesiredDistance,
+            DesiredRange.MedianDistance,
             10
         );
     }

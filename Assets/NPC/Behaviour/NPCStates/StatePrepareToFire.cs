@@ -26,7 +26,7 @@ public class StatePrepareBroadSide : NPCState
     {
         if (Vector3.Distance(self.position, target.GetPosition()) > maxDistance)
         {
-            context.CurrentState = onOutOfRange;
+            context.ActiveState = onOutOfRange;
             return;
         }
         if (
@@ -36,7 +36,7 @@ public class StatePrepareBroadSide : NPCState
             )
         )
         {
-            context.CurrentState = onFired;
+            context.ActiveState = onFired;
         }
         context.DesiredHeading = context.GetHeadingForClosestBroadSide(
             context.GetAimPoint(target)

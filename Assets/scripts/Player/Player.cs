@@ -4,6 +4,7 @@ using Mono.Cecil.Cil;
 using UnityCommunity.UnitySingleton;
 using UnityEditor.XR;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
 class Player : MonoSingleton<Player>
@@ -17,6 +18,9 @@ class Player : MonoSingleton<Player>
     private CameraMovement _cam => CameraMovement.Instance;
 
     private bool isFirstPerson;
+
+    // [SerializeField]
+    // private bool lockControls = false;
 
     //
     //  ######   ######## ######## ######## ######## ########   ######
@@ -201,6 +205,14 @@ class Player : MonoSingleton<Player>
         var fpFire = actions.FindAction("FirstPersonFire");
 
         Bind(fpFire, InputMode.OnPerformed, UpdateMethod.Default, OnFPFire);
+
+        var tpAim = actions.FindAction("Aim3rdPerson");
+        Bind(
+            tpAim,
+            InputMode.OnPerfomedAndReleased,
+            UpdateMethod.Default,
+            OnThirdPersonAim
+        );
     }
 
     void UnbindAll()
@@ -266,13 +278,13 @@ class Player : MonoSingleton<Player>
     }
 
     //
-    // ######## #### ########  ########
-    // ##        ##  ##     ## ##
-    // ##        ##  ##     ## ##
-    // ######    ##  ########  ######
-    // ##        ##  ##   ##   ##
-    // ##        ##  ##    ##  ##
-    // ##       #### ##     ## ########
+    //    ###    #### ##     ##       ###    ##    ## ########     ######## #### ########  ########
+    //   ## ##    ##  ###   ###      ## ##   ###   ## ##     ##    ##        ##  ##     ## ##
+    //  ##   ##   ##  #### ####     ##   ##  ####  ## ##     ##    ##        ##  ##     ## ##
+    // ##     ##  ##  ## ### ##    ##     ## ## ## ## ##     ##    ######    ##  ########  ######
+    // #########  ##  ##     ##    ######### ##  #### ##     ##    ##        ##  ##   ##   ##
+    // ##     ##  ##  ##     ##    ##     ## ##   ### ##     ##    ##        ##  ##    ##  ##
+    // ##     ## #### ##     ##    ##     ## ##    ## ########     ##       #### ##     ## ########
     //
 
     void OnDirectFireLeft(InputAction action)
@@ -292,6 +304,14 @@ class Player : MonoSingleton<Player>
         {
             Cannons.ResetCannonRotations();
         }
+    }
+
+    void OnThirdPersonAim(InputAction action)
+    {
+        if (isFirstPerson)
+            return;
+        PlayerCannons.SetAimVisibility(0, action.IsPressed());
+        PlayerCannons.SetAimVisibility(1, action.IsPressed());
     }
 
     void OnFPFire(InputAction _)
