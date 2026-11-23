@@ -4,6 +4,7 @@ using UnityCommunity.UnitySingleton;
 using UnityEngine;
 using UnityEngine.InputSystem.Composites;
 
+[ExecuteInEditMode]
 public class WaveField : MonoSingleton<WaveField>
 {
     [SerializeField]
@@ -21,14 +22,18 @@ public class WaveField : MonoSingleton<WaveField>
     float[] waveLengths = new float[100];
     Vector4[] directions = new Vector4[100];
 
+    [SerializeField]
+    bool UpdateInEditMode;
+
     float GetScaledTime(int index)
     {
         return Time.fixedTime * waves[index].Speed;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void FixedUpdate()
+    void Update()
     {
+        if (!(UpdateInEditMode || Application.isPlaying))
+            return;
         for (int i = 0; i < waves.Length; i++)
         {
             waveSpeeds[i] = waves[i].Speed;
