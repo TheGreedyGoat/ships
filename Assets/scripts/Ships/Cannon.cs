@@ -3,8 +3,9 @@ using UnityEngine;
 public class Cannon : MonoBehaviour
 {
     Vector3 directionOfFire = new Vector3(1, 0, 0);
+    public IHittableObject Owner;
 
-    public void Fire(Rigidbody prefab, float force, float spread)
+    public void Fire(CannonBall prefab, float force, float spread)
     {
         Vector3 fireAxis = transform.TransformDirection(
             RandomizeDirection(spread) * directionOfFire
@@ -15,6 +16,8 @@ public class Cannon : MonoBehaviour
             Quaternion.identity
         );
         ball.linearVelocity = fireAxis * force;
+        ball.shooter = Owner;
+
         // AddForce(fireAxis * force, ForceMode.Acceleration);
     }
 

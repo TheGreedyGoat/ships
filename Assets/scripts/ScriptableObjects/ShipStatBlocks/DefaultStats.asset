@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShipStatBlock
   lateralFrictionFactor: 1.5
   longitudalFrictionFactor: 0.3
-  turningAgility: 0.6
-  acceleration: 2.58
-  reloadTimeSeconds: 10
+  turningAgility: 100
+  acceleration: 2
   MinPropulsionAngle: 15
+  MaxHP: 100

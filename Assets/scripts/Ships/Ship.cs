@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using Unity.Mathematics;
 using UnityEngine;
@@ -8,6 +9,9 @@ public class Ship : MonoBehaviour
 {
     [SerializeField]
     public ShipStatBlock stats;
+
+    [SerializeField, Range(0, 1)]
+    float rammingDamageFactor = 0.1f;
 
     public CannonStats CannonStats;
 
@@ -23,6 +27,9 @@ public class Ship : MonoBehaviour
 
     private bool isBaked = false;
 
+    private List<Action<float, IHittableObject>> onDamgeSubscriptionList;
+    private List<Action> onDestroySubscriptionList;
+
     public bool IsBaked
     {
         get => isBaked;
@@ -31,6 +38,8 @@ public class Ship : MonoBehaviour
     public Action OnDestroyed;
 
     private Rigidbody body;
+
+    bool ready = false;
 
     void Start()
     {
@@ -53,7 +62,15 @@ public class Ship : MonoBehaviour
         );
         transform.eulerAngles = eulerCache;
         body = GetComponent<Rigidbody>();
+        ready = true;
+        ResolveSubscriptionQueues();
         // OnDestroyed
+    }
+
+    void Update()
+    {
+        if (transform.position.y < -50)
+            Destroy(gameObject);
     }
 
     // public void SubscribeDestroyedEvent(Action action)
@@ -99,15 +116,6 @@ public class Ship : MonoBehaviour
         core.Setup();
     }
 
-    public void RemoveNPC()
-    {
-        var npc = GetComponent<NPCCore>();
-        if (npc != null)
-        {
-            npc.UnassignNPC();
-        }
-    }
-
     public void Bake()
     {
         if (isBaked)
@@ -125,7 +133,7 @@ public class Ship : MonoBehaviour
         }
         hp = GetComponent<HitPoints>();
 
-        hp.max = stats.MaxHP;
+        hp.Max = stats.MaxHP;
         hp.OnDestroyed += On0HitPoints;
         CalculateCannonRange();
 
@@ -187,8 +195,56 @@ public class Ship : MonoBehaviour
     // ########    ###    ######## ##    ##    ##     ######
     //
 
+    public void ResolveSubscriptionQueues()
+    {
+        if (!ready)
+        {
+            Debug.LogWarning("Ship is not ready to subscribe actions");
+        }
+
+        if (onDamgeSubscriptionList != null)
+        {
+            foreach (var a in onDamgeSubscriptionList)
+            {
+                SubscribeDamage(a);
+            }
+        }
+        if (onDestroySubscriptionList != null)
+        {
+            foreach (var a in onDestroySubscriptionList)
+            {
+                SubscribeDestroyed(a);
+            }
+        }
+
+        onDamgeSubscriptionList = null;
+        onDestroySubscriptionList = null;
+    }
+
+    public void SubscribeDamage(Action<float, IHittableObject> action)
+    {
+        if (!ready)
+        {
+            onDamgeSubscriptionList ??= new();
+            onDamgeSubscriptionList.Add(action);
+            return;
+        }
+        hp.OnDamaged += action;
+    }
+
+    public void UnsubscribeDamage(Action<float, IHittableObject> action)
+    {
+        hp.OnDamaged -= action;
+    }
+
     public void SubscribeDestroyed(Action action)
     {
+        if (!ready)
+        {
+            onDestroySubscriptionList ??= new();
+            onDestroySubscriptionList.Add(action);
+            return;
+        }
         hp.OnDestroyed += action;
     }
 
@@ -200,5 +256,24 @@ public class Ship : MonoBehaviour
     void OnDestroy()
     {
         hp.OnDestroyed -= On0HitPoints;
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        print("HEEEEY!");
+        if (collision.body is Rigidbody)
+        {
+            float combinedMass = body.mass + ((Rigidbody)collision.body).mass;
+            float relativeSpeedSqr = collision.relativeVelocity.sqrMagnitude;
+            float kineticEnergy = 0.5f * combinedMass + relativeSpeedSqr;
+
+            float damageWeight = 1 - body.mass / combinedMass;
+            float totalDamage = kineticEnergy * rammingDamageFactor;
+
+            hp.TakeDamage(
+                totalDamage * damageWeight,
+                collision.gameObject.GetComponent<MonoHittable>()
+            );
+        }
     }
 }

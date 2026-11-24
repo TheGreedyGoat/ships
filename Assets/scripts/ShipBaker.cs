@@ -40,6 +40,9 @@ public class Shipbaker : MonoSingleton<Shipbaker>
     [SerializeField, Range(0, 1)]
     float YawInertiaTensorFactor = 0.5f;
 
+    [SerializeField]
+    PhysicsMaterial physics;
+
     public void BakeShip(Ship ship)
     {
         var shipData = ship.Data;
@@ -147,6 +150,7 @@ public class Shipbaker : MonoSingleton<Shipbaker>
 
         collider.convex = true;
         collider.sharedMesh = mesh;
+        collider.sharedMaterial = physics;
 
         filter.mesh = mesh;
         mesh.SetPreBakeCollisionMesh(true, true);
@@ -210,6 +214,16 @@ public class Shipbaker : MonoSingleton<Shipbaker>
         );
     }
 
+    //
+    // ########  ####  ######   #### ########  ########   #######  ########  ##    ##
+    // ##     ##  ##  ##    ##   ##  ##     ## ##     ## ##     ## ##     ##  ##  ##
+    // ##     ##  ##  ##         ##  ##     ## ##     ## ##     ## ##     ##   ####
+    // ########   ##  ##   ####  ##  ##     ## ########  ##     ## ##     ##    ##
+    // ##   ##    ##  ##    ##   ##  ##     ## ##     ## ##     ## ##     ##    ##
+    // ##    ##   ##  ##    ##   ##  ##     ## ##     ## ##     ## ##     ##    ##
+    // ##     ## ####  ######   #### ########  ########   #######  ########     ##
+    //
+
     private void SetupRigidBody(Ship ship)
     {
         var body = ship.GetComponent<Rigidbody>();
@@ -219,14 +233,14 @@ public class Shipbaker : MonoSingleton<Shipbaker>
         body.centerOfMass = new(0, 0, autoCOM.z);
 
         body.automaticInertiaTensor = true;
-        var autoTensor = body.inertiaTensor;
-        body.automaticInertiaTensor = false;
-        body.inertiaTensor =
-            new Vector3(
-                autoTensor.x * YawInertiaTensorFactor,
-                autoTensor.y * YawInertiaTensorFactor,
-                autoTensor.z
-            ) / body.mass;
+        // var autoTensor = body.inertiaTensor;
+        // body.automaticInertiaTensor = false;
+        // body.inertiaTensor =
+        //     new Vector3(
+        //         autoTensor.x * YawInertiaTensorFactor,
+        //         autoTensor.y * YawInertiaTensorFactor,
+        //         autoTensor.z
+        //     ) / body.mass;
     }
 
     string GetShipName(int cannonDecks, int cannonColumns) =>

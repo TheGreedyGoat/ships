@@ -6,7 +6,7 @@ using UnityEngine;
 )]
 public class CannonStats : ScriptableObject
 {
-    public Rigidbody CannonBall;
+    public CannonBall CannonBall;
 
     [Min(1)]
     public float CannonBallSpeed;

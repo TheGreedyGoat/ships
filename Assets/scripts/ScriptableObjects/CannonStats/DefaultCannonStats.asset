@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 465741753b3189346bd3b5a2842276a0, type: 3}
   m_Name: DefaultCannonStats
   m_EditorClassIdentifier: Assembly-CSharp::CannonStats
-  CannonBall: {fileID: 5285272931615804240, guid: 3be9a87baa6bc074d9ff98b71256e209, type: 3}
+  CannonBall: {fileID: 7690378435560379457, guid: 3be9a87baa6bc074d9ff98b71256e209, type: 3}
   CannonBallSpeed: 40
-  ReloadTimeSeconds: 5
+  ReloadTimeSeconds: 10
   ElevationLimitDeg: 20
-  TraversalLimitDeg: 20
+  TraversalLimitDeg: 50
   SpreadDeg: 1

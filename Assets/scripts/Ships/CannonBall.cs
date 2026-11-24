@@ -1,6 +1,4 @@
-using Unity.Burst;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CannonBall : MonoBehaviour
@@ -9,6 +7,27 @@ public class CannonBall : MonoBehaviour
 
     [SerializeField]
     ParticleSystem impactBurst;
+
+    Rigidbody body;
+
+    public Rigidbody Body
+    {
+        get
+        {
+            if (body == null)
+            {
+                body = GetComponent<Rigidbody>();
+            }
+            return body;
+        }
+    }
+
+    public IHittableObject shooter;
+    public Vector3 linearVelocity
+    {
+        get => Body.linearVelocity;
+        set => Body.linearVelocity = value;
+    }
 
     void Update()
     {
@@ -26,7 +45,7 @@ public class CannonBall : MonoBehaviour
             return;
         if (other.TryGetComponent(out IHittableObject damagable))
         {
-            damagable.TakeDamage(1);
+            damagable.TakeDamage(1, shooter);
             if (impactBurst != null)
             {
                 Instantiate(

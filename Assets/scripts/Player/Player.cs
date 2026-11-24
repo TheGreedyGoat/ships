@@ -66,11 +66,6 @@ class Player : MonoSingleton<Player>
 
     public void SetPlayerShip(Ship ship)
     {
-        var npc = ship.GetComponent<NPCCore>();
-        if (npc != null)
-        {
-            npc.UnassignNPC();
-        }
         this.ship = ship;
         Cam.transform.parent = ship.transform;
         Cam.transform.localPosition = ship.Data.LocalCameraPos;

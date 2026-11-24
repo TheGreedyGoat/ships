@@ -47,7 +47,7 @@ public class ShipCannons : MonoBehaviour
     public int CannonColumns => Ship.Data.CannonColumns;
     CameraMovement cam => CameraMovement.Instance;
     public Cannon[] Cannons => cannons;
-    Rigidbody cannonBallPrefab => Stats.CannonBall;
+    CannonBall cannonBallPrefab => Stats.CannonBall;
     public int CannonsPerBroadSide => CannonColumns * CannonDecks;
     public float[] ReloadTimes => reloadTimes;
 
@@ -151,7 +151,9 @@ public class ShipCannons : MonoBehaviour
         {
             for (int c = 0; c < CannonColumns; c++)
             {
-                cannons[Index(0, d, c)] = Instantiate(
+                int left = Index(0, d, c);
+                int right = Index(1, d, c);
+                cannons[left] = Instantiate(
                         prefab,
                         transform.TransformPoint(cannonPos[0, d, c]),
                         defaultCannonRotations[0] * transform.rotation,
@@ -159,13 +161,15 @@ public class ShipCannons : MonoBehaviour
                     )
                     .GetComponent<Cannon>();
 
-                cannons[Index(1, d, c)] = Instantiate(
+                cannons[right] = Instantiate(
                         prefab,
                         transform.TransformPoint(cannonPos[1, d, c]),
                         transform.rotation,
                         transform
                     )
                     .GetComponent<Cannon>();
+                cannons[left].Owner = Ship.HP;
+                cannons[right].Owner = Ship.HP;
             }
         }
 

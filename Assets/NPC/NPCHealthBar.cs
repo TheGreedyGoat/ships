@@ -1,3 +1,5 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +15,12 @@ public class NPCHealthBar : MonoBehaviour
     [SerializeField]
     Image image;
 
+    public String Policy = "";
+    public String Goal = "";
+    public String Action = "";
+
+    [SerializeField]
+    TextMeshProUGUI debugTextDisplay;
     public HitPoints HP;
 
     void Start()
@@ -32,6 +40,9 @@ public class NPCHealthBar : MonoBehaviour
             transform.position - cam.transform.position
         );
 
-        image.fillAmount = HP.Current / HP.max;
+        image.fillAmount = HP.Current / HP.Max;
+
+        debugTextDisplay.text =
+            $"Policy: {Policy}\nGoal: {Goal}\nAction:{Action}";
     }
 }

@@ -19,10 +19,14 @@ public class Buoyancy : MonoBehaviour
     public BuoyancySettings settings;
 
     [SerializeField]
-    public float DecayRate = 1;
+    public float SinkRate = 1;
+    float ForceMultiplier = 1;
 
     [SerializeField]
     float MinSinkRate = 0.2f;
+
+    [SerializeField]
+    float SinkTimeSeconds = 10;
 
     // [SerializeField]
 
@@ -98,7 +102,8 @@ public class Buoyancy : MonoBehaviour
         foreach (var swimmer in Swimmers)
         {
             float depth = swimmer.GetDepth();
-            Vector3 force = depth * settings.Force * -Physics.gravity;
+            Vector3 force =
+                depth * settings.Force * ForceMultiplier * -Physics.gravity;
             Vector3 pointV = body.GetPointVelocity(swimmer.transform.position);
             force -= Vector3.up * (pointV.y * settings.Damping);
 
@@ -154,7 +159,14 @@ public class Buoyancy : MonoBehaviour
             s.transform.localPosition =
                 s.transform.localPosition
                 + Vector3.up
-                    * (DecayRate * Time.fixedDeltaTime * sinkWeights[i]);
+                    * (SinkRate * Time.fixedDeltaTime * sinkWeights[i]);
+        }
+        ForceMultiplier *= 0.99f;
+
+        SinkTimeSeconds -= Time.fixedDeltaTime;
+        if (SinkTimeSeconds < 0)
+        {
+            Destroy(this);
         }
     }
 }

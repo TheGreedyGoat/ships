@@ -15,7 +15,7 @@ namespace StatePattern
         private T activeState;
 
         /// <summary>
-        /// Initilaize States is callede in Start.
+        /// Initilaize States is called in Start.
         /// Use to setup all state instances
         /// </summary>
         public abstract void InitializeStates();
@@ -23,7 +23,7 @@ namespace StatePattern
         /// <summary>
         /// The concrete state the State Machine is currently in.
         /// </summary>
-        public T ActiveState
+        public virtual T ActiveState
         {
             get => activeState;
             set
@@ -34,17 +34,12 @@ namespace StatePattern
             }
         }
 
-        private void Start()
-        {
-            InitializeStates();
-        }
-
         /// <summary>
         /// Unity Update
         /// </summary>
         public virtual void Update()
         {
-            activeState.UpdateState();
+            activeState?.UpdateState();
         }
     }
 }

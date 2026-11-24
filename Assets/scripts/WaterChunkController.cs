@@ -10,23 +10,30 @@ public class WaterChunkController : MonoBehaviour
     private static WaterChunkController _instance;
     public static WaterChunkController instance
     {
-        get
-        {
-            return _instance;
-        }
+        get { return _instance; }
     }
-    [SerializeField][Range(10, 100)] int chunkResolution = 10;
-    [SerializeField][Range(10, 20)] float chunkWidth;
-    [SerializeField] int numChunks = 1;
+
+    [SerializeField]
+    [Range(10, 100)]
+    int chunkResolution = 10;
+
+    [SerializeField]
+    [Range(10, 20)]
+    float chunkWidth;
+
+    [SerializeField]
+    int numChunks = 1;
 
     private Mesh flatMesh;
 
-    public Mesh flat { get => flatMesh; }
+    public Mesh flat
+    {
+        get => flatMesh;
+    }
 
-    [SerializeField] Material chunkMaterial;
+    [SerializeField]
+    Material chunkMaterial;
     public int[] removeTriIndices;
-
-
 
     void Awake()
     {
@@ -37,7 +44,6 @@ public class WaterChunkController : MonoBehaviour
         _instance = this;
         BuildFlat();
         SpawnChunks();
-
     }
 
     void BuildFlat()
@@ -60,7 +66,6 @@ public class WaterChunkController : MonoBehaviour
                 vertices.Add(new Vector3(x, 0, z));
                 if (i < extendedRes - 1 && j < extendedRes - 1)
                 {
-
                     int quadIndex = i * extendedRes + j;
 
                     int indexTL = j * extendedRes + i;
@@ -78,13 +83,11 @@ public class WaterChunkController : MonoBehaviour
                     triangles.Add(indexBL);
                     triangles.Add(indexTL);
 
-
-                    ///    TL___TR
-                    ///     |\ 0 |
-                    ///     | \  |
-                    ///     |1 \ |
-                    ///   BL|___\|BR
-
+                    //    TL___TR
+                    //     |\ 0 |
+                    //     | \  |
+                    //     |1 \ |
+                    //   BL|___\|BR
                 }
             }
         }
@@ -92,7 +95,7 @@ public class WaterChunkController : MonoBehaviour
         flatMesh = new Mesh
         {
             vertices = vertices.ToArray(),
-            triangles = triangles.ToArray()
+            triangles = triangles.ToArray(),
         };
         int res = extendedRes;
         int quadsPerRow = res - 1;
@@ -102,10 +105,14 @@ public class WaterChunkController : MonoBehaviour
         {
             for (int j = 0; j < quadsPerRow; j++)
             {
-                bool isBorder = i == 0 || j == 0 ||
-                                i == quadsPerRow - 1 || j == quadsPerRow - 1;
+                bool isBorder =
+                    i == 0
+                    || j == 0
+                    || i == quadsPerRow - 1
+                    || j == quadsPerRow - 1;
 
-                if (!isBorder) continue;
+                if (!isBorder)
+                    continue;
 
                 int firstIndex = (i * quadsPerRow + j) * 6;
                 for (int k = 0; k < 6; k++)
@@ -145,9 +152,7 @@ public class WaterChunkController : MonoBehaviour
         //     }
         //     removeTriIndices = removeTriIndicesList.ToArray();
         // }
-
     }
-
 
     void SpawnChunks()
     {

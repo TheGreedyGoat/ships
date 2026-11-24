@@ -22,8 +22,8 @@ public class PlayerGUI : MonoBehaviour
         int version
     )
     {
-        print(rootElement);
         GUIHealth = rootElement.Q<VisualElement>("Bar");
+
         UpdateHealthGUI();
     }
 
@@ -37,7 +37,7 @@ public class PlayerGUI : MonoBehaviour
         if (GUIHealth == null)
             return;
         float percent =
-            hp.max > 0 ? Mathf.Clamp01(hp.Current / hp.max) * 100f : 0f;
+            hp.Max > 0 ? Mathf.Clamp01(hp.Current / hp.Max) * 100f : 0f;
 
         GUIHealth.style.width = Length.Percent(percent);
     }
