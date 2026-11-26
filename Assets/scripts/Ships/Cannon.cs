@@ -5,18 +5,13 @@ public class Cannon : MonoBehaviour
     Vector3 directionOfFire = new Vector3(1, 0, 0);
     public IHittableObject Owner;
 
-    public void Fire(
-        CannonBall prefab,
-        float force,
-        float spread,
-        CannonStats stats
-    )
+    public void Fire(float force, float spread, CannonStats stats)
     {
         Vector3 fireAxis = transform.TransformDirection(
             RandomizeDirection(spread) * directionOfFire
         );
         var ball = Instantiate(
-            prefab,
+            stats.CannonBall,
             transform.position + fireAxis * 0.2f,
             Quaternion.identity
         );

@@ -96,6 +96,7 @@ public class Ship : MonoBehaviour
         }
     }
 
+    ///
     public void SetPlayer()
     {
         Player.Instance.SetPlayerShip(this);

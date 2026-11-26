@@ -48,6 +48,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
   stats: {fileID: 11400000, guid: 3353f7a79f2343c4e99f8dbb061567ab, type: 2}
+  fleet:
+    name: 
+    ships: []
   rammingDamageFactor: 0.1
   CannonStats: {fileID: 11400000, guid: 0b2b4116aff5ce347bbaa0d45f9a9a8b, type: 2}
   isPlayer: 0
@@ -110,6 +113,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa930f74138203b49a13c3d54def062c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
-  HealthBar: {fileID: 0}
   ui: {fileID: 0}
-  healthBar: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
+  hbv:
+    hbController:
+      damageIndicator: {fileID: 0}
+      damageBarCooldownSec: 5
+      damageNumberCooldownSec: 0.1
+      damageNumberLifetimeSec: 2
+      damageNumberRaisingSpeedUpS: 0.1
+      healthBarUxml: {fileID: 0}
+    HealthBarWidth: 100
+    HealthBarHeight: 50
+    healthContainerElevation: 0
+    hp: {fileID: 0}

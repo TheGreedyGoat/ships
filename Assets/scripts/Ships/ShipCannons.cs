@@ -47,7 +47,6 @@ public class ShipCannons : MonoBehaviour
     public int CannonColumns => Ship.Data.CannonColumns;
     CameraMovement cam => CameraMovement.Instance;
     public Cannon[] Cannons => cannons;
-    CannonBall cannonBallPrefab => Stats.CannonBall;
     public int CannonsPerBroadSide => CannonColumns * CannonDecks;
     public float[] ReloadTimes => reloadTimes;
 
@@ -375,12 +374,7 @@ public class ShipCannons : MonoBehaviour
         var broadSide = GetBroadSide(side);
         foreach (var c in broadSide)
         {
-            c.Fire(
-                cannonBallPrefab,
-                Stats.CannonBallSpeed,
-                Stats.SpreadDeg,
-                Stats
-            );
+            c.Fire(Stats.CannonBallSpeed, Stats.SpreadDeg, Stats);
         }
         reloadTimes[side] = Stats.ReloadTimeSeconds;
     }
