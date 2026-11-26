@@ -6,6 +6,9 @@ using UnityEngine.UIElements;
 public class NPCGUI
 {
     [SerializeField]
+    private DamageNumberController numController;
+
+    [SerializeField]
     private HealthBarController hbController;
 
     WorldSpaceGUIElement healthBarWorldSpace;
@@ -25,6 +28,7 @@ public class NPCGUI
     {
         ui.RegisterUIReloadCallback(OnUIReload);
         this.hp = hp;
+        numController.hp = hp;
     }
 
     void OnUIReload(
@@ -39,6 +43,7 @@ public class NPCGUI
             Positioning = Position.Absolute,
         };
         rootElement.Add(healthBarWorldSpace.child);
+        numController.root = rootElement;
     }
 
     public void UpdateUI()
@@ -47,7 +52,7 @@ public class NPCGUI
             return;
         healthBarWorldSpace.Width = HealthBarWidth;
         healthBarWorldSpace.Height = HealthBarHeight;
-        if (!hp.IsDestroyed)
+        if (!hp.IsDisabled)
             healthBarWorldSpace.WorldPosition =
                 hp.GetPosition() + Vector3.up * healthContainerElevation;
 

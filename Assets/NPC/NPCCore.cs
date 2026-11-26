@@ -13,7 +13,7 @@ public class NPCCore : MonoBehaviour
     private PanelRenderer ui;
 
     [SerializeField]
-    NPCGUI hbv;
+    NPCGUI GUI;
 
     NPCCannons CannonController;
     ShipMovement movement;
@@ -26,7 +26,7 @@ public class NPCCore : MonoBehaviour
             GetComponentInChildren<ShipCannons>()
                 .gameObject.AddComponent<NPCCannons>();
         }
-        hbv?.Setup(ui, ship.HP);
+        GUI?.Setup(ui, ship.HP);
         var policy = GetComponent<NPCPolicy>();
         policy.InitializeStates();
     }
@@ -34,6 +34,6 @@ public class NPCCore : MonoBehaviour
     void Update()
     {
         // if (!ship.HP.IsDestroyed)
-        hbv.UpdateUI();
+        GUI.UpdateUI();
     }
 }

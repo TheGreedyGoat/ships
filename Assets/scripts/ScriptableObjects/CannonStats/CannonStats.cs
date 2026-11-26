@@ -40,11 +40,6 @@ public class CannonStats : ScriptableObject
         float noCrit = BaseDamage + Random.Range(0, RandomDamageBonus);
         float critRoll = Random.Range(0f, 1f);
         isCrit = critRoll < CritChance;
-        Debug.Log(critRoll);
-        if (isCrit)
-        {
-            Debug.Log("CRIT!!!");
-        }
         float critMult = isCrit ? CritBonusMultiplier : 0;
         return noCrit * (1 + critMult);
     }

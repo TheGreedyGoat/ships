@@ -16,7 +16,5 @@ public class GoalFlee : NPCGoal
         disengage = new(fleeFrom, transform, MinDistance);
     }
 
-    public override void ExitState() { }
-
     public override void UpdateState() { }
 }

@@ -81,8 +81,6 @@ public class GoalAttackTarget : NPCGoal
         }
     }
 
-    public override void ExitState() { }
-
     public override void UpdateState() { }
 }
 

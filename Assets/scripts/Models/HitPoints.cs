@@ -14,7 +14,7 @@ public class HitPoints : MonoHittable
             current = value; // Mathf.Min(current, value);
         }
     }
-    public override bool IsDestroyed => current <= 0;
+    public override bool IsDisabled => current <= 0;
 
     void Start()
     {
@@ -42,7 +42,7 @@ public class HitPoints : MonoHittable
         bool critical = false
     )
     {
-        if (IsDestroyed)
+        if (IsDisabled)
             return;
         current = Math.Max(current - amount, 0);
         base.TakeDamage(amount, source, critical);

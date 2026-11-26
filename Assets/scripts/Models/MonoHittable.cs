@@ -3,9 +3,10 @@ using UnityEngine;
 
 public abstract class MonoHittable : MonoBehaviour, IHittableObject
 {
-    public event Action<float, IHittableObject, bool> OnDamaged;
-    public abstract bool IsDestroyed { get; }
-    public event Action OnDestroyed;
+    // public event Action<float, IHittableObject, bool> OnDamaged;s
+    public abstract bool IsDisabled { get; }
+
+    // public event Action OnDestroyed;s
     public abstract Vector3 GetPosition();
     public abstract Transform GetTransform();
     public abstract Vector3 GetVelocity();
@@ -16,12 +17,23 @@ public abstract class MonoHittable : MonoBehaviour, IHittableObject
         bool critical
     )
     {
-        OnDamaged?.Invoke(amount, source, critical);
-        if (IsDestroyed)
+        GameplayEventBus.Raise<EventAttack>(
+            new()
+            {
+                attacker = source,
+                victim = this,
+                damage = amount,
+
+                wasCrit = critical,
+            }
+        );
+
+        // OnDamaged?.Invoke(amount, source, critical);
+        if (IsDisabled)
         {
-            OnDestroyed?.Invoke();
-            print("I#m down!");
-            Debug.Break();
+            GameplayEventBus.Raise(
+                new EventDisabled() { attacker = source, victim = this }
+            );
         }
     }
 }

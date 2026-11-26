@@ -6,7 +6,10 @@ using UnityEngine;
 /// Defines what the NPC wants to achieve at the current moment. This could be attacking/ destroying a target, getting away from something or just heading for a destination
 /// </summary>
 [RequireComponent(typeof(NPCCore))]
-public abstract class NPCGoal : MonoContext<NPCAction>, IState
+public abstract class NPCGoal
+    : MonoContext<NPCAction>,
+        IState,
+        IGamePlayEventListener<EventDisabled>
 {
     NPCPolicy context;
 
@@ -77,10 +80,6 @@ public abstract class NPCGoal : MonoContext<NPCAction>, IState
 
         cannonController = GetComponentInChildren<NPCCannons>();
         sail = GetComponentInChildren<Sail>();
-        ship.SubscribeDestroyed(() =>
-        {
-            IsDisabled = true;
-        });
         InitializeStates();
     }
 
@@ -206,11 +205,22 @@ public abstract class NPCGoal : MonoContext<NPCAction>, IState
     // ####  ######     ##    ##     ##    ##    ########
     //
 
-    public void EnterState(IStateContext context)
+    public virtual void EnterState(IStateContext context)
     {
+        GameplayEventBus.Register<EventDisabled>(this);
         this.context = context as NPCPolicy;
     }
 
-    public abstract void ExitState();
+    public virtual void ExitState()
+    {
+        GameplayEventBus.UnregisterAllOf(this);
+    }
+
     public abstract void UpdateState();
+
+    public void OnGameplayEvent(EventDisabled gameplayEvent)
+    {
+        if (gameplayEvent.victim is HitPoints vHP && vHP == ship.HP)
+            IsDisabled = true;
+    }
 }

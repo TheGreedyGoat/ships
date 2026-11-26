@@ -774,16 +774,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
   ui: {fileID: 0}
-  hbv:
-    hbController:
+  GUI:
+    numController:
       damageIndicator: {fileID: 0}
-      damageBarCooldownSec: 5
       damageNumberCooldownSec: 0.1
       damageNumberLifetimeSec: 2
       damageNumberRaisingSpeedUpS: 0.1
+    hbController:
+      damageBarCooldownSec: 5
       healthBarUxml: {fileID: 0}
-    HealthBarWidth: 100
-    HealthBarHeight: 50
+    HealthBarWidth: 0
+    HealthBarHeight: 0
     healthContainerElevation: 0
     hp: {fileID: 0}
 --- !u!1 &1248729683
@@ -891,11 +892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGUI
   panelRenderer: {fileID: 1248729684}
   hbController:
-    damageIndicator: {fileID: 9197481963319205126, guid: 3bf5ba50308229446ac07d537c1e02fa, type: 3}
     damageBarCooldownSec: 5
-    damageNumberCooldownSec: 0.1
-    damageNumberLifetimeSec: 2
-    damageNumberRaisingSpeedUpS: 0.1
     healthBarUxml: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
 --- !u!1001 &1339487197
 PrefabInstance:
@@ -1022,13 +1019,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
   ui: {fileID: 0}
-  hbv:
-    hbController:
+  GUI:
+    numController:
       damageIndicator: {fileID: 0}
-      damageBarCooldownSec: 5
       damageNumberCooldownSec: 0.1
       damageNumberLifetimeSec: 2
       damageNumberRaisingSpeedUpS: 0.1
+    hbController:
+      damageBarCooldownSec: 5
       healthBarUxml: {fileID: 0}
     HealthBarWidth: 0
     HealthBarHeight: 0
@@ -1537,7 +1535,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5
+      value: -42.2
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1545,23 +1543,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 25.5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.6411451
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.76741976
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1569,7 +1567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 460.246
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1581,7 +1579,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: rammingDamageFactor
@@ -1596,8 +1598,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.HealthBarWidth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.HealthBarWidth
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.HealthBarHeight
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.HealthBarHeight
@@ -1608,11 +1618,19 @@ PrefabInstance:
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.hbController.healthBarUxml
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.hbController.healthBarUxml
       value: 
       objectReference: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.hbController.damageIndicator
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 3bf5ba50308229446ac07d537c1e02fa, type: 3}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.numController.damageIndicator
       value: 
       objectReference: {fileID: 9197481963319205126, guid: 3bf5ba50308229446ac07d537c1e02fa, type: 3}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
@@ -1679,7 +1697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae514d6a4ccf8a146835c539efa13816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefend
-  InitialGoal: {fileID: 7192193778565708870}
+  InitialGoal: {fileID: 7192193778565708871}
   attack: {fileID: 7192193778565708870}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -14,10 +14,14 @@ public enum NPCStance
 /// <summary>
 /// Determines how the NPC behaves initially and how to react to certain events (eg being attacked)
 /// </summary>
-public abstract class NPCPolicy : MonoContext<NPCGoal>
+public abstract class NPCPolicy
+    : MonoContext<NPCGoal>,
+        IGamePlayEventListener<EventAttack>,
+        IGamePlayEventListener<EventDisabled>
 {
     [SerializeField]
     public NPCGoal InitialGoal;
+    Ship ship;
 
     public override NPCGoal ActiveState
     {
@@ -55,7 +59,9 @@ public abstract class NPCPolicy : MonoContext<NPCGoal>
         ActiveState = InitialGoal;
         ActiveState.Setup();
 
-        GetComponent<Ship>()?.SubscribeDamage(OnDamaged);
+        GameplayEventBus.Register<EventAttack>(this);
+
+        ship = GetComponent<Ship>();
     }
 
     public abstract void OnDamaged(
@@ -64,8 +70,18 @@ public abstract class NPCPolicy : MonoContext<NPCGoal>
         bool critical
     );
 
+    public void OnGameplayEvent(EventAttack evt)
+    {
+        if (evt.victim == ship.HP)
+        {
+            OnDamaged(evt.damage, evt.attacker, evt.wasCrit);
+        }
+    }
+
+    public virtual void OnGameplayEvent(EventDisabled disable) { }
+
     void OnDestroy()
     {
-        GetComponent<Ship>()?.UnsubscribeDamage(OnDamaged);
+        GameplayEventBus.UnregisterAllOf(this);
     }
 }

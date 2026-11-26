@@ -11,7 +11,5 @@ class GoalPassive : NPCGoal
         // DesiredHeading = transform.forward;s
     }
 
-    public override void ExitState() { }
-
     public override void UpdateState() { }
 }

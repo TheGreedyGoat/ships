@@ -5,7 +5,7 @@ using Unity.Mathematics;
 using UnityEngine;
 
 [RequireComponent(typeof(HitPoints))]
-public class Ship : MonoBehaviour
+public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
 {
     [SerializeField]
     public ShipStatBlock stats;
@@ -28,9 +28,6 @@ public class Ship : MonoBehaviour
     public HitPoints HP => hp;
 
     private bool isBaked = false;
-
-    private List<Action<float, IHittableObject, bool>> onDamgeSubscriptionList;
-    private List<Action> onDestroySubscriptionList;
 
     public bool IsBaked
     {
@@ -65,8 +62,8 @@ public class Ship : MonoBehaviour
         transform.eulerAngles = eulerCache;
         body = GetComponent<Rigidbody>();
         ready = true;
-        ResolveSubscriptionQueues();
-        // OnDestroyed
+
+        GameplayEventBus.Register<EventDisabled>(this);
     }
 
     void Update()
@@ -79,22 +76,6 @@ public class Ship : MonoBehaviour
     // {
     //     if(OnDestroyed)
     // }
-
-    void On0HitPoints()
-    {
-        if (TryGetComponent<ShipMovement>(out var movement))
-        {
-            movement.isDisabled = true;
-        }
-        // if (TryGetComponent<NPCBehaviour>(out var npc))
-        // {
-        //     npc.IsDisabled = true;
-        // }
-        if (TryGetComponent<Buoyancy>(out var buy))
-        {
-            buy.StartSinking();
-        }
-    }
 
     ///
     public void SetPlayer()
@@ -137,7 +118,6 @@ public class Ship : MonoBehaviour
         hp = GetComponent<HitPoints>();
 
         hp.Max = stats.MaxHP;
-        hp.OnDestroyed += On0HitPoints;
         CalculateCannonRange();
 
         isBaked = true;
@@ -198,67 +178,16 @@ public class Ship : MonoBehaviour
     // ########    ###    ######## ##    ##    ##     ######
     //
 
-    public void ResolveSubscriptionQueues()
+    void OnDisabled()
     {
-        if (!ready)
+        if (TryGetComponent<ShipMovement>(out var movement))
         {
-            Debug.LogWarning("Ship is not ready to subscribe actions");
+            movement.isDisabled = true;
         }
-
-        if (onDamgeSubscriptionList != null)
+        if (TryGetComponent<Buoyancy>(out var buy))
         {
-            foreach (var a in onDamgeSubscriptionList)
-            {
-                SubscribeDamage(a);
-            }
+            buy.StartSinking();
         }
-        if (onDestroySubscriptionList != null)
-        {
-            foreach (var a in onDestroySubscriptionList)
-            {
-                SubscribeDestroyed(a);
-            }
-        }
-
-        onDamgeSubscriptionList = null;
-        onDestroySubscriptionList = null;
-    }
-
-    public void SubscribeDamage(Action<float, IHittableObject, bool> action)
-    {
-        if (!ready)
-        {
-            onDamgeSubscriptionList ??= new();
-            onDamgeSubscriptionList.Add(action);
-            return;
-        }
-        hp.OnDamaged += action;
-    }
-
-    public void UnsubscribeDamage(Action<float, IHittableObject, bool> action)
-    {
-        hp.OnDamaged -= action;
-    }
-
-    public void SubscribeDestroyed(Action action)
-    {
-        if (!ready)
-        {
-            onDestroySubscriptionList ??= new();
-            onDestroySubscriptionList.Add(action);
-            return;
-        }
-        hp.OnDestroyed += action;
-    }
-
-    public void UnsubscribeDestroyed(Action action)
-    {
-        hp.OnDestroyed -= action;
-    }
-
-    void OnDestroy()
-    {
-        hp.OnDestroyed -= On0HitPoints;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -279,6 +208,17 @@ public class Ship : MonoBehaviour
                 totalDamage * damageWeight,
                 collision.gameObject.GetComponent<MonoHittable>()
             );
+        }
+    }
+
+    public void OnGameplayEvent(EventDisabled gameplayEvent)
+    {
+        print("Yes Im getting invoked");
+        if (gameplayEvent.victim is HitPoints vHP && vHP == hp)
+        {
+            print("Ouch, that was me");
+            OnDisabled();
+            GameplayEventBus.Unregister<EventDisabled>(this);
         }
     }
 }
