@@ -31,11 +31,11 @@ public class CameraMovement : MonoSingleton<CameraMovement>
     float yawRotationSpeed = 20;
 
     [SerializeField]
-    [Range(0, 45)]
+    [Range(-90, 0)]
     float minPitchAngleDeg3rd = 0;
 
     [SerializeField]
-    [Range(45, 90)]
+    [Range(0, 90)]
     float maxPitchAngleDeg3rd = 85;
 
     [SerializeField]
@@ -55,7 +55,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
 
     public float CurrentYaw => yaw.localEulerAngles.y;
 
-    public float CurrentPitch => pitch.localEulerAngles.x;
+    public float CurrentPitch => Mathf.DeltaAngle(0f, pitch.localEulerAngles.x);
     public float CurrentZoom => zoom.localPosition.z;
 
     private float zoomCache;
@@ -89,8 +89,6 @@ public class CameraMovement : MonoSingleton<CameraMovement>
         if (lockControls || playerShip == null)
             return;
 
-        if (StayEven && !IsFirstPerson)
-            ResetPitchAndRoll();
         if (isInTransition)
             Transition();
         if (IsFirstPerson)
@@ -166,11 +164,6 @@ public class CameraMovement : MonoSingleton<CameraMovement>
         }
     }
 
-    void ResetPitchAndRoll()
-    {
-        // transform.eulerAngles = new(0, transform.eulerAngles.y, 0);
-    }
-
     public void RecieveRotationInput(Vector2 value)
     {
         if (isInTransition || lockControls)
@@ -213,9 +206,8 @@ public class CameraMovement : MonoSingleton<CameraMovement>
 
     void Zoom(float value)
     {
-        float currentZoom = zoom.localPosition.z;
         float newZoom = Mathf.Clamp(
-            currentZoom + value * zoomSpeed * Time.deltaTime,
+            CurrentZoom + value * zoomSpeed * Time.deltaTime,
             -maxZoom,
             -minZoom
         );

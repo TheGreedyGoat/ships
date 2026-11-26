@@ -7,12 +7,16 @@ public class PlayerGUI : MonoBehaviour
     [SerializeField]
     PanelRenderer panelRenderer;
 
-    VisualElement GUIHealth;
+    [SerializeField]
+    HealthBarController hbController;
 
     HitPoints hp => Player.Instance.Ship.HP;
 
+    bool guiSetup = false;
+
     private void OnEnable()
     {
+        hbController = new();
         GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
     }
 
@@ -22,8 +26,7 @@ public class PlayerGUI : MonoBehaviour
         int version
     )
     {
-        GUIHealth = rootElement.Q<VisualElement>("Bar");
-
+        hbController.SetHealthBar(rootElement, hp);
         UpdateHealthGUI();
     }
 
@@ -34,11 +37,6 @@ public class PlayerGUI : MonoBehaviour
 
     void UpdateHealthGUI()
     {
-        if (GUIHealth == null)
-            return;
-        float percent =
-            hp.Max > 0 ? Mathf.Clamp01(hp.Current / hp.Max) * 100f : 0f;
-
-        GUIHealth.style.width = Length.Percent(percent);
+        hbController.UpdateHealthbar();
     }
 }

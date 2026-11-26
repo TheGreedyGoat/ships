@@ -2,6 +2,16 @@ using StatePattern;
 using UnityEngine;
 
 /// <summary>
+/// Describes how the NPC is currently behaving towards the player
+/// </summary>
+public enum NPCStance
+{
+    Aggressive,
+    Neutral,
+    Friendly,
+}
+
+/// <summary>
 /// Determines how the NPC behaves initially and how to react to certain events (eg being attacked)
 /// </summary>
 public abstract class NPCPolicy : MonoContext<NPCGoal>
@@ -16,7 +26,6 @@ public abstract class NPCPolicy : MonoContext<NPCGoal>
         {
             if (value == ActiveState)
                 return;
-            GetComponent<NPCCore>().HealthBar.Goal = value.GetType().ToString();
             var oldState = ActiveState;
             value.enabled = true;
             base.ActiveState = value;
@@ -47,10 +56,13 @@ public abstract class NPCPolicy : MonoContext<NPCGoal>
         ActiveState.Setup();
 
         GetComponent<Ship>()?.SubscribeDamage(OnDamaged);
-        GetComponent<NPCCore>().HealthBar.Policy = GetType().ToString();
     }
 
-    public abstract void OnDamaged(float amount, IHittableObject source);
+    public abstract void OnDamaged(
+        float amount,
+        IHittableObject source,
+        bool critical
+    );
 
     void OnDestroy()
     {

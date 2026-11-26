@@ -57,13 +57,8 @@ public abstract class NPCGoal : MonoContext<NPCAction>, IState
 
     public override NPCAction ActiveState
     {
-        set
-        {
-            var healthBar = GetComponent<NPCCore>().HealthBar;
-            base.ActiveState = value;
-            if (healthBar != null)
-                healthBar.Action = value.GetType().ToString();
-        }
+        get => base.ActiveState;
+        set { base.ActiveState = value; }
     }
 
     public override void InitializeStates()

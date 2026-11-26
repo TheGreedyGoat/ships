@@ -30,5 +30,5 @@ public interface IHittableObject
     /// </summary>
     /// <param name="amount">How much damage was recieved</param>
     /// <param name="source">Who attacked me? null means no attacker (eg collided with a rock)</param>
-    void TakeDamage(float amount, IHittableObject source);
+    void TakeDamage(float amount, IHittableObject source, bool critical);
 }

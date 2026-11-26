@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Label text="13.5" name="DMGNum" style="-unity-font-definition: initial; -unity-font-style: bold; font-size: 15px; -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 0.2px; text-shadow: 0 0 1px rgb(255, 255, 255); -unity-text-align: middle-center; max-width: none; color: rgb(255, 0, 0);"/>
+</ui:UXML>

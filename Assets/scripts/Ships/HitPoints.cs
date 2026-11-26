@@ -14,6 +14,7 @@ public class HitPoints : MonoHittable
             current = value; // Mathf.Min(current, value);
         }
     }
+    public override bool IsDestroyed => current <= 0;
 
     void Start()
     {
@@ -25,9 +26,6 @@ public class HitPoints : MonoHittable
 
     public float Current => current;
 
-    public event Action<float, IHittableObject> OnDamaged;
-    public event Action OnDestroyed;
-
     public override Vector3 GetPosition() => transform.position;
 
     public override Transform GetTransform() => transform;
@@ -38,17 +36,16 @@ public class HitPoints : MonoHittable
         return body == null ? Vector3.zero : body.linearVelocity;
     }
 
-    public override void TakeDamage(float amount, IHittableObject source = null)
+    public override void TakeDamage(
+        float amount,
+        IHittableObject source = null,
+        bool critical = false
+    )
     {
+        if (IsDestroyed)
+            return;
         current = Math.Max(current - amount, 0);
-        if (current == 0)
-        {
-            OnDestroyed?.Invoke();
-        }
-        else
-        {
-            OnDamaged?.Invoke(amount, source);
-        }
+        base.TakeDamage(amount, source, critical);
     }
 
     public void Restore(float amount)

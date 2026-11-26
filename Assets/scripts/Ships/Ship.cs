@@ -10,6 +10,8 @@ public class Ship : MonoBehaviour
     [SerializeField]
     public ShipStatBlock stats;
 
+    public Fleet fleet;
+
     [SerializeField, Range(0, 1)]
     float rammingDamageFactor = 0.1f;
 
@@ -27,7 +29,7 @@ public class Ship : MonoBehaviour
 
     private bool isBaked = false;
 
-    private List<Action<float, IHittableObject>> onDamgeSubscriptionList;
+    private List<Action<float, IHittableObject, bool>> onDamgeSubscriptionList;
     private List<Action> onDestroySubscriptionList;
 
     public bool IsBaked
@@ -221,7 +223,7 @@ public class Ship : MonoBehaviour
         onDestroySubscriptionList = null;
     }
 
-    public void SubscribeDamage(Action<float, IHittableObject> action)
+    public void SubscribeDamage(Action<float, IHittableObject, bool> action)
     {
         if (!ready)
         {
@@ -232,7 +234,7 @@ public class Ship : MonoBehaviour
         hp.OnDamaged += action;
     }
 
-    public void UnsubscribeDamage(Action<float, IHittableObject> action)
+    public void UnsubscribeDamage(Action<float, IHittableObject, bool> action)
     {
         hp.OnDamaged -= action;
     }
@@ -260,12 +262,14 @@ public class Ship : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        print("HEEEEY!");
         if (collision.body is Rigidbody)
         {
-            float combinedMass = body.mass + ((Rigidbody)collision.body).mass;
+            float mass1 = body.mass;
+            float mass2 = ((Rigidbody)collision.body).mass;
+            float combinedMass = mass1 + mass2;
+            float reducedMass = mass1 * mass2 / combinedMass;
             float relativeSpeedSqr = collision.relativeVelocity.sqrMagnitude;
-            float kineticEnergy = 0.5f * combinedMass + relativeSpeedSqr;
+            float kineticEnergy = 0.5f * reducedMass + relativeSpeedSqr;
 
             float damageWeight = 1 - body.mass / combinedMass;
             float totalDamage = kineticEnergy * rammingDamageFactor;

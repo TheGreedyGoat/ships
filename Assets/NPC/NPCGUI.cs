@@ -1,16 +1,14 @@
 using System;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 [Serializable]
 public class NPCGUI
 {
-    // private VisualElement healthContainer;
-    // private VisualElement healthBar;
-
     [SerializeField]
     private HealthBarController hbController;
+
+    WorldSpaceGUIElement healthBarWorldSpace;
 
     [SerializeField, Range(100, 1000)]
     float HealthBarWidth;
@@ -21,13 +19,11 @@ public class NPCGUI
     [SerializeField, Range(0, 50)]
     float healthContainerElevation;
 
-    private PanelRenderer ui;
     public HitPoints hp;
 
     public void Setup(PanelRenderer ui, HitPoints hp)
     {
         ui.RegisterUIReloadCallback(OnUIReload);
-        this.ui = ui;
         this.hp = hp;
     }
 
@@ -37,32 +33,24 @@ public class NPCGUI
         int version
     )
     {
-        hbController.CreateFromRoot(rootElement, hp);
-        hbController.Positioning = Position.Absolute;
+        healthBarWorldSpace = new WorldSpaceGUIElement
+        {
+            child = hbController.CreateHealthbar(hp),
+            Positioning = Position.Absolute,
+        };
+        rootElement.Add(healthBarWorldSpace.child);
     }
 
     public void UpdateUI()
     {
-        hbController.Width = HealthBarWidth;
-        hbController.Height = HealthBarHeight;
-
-        // position
-        var screenPoint = Camera.main.WorldToScreenPoint(
-            hp.GetPosition() + Vector3.up * healthContainerElevation
-        );
-        if (screenPoint.z <= 0)
-        {
-            hbController.Display = DisplayStyle.None;
+        if (healthBarWorldSpace == null)
             return;
-        }
-        hbController.Display = DisplayStyle.Flex;
+        healthBarWorldSpace.Width = HealthBarWidth;
+        healthBarWorldSpace.Height = HealthBarHeight;
+        if (!hp.IsDestroyed)
+            healthBarWorldSpace.WorldPosition =
+                hp.GetPosition() + Vector3.up * healthContainerElevation;
 
-        var screenPos = new Vector2(
-            screenPoint.x,
-            Screen.height - screenPoint.y
-        );
-
-        hbController.ScreenPosition = screenPos;
         hbController.UpdateHealthbar();
     }
 }

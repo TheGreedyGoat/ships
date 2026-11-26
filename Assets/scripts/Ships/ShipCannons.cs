@@ -375,7 +375,12 @@ public class ShipCannons : MonoBehaviour
         var broadSide = GetBroadSide(side);
         foreach (var c in broadSide)
         {
-            c.Fire(cannonBallPrefab, Stats.CannonBallSpeed, Stats.SpreadDeg);
+            c.Fire(
+                cannonBallPrefab,
+                Stats.CannonBallSpeed,
+                Stats.SpreadDeg,
+                Stats
+            );
         }
         reloadTimes[side] = Stats.ReloadTimeSeconds;
     }

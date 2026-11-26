@@ -29,11 +29,6 @@ public class GoalAttackTarget : NPCGoal
     [SerializeField]
     public MonoHittable Target;
 
-    // /// <summary>
-    // /// The target we want to attack
-    // /// </summary>
-    // public MonoHittable Target => target;
-
     /// <summary>
     ///
     /// </summary>

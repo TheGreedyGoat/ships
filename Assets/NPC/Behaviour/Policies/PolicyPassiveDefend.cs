@@ -9,10 +9,21 @@ public class PassiveDefend : NPCPolicy
         attack.Setup();
     }
 
-    public override void OnDamaged(float amount, IHittableObject source)
+    public override void OnDamaged(
+        float amount,
+        IHittableObject source,
+        bool critical
+    )
     {
-        if (source is MonoHittable)
-            attack.Target = source as MonoHittable;
-        ActiveState = attack;
+        if (source is HitPoints)
+        {
+            var hp = source as HitPoints;
+            attack.Target = hp;
+            ActiveState = attack;
+            hp.OnDestroyed += () =>
+            {
+                ActiveState = InitialGoal;
+            };
+        }
     }
 }

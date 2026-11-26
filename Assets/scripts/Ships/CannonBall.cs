@@ -5,8 +5,23 @@ public class CannonBall : MonoBehaviour
 {
     float lifeTime = 0;
 
+    public float damage = 1;
+    public bool critical = false;
+    bool critTrailSpawned = false;
+
+    [SerializeField]
+    Color defaultTrailColor;
+
+    [SerializeField]
+    Color critTrailColor;
+
+    Color appliedTrailColor;
+
     [SerializeField]
     ParticleSystem impactBurst;
+
+    [SerializeField]
+    ParticleSystem criticalTrail;
 
     Rigidbody body;
 
@@ -29,6 +44,18 @@ public class CannonBall : MonoBehaviour
         set => Body.linearVelocity = value;
     }
 
+    void Start()
+    {
+        var trail = GetComponent<TrailRenderer>();
+        Color color = critical ? critTrailColor : defaultTrailColor;
+        trail.startColor = color;
+        trail.endColor = color;
+        if (critical)
+        {
+            Instantiate(criticalTrail, transform);
+        }
+    }
+
     void Update()
     {
         lifeTime += Time.deltaTime;
@@ -45,7 +72,7 @@ public class CannonBall : MonoBehaviour
             return;
         if (other.TryGetComponent(out IHittableObject damagable))
         {
-            damagable.TakeDamage(1, shooter);
+            damagable.TakeDamage(damage, shooter, critical);
             if (impactBurst != null)
             {
                 Instantiate(

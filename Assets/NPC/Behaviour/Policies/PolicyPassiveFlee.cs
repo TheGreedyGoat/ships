@@ -11,9 +11,12 @@ public class PolicyPassiveFlee : NPCPolicy
         flee.Setup();
     }
 
-    public override void OnDamaged(float amount, IHittableObject source)
+    public override void OnDamaged(
+        float amount,
+        IHittableObject source,
+        bool critical
+    )
     {
-        print("Got Damaged! AAAAAAH");
         flee.fleeFrom = source;
         ActiveState = flee;
     }

@@ -438,7 +438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: Data.CannonDecks
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: data.CannonDecks
@@ -446,7 +446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: Data.CannonColumns
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: data.CannonColumns
@@ -773,14 +773,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa930f74138203b49a13c3d54def062c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
-  HealthBar: {fileID: 0}
   ui: {fileID: 0}
   hbv:
     hbController:
-      DamageDisplayCooldownSec: 5
+      damageIndicator: {fileID: 0}
+      damageBarCooldownSec: 5
+      damageNumberCooldownSec: 0.1
+      damageNumberLifetimeSec: 2
+      damageNumberRaisingSpeedUpS: 0.1
       healthBarUxml: {fileID: 0}
-    HealthBarWidth: 0
-    HealthBarHeight: 0
+    HealthBarWidth: 100
+    HealthBarHeight: 50
     healthContainerElevation: 0
     hp: {fileID: 0}
 --- !u!1 &1248729683
@@ -887,6 +890,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGUI
   panelRenderer: {fileID: 1248729684}
+  hbController:
+    damageIndicator: {fileID: 9197481963319205126, guid: 3bf5ba50308229446ac07d537c1e02fa, type: 3}
+    damageBarCooldownSec: 5
+    damageNumberCooldownSec: 0.1
+    damageNumberLifetimeSec: 2
+    damageNumberRaisingSpeedUpS: 0.1
+    healthBarUxml: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
 --- !u!1001 &1339487197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1011,11 +1021,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa930f74138203b49a13c3d54def062c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
-  HealthBar: {fileID: 0}
   ui: {fileID: 0}
   hbv:
     hbController:
-      DamageDisplayCooldownSec: 5
+      damageIndicator: {fileID: 0}
+      damageBarCooldownSec: 5
+      damageNumberCooldownSec: 0.1
+      damageNumberLifetimeSec: 2
+      damageNumberRaisingSpeedUpS: 0.1
       healthBarUxml: {fileID: 0}
     HealthBarWidth: 0
     HealthBarHeight: 0
@@ -1402,6 +1415,10 @@ PrefabInstance:
       value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 1146751531564379315, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
+      propertyPath: minPitchAngleDeg3rd
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1146751531564379315, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
       propertyPath: minPitchAngleDegAim
       value: 0
       objectReference: {fileID: 0}
@@ -1477,6 +1494,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7366853366041948611, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
+      propertyPath: m_ClearFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7433190577732130428, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
+      propertyPath: m_Dithering
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7433190577732130428, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7654138147376754640, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
       propertyPath: m_Name
       value: PlayerCam
@@ -1508,7 +1537,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1516,23 +1545,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 128.2
+      value: 25.5
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: -0.6411451
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: -0.76741976
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1540,7 +1569,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 460.246
       objectReference: {fileID: 0}
     - target: {fileID: 2817070988539891323, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1549,6 +1578,10 @@ PrefabInstance:
     - target: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_Name
       value: NPC Basic Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: rammingDamageFactor
@@ -1579,8 +1612,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: hbv.hbController.damageIndicator
+      value: 
+      objectReference: {fileID: 9197481963319205126, guid: 3bf5ba50308229446ac07d537c1e02fa, type: 3}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.hbController.DamageDisplayCooldownSec
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: hbv.hbController.damageNumberRaisingSpeedUpS
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1588,30 +1629,31 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7192193778565708864}
+      addedObject: {fileID: 7192193778565708872}
     - targetCorrespondingSourceObject: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7192193778565708863}
+      addedObject: {fileID: 7192193778565708871}
     - targetCorrespondingSourceObject: {fileID: 5115795000483989533, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7192193778565708862}
+      addedObject: {fileID: 7192193778565708870}
   m_SourcePrefab: {fileID: 100100000, guid: facf01e554124b9469e68f519ad9833e, type: 3}
---- !u!114 &7192193778565708862
+--- !u!114 &7192193778565708870
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3383289433670186542}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b849124b6f83164f83366efcd3d7a5a, type: 3}
+  m_Script: {fileID: 11500000, guid: f97882b941f0c7a4a8a05d001412e496, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GoalFlee
+  m_EditorClassIdentifier: Assembly-CSharp::GoalAttackTarget
   DesiredHeading: {x: 0, y: 0, z: 1}
   IsDisabled: 0
-  MinDistance: 100
---- !u!114 &7192193778565708863
+  strategy: 1
+  Target: {fileID: 0}
+--- !u!114 &7192193778565708871
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1625,7 +1667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GoalPassive
   DesiredHeading: {x: 0, y: 0, z: 1}
   IsDisabled: 0
---- !u!114 &7192193778565708864
+--- !u!114 &7192193778565708872
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1634,11 +1676,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3383289433670186542}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01a8e7fdef4e0c347a12a9576221ebdd, type: 3}
+  m_Script: {fileID: 11500000, guid: ae514d6a4ccf8a146835c539efa13816, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PolicyPassiveFlee
-  InitialGoal: {fileID: 7192193778565708863}
-  flee: {fileID: 7192193778565708862}
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDefend
+  InitialGoal: {fileID: 7192193778565708870}
+  attack: {fileID: 7192193778565708870}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
