@@ -72,7 +72,9 @@ public class CannonBall : MonoBehaviour
             return;
         if (other.TryGetComponent(out IHittableObject damagable))
         {
-            damagable.TakeDamage(damage, shooter, critical);
+            damagable.TakeDamage(
+                new DamageInfo(damage, critical, shooter, damagable)
+            );
             if (impactBurst != null)
             {
                 Instantiate(

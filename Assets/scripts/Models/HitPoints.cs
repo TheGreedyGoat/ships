@@ -36,16 +36,12 @@ public class HitPoints : MonoHittable
         return body == null ? Vector3.zero : body.linearVelocity;
     }
 
-    public override void TakeDamage(
-        float amount,
-        IHittableObject source = null,
-        bool critical = false
-    )
+    public override void TakeDamage(DamageInfo info)
     {
         if (IsDisabled)
             return;
-        current = Math.Max(current - amount, 0);
-        base.TakeDamage(amount, source, critical);
+        current = Math.Max(current - info.damage, 0);
+        base.TakeDamage(info);
     }
 
     public void Restore(float amount)

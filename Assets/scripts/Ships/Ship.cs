@@ -10,8 +10,6 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
     [SerializeField]
     public ShipStatBlock stats;
 
-    public Fleet fleet;
-
     [SerializeField, Range(0, 1)]
     float rammingDamageFactor = 0.1f;
 
@@ -205,8 +203,12 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
             float totalDamage = kineticEnergy * rammingDamageFactor;
 
             hp.TakeDamage(
-                totalDamage * damageWeight,
-                collision.gameObject.GetComponent<MonoHittable>()
+                new(
+                    totalDamage * damageWeight,
+                    false,
+                    hp,
+                    collision.gameObject.GetComponent<MonoHittable>()
+                )
             );
         }
     }

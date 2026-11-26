@@ -109,12 +109,12 @@ public class HealthBarController
 
     public void OnGameplayEvent(EventAttack gameplayEvent)
     {
-        if (gameplayEvent.victim is HitPoints vHP && vHP == hp)
+        if (gameplayEvent.info.victim is HitPoints vHP && vHP == hp)
         {
             OnDamaged(
-                gameplayEvent.damage,
-                gameplayEvent.attacker,
-                gameplayEvent.wasCrit
+                gameplayEvent.info.damage,
+                gameplayEvent.info.attacker,
+                gameplayEvent.info.critical
             );
         }
     }

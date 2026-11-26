@@ -72,9 +72,9 @@ public abstract class NPCPolicy
 
     public void OnGameplayEvent(EventAttack evt)
     {
-        if (evt.victim == ship.HP)
+        if (evt.info.victim == ship.HP)
         {
-            OnDamaged(evt.damage, evt.attacker, evt.wasCrit);
+            OnDamaged(evt.info.damage, evt.info.attacker, evt.info.critical);
         }
     }
 

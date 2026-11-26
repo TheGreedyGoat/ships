@@ -1,0 +1,23 @@
+classDiagram
+ IHittableObject <-- IFleetMember
+ IHittableObject <-- MonoHittable
+ IFleetMember <-- MonoFleetHittable
+ MonoHittable <-- MonoFleetHittable
+    class IHittableObject<<interface>>{
+
+    }
+    class IFleetMember<<interface>>{
+
+    }
+    class MonoHittable<<abstract>>{
+
+    }
+
+    class MonoFleetHittable<<abstract>>{
+
+    }
+
+class HitPoints{
+    
+}
+

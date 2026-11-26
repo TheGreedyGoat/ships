@@ -1,8 +1,9 @@
 public class EventAttack : IGameplayEvent
 {
-    public IHittableObject attacker;
-    public IHittableObject victim;
+    public DamageInfo info;
 
-    public float damage;
-    public bool wasCrit;
+    public EventAttack(DamageInfo info)
+    {
+        this.info = info;
+    }
 }
