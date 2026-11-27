@@ -102,4 +102,34 @@ public static class GameplayEventBus
             }
         }
     }
+
+    static void Clear() => _listeners.Clear();
+
+#if UNITY_EDITOR
+    [UnityEditor.InitializeOnLoadMethod]
+    private static void HookPlayModeExit()
+    {
+        UnityEditor.EditorApplication.playModeStateChanged -=
+            OnPlayModeStateChanged;
+        UnityEditor.EditorApplication.playModeStateChanged +=
+            OnPlayModeStateChanged;
+    }
+
+    private static void OnPlayModeStateChanged(
+        UnityEditor.PlayModeStateChange state
+    )
+    {
+        if (state == UnityEditor.PlayModeStateChange.ExitingPlayMode)
+            Clear();
+    }
+#endif
+}
+
+public static class GameplayEventExtensions
+{
+    public static void Raise<T>(this T gameplayEvent)
+        where T : IGameplayEvent
+    {
+        GameplayEventBus.Raise(gameplayEvent);
+    }
 }

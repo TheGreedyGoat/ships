@@ -2,7 +2,12 @@ using System;
 using UnityCommunity.UnitySingleton;
 using UnityEngine;
 
-public class CameraMovement : MonoSingleton<CameraMovement>
+public class CameraMovement
+    : MonoSingleton<CameraMovement>,
+        IGamePlayEventListener<RequestPlayerCamera>,
+        IGamePlayEventListener<InputFirstPerson>,
+        IGamePlayEventListener<InputScroll>,
+        IGamePlayEventListener<InputMouseDelta>
 {
     public bool StayEven = false;
     Transform yaw
@@ -12,11 +17,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
     Transform pitch;
     Transform zoom;
 
-    Player player => Player.Instance;
-    Transform playerTransform
-    {
-        get => Player.Instance.transform;
-    }
+    PlayerInputManager player => PlayerInputManager.Instance;
 
     [SerializeField]
     float minZoom = 6;
@@ -49,7 +50,7 @@ public class CameraMovement : MonoSingleton<CameraMovement>
     [SerializeField]
     float pitchRotationSpeed = 1;
 
-    public bool IsFirstPerson => player.IsAiming;
+    public bool IsFirstPerson = false;
     bool wasAimingLastFrame = false;
     private bool isInTransition = false;
 
@@ -83,9 +84,21 @@ public class CameraMovement : MonoSingleton<CameraMovement>
         zoom = pitch.GetComponentInChildren<Camera>().transform;
     }
 
+    void Start()
+    {
+        GameplayEventBus.Register<RequestPlayerCamera>(this);
+        GameplayEventBus.Register<InputFirstPerson>(this);
+        GameplayEventBus.Register<InputMouseDelta>(this);
+    }
+
+    void OnDestroy()
+    {
+        GameplayEventBus.UnregisterAllOf(this);
+    }
+
     void Update()
     {
-        var playerShip = Player.Instance.Ship;
+        var playerShip = PlayerInputManager.Instance.Ship;
         if (lockControls || playerShip == null)
             return;
 
@@ -147,16 +160,24 @@ public class CameraMovement : MonoSingleton<CameraMovement>
 
             isInTransition = true;
         }
-        player.PlayerCannons.SetAimVisibility(FacedBroadSide, true);
-        player.PlayerCannons.SetAimVisibility(1 - FacedBroadSide, false);
+        print("We are raising the event");
+        new RequestPlayerShip(s =>
+        {
+            print("And invoking the reciever");
+            s.SetAimVisibility(FacedBroadSide, true);
+            s.SetAimVisibility(1 - FacedBroadSide, false);
+        }).Raise();
     }
 
     void OnThirdPerson()
     {
         if (wasAimingLastFrame)
         {
-            player.PlayerCannons.SetAimVisibility(0, false);
-            player.PlayerCannons.SetAimVisibility(1, false);
+            new RequestPlayerShip(s =>
+            {
+                s.SetAimVisibility(0, false);
+                s.SetAimVisibility(1, false);
+            }).Raise();
             transitionZoomTarget = zoomCache;
             transitionPitchTarget = CurrentPitch;
 
@@ -212,5 +233,28 @@ public class CameraMovement : MonoSingleton<CameraMovement>
             -minZoom
         );
         zoom.localPosition = new(0, 0, newZoom);
+    }
+
+    public void OnGameplayEvent(RequestPlayerCamera gameplayEvent) =>
+        gameplayEvent.reciever(this);
+
+    public void OnGameplayEvent(InputFirstPerson gameplayEvent)
+    {
+        IsFirstPerson = gameplayEvent.active;
+    }
+
+    public void OnGameplayEvent(InputScroll gameplayEvent)
+    {
+        RecieveZoomInput(gameplayEvent.value);
+    }
+
+    public void OnGameplayEvent(InputMouseDelta gameplayEvent)
+    {
+        RecieveRotationInput(
+            gameplayEvent.GetFinalValue(
+                GlobalValues.Instance.CameraSensitivity,
+                false
+            )
+        );
     }
 }

@@ -7,7 +7,7 @@ namespace Fleets
         : MonoBehaviour,
             IGamePlayEventListener<EventFleetCreated>,
             IGamePlayEventListener<EventJoinFleet>,
-            IGamePlayEventListener<EventRequestFleetInfo>,
+            IGamePlayEventListener<RequestFleetInfo>,
             IGamePlayEventListener<EventAttack>
     {
         Dictionary<IHittableObject, Fleet> fleetMembers;
@@ -17,7 +17,7 @@ namespace Fleets
         {
             GameplayEventBus.Register<EventFleetCreated>(this);
             GameplayEventBus.Register<EventJoinFleet>(this);
-            GameplayEventBus.Register<EventRequestFleetInfo>(this);
+            GameplayEventBus.Register<RequestFleetInfo>(this);
             GameplayEventBus.Register<EventAttack>(
                 this,
                 evt =>
@@ -71,11 +71,11 @@ namespace Fleets
             JoinFleet(gameplayEvent.joining, gameplayEvent.fleet);
         }
 
-        public void OnGameplayEvent(EventRequestFleetInfo gameplayEvent)
+        public void OnGameplayEvent(RequestFleetInfo gameplayEvent)
         {
             Fleet fleet;
             TryGetFleetOf(gameplayEvent.member, out fleet);
-            gameplayEvent.callback.Invoke(fleet);
+            gameplayEvent.reciever(fleet);
         }
 
         public void OnGameplayEvent(EventAttack gameplayEvent)

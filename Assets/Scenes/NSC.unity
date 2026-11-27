@@ -421,6 +421,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
+      propertyPath: Stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 8b41c1100e3d84042a8a6a36e548a1a0, type: 2}
+    - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: isPlayer
       value: 1
       objectReference: {fileID: 0}
@@ -438,7 +442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: Data.CannonDecks
-      value: 2
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
       propertyPath: data.CannonDecks
@@ -515,7 +519,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3543708359685785680, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2048512735}
   m_SourcePrefab: {fileID: 100100000, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
 --- !u!1 &718008394
 GameObject:
@@ -650,7 +657,6 @@ MonoBehaviour:
   AimingSensitivity: 0.167
   InvertCannonPitch: 0
   AimMeshMaterial: {fileID: 2100000, guid: fdd75dfacc9e23546bdf2796ecb3ea0a, type: 2}
-  healthbarAsset: {fileID: 678839041075355059, guid: 8f86f209aec57114886474d5112dc1bf, type: 3}
 --- !u!4 &1044582098
 Transform:
   m_ObjectHideFlags: 0
@@ -783,9 +789,9 @@ MonoBehaviour:
     hbController:
       damageBarCooldownSec: 5
       healthBarUxml: {fileID: 0}
-    HealthBarWidth: 0
-    HealthBarHeight: 0
-    healthContainerElevation: 0
+    HealthBarWidth: 100
+    HealthBarHeight: 50
+    healthContainerElevation: 23.6
     hp: {fileID: 0}
 --- !u!1 &1248729683
 GameObject:
@@ -968,7 +974,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
   m_PrefabInstance: {fileID: 698773948}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2048512732}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 175f6351ba2c6d14aaba352c01bbf7db, type: 3}
@@ -979,7 +985,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5707822891027199717, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
   m_PrefabInstance: {fileID: 698773948}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2048512732}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcb52308a667c3640ac9977873bdc744, type: 3}
@@ -1041,12 +1047,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 262659272615145513, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 262659272615145513, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: m_RenderMode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 262659272615145513, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: useUnscaledTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.type
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: TrailModule.mode
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.ratio
@@ -1062,7 +1084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.m_Scale.x
-      value: 100
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.m_Scale.y
@@ -1070,7 +1092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.m_Scale.z
-      value: 100
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.worldSpace
@@ -1082,7 +1104,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.m_Position.z
-      value: 0
+      value: -100
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: ShapeModule.radiusThickness
@@ -1093,12 +1115,32 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: TrailModule.dieWithParticles
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.minVertexDistance
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.colorOverLifetime.minMaxState
@@ -1135,6 +1177,10 @@ PrefabInstance:
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.colorOverLifetime.maxGradient.key3.a
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
+      propertyPath: InitialModule.startSize.maxCurve.m_Curve.Array.size
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1619088992063050226, guid: a0b3dd83d60035f4ba2a38662dcd299c, type: 3}
       propertyPath: TrailModule.colorOverLifetime.maxGradient.m_ColorSpace
@@ -1388,6 +1434,23 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &2048512732 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3543708359685785680, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
+  m_PrefabInstance: {fileID: 698773948}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2048512735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2048512732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 248cc27d90a45be448126852de204454, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShip
 --- !u!1001 &2078455844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1582,12 +1645,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: Stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 3353f7a79f2343c4e99f8dbb061567ab, type: 2}
+    - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5446743324273590525, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: rammingDamageFactor
-      value: 0.05
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: ui
@@ -1612,6 +1679,10 @@ PrefabInstance:
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.HealthBarHeight
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.healthContainerElevation
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.healthContainerElevation
@@ -1640,6 +1711,10 @@ PrefabInstance:
     - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
       propertyPath: hbv.hbController.damageNumberRaisingSpeedUpS
       value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7848338668557178883, guid: facf01e554124b9469e68f519ad9833e, type: 3}
+      propertyPath: GUI.numController.damageNumberRaisingSpeedUpS
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -20,7 +20,7 @@ public class ShipMovement : MonoBehaviour
 
     ShipStatBlock stats
     {
-        get => GetComponent<Ship>().stats;
+        get => GetComponent<Ship>().Stats;
     }
 
     float minPropulsionAngle => stats.MinPropulsionAngle;

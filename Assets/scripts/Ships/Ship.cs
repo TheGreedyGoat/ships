@@ -8,10 +8,7 @@ using UnityEngine;
 public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
 {
     [SerializeField]
-    public ShipStatBlock stats;
-
-    [SerializeField, Range(0, 1)]
-    float rammingDamageFactor = 0.1f;
+    public ShipStatBlock Stats;
 
     public CannonStats CannonStats;
 
@@ -80,12 +77,12 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
     ///
     public void SetPlayer()
     {
-        Player.Instance.SetPlayerShip(this);
+        PlayerInputManager.Instance.SetPlayerShip(this);
     }
 
     public void SetupNPC()
     {
-        if (Player.Instance.Ship == this)
+        if (PlayerInputManager.Instance.Ship == this)
         {
             Debug.LogWarning(
                 "Can't assign the player ship as NPC. Un- or reassign player first"
@@ -116,8 +113,7 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
             CannonStats = GlobalValues.Instance.DefaultCannonStats;
         }
         hp = GetComponent<HitPoints>();
-
-        hp.Max = stats.MaxHP;
+        hp.Max = Stats.MaxHP;
         CalculateCannonRange();
 
         isBaked = true;
@@ -204,7 +200,7 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
             float kineticEnergy = 0.5f * reducedMass + relativeSpeedSqr;
 
             float damageWeight = 1 - body.mass / combinedMass;
-            float totalDamage = kineticEnergy * rammingDamageFactor;
+            float totalDamage = kineticEnergy * Stats.RammingDamageFactor;
 
             hp.TakeDamage(
                 new(
@@ -220,5 +216,6 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
     public void OnGameplayEvent(EventDisabled gameplayEvent)
     {
         OnDisabled();
+        ///dsd
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [Serializable]
-public class DamageNumberController
+public class DamageNumberController : IGamePlayEventListener<EventAttack>
 {
     [SerializeField]
     private VisualTreeAsset damageIndicator;
@@ -49,8 +49,17 @@ public class DamageNumberController
     private List<DamageTrackerBySource> trackers;
     private List<VisibleDamageNumber> visibleDamageNumbers;
 
-    private void UpdateVisibleNumbers()
+    public void Setup()
     {
+        GameplayEventBus.Register<EventAttack>(
+            this,
+            evt => evt.info.victim == hp
+        );
+    }
+
+    public void Update()
+    {
+        UpdateRecentDamages();
         if (visibleDamageNumbers == null)
             return;
         for (int i = visibleDamageNumbers.Count - 1; i >= 0; i--)
@@ -159,5 +168,11 @@ public class DamageNumberController
         }
 
         tracker.damage += amount;
+    }
+
+    public void OnGameplayEvent(EventAttack gameplayEvent)
+    {
+        var dmgInfo = gameplayEvent.info;
+        OnDamaged(dmgInfo.damage, dmgInfo.attacker, dmgInfo.critical);
     }
 }

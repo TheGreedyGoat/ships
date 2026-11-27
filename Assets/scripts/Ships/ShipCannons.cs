@@ -214,13 +214,13 @@ public class ShipCannons : MonoBehaviour
     // ##     ## #### ##     ##
     //
 
-    //TODO: Move this to PlayerCannons
-    public void PlayerAim(int side, float deltaP)
+    public void PlayerAim(int side, float deltaP, float yaw)
     {
+        print(deltaP);
         SetCannonRotationRelativeToShip(
             side,
             GetCannonPitchLocal(side) + deltaP,
-            cam.CurrentYaw
+            yaw
         );
     }
 

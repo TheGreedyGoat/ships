@@ -28,6 +28,9 @@ public class ShipStatBlock : ScriptableObject
     [Range(0, 30)]
     public float MinPropulsionAngle = 15;
 
+    [SerializeField, Range(0, 1)]
+    public float RammingDamageFactor;
+
     public ShipStatBlock CopyWith(
         float? lateralFrictionFactor = null,
         float? longitudalFrictionFactor = null,

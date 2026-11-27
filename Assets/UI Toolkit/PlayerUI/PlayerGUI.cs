@@ -10,7 +10,7 @@ public class PlayerGUI : MonoBehaviour
     [SerializeField]
     HealthBarController hbController;
 
-    HitPoints hp => Player.Instance.Ship.HP;
+    HitPoints hp => PlayerInputManager.Instance.Ship.HP;
 
     bool guiSetup = false;
 

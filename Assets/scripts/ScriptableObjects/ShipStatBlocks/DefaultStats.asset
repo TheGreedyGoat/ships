@@ -17,4 +17,5 @@ MonoBehaviour:
   turningAgility: 100
   acceleration: 2
   MinPropulsionAngle: 15
+  RammingDamageFactor: 0.5
   MaxHP: 100

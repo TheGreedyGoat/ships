@@ -9,7 +9,7 @@ public class WindParticleSystem : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        var maybePlayer = Player.InstanceOrNull;
+        var maybePlayer = PlayerInputManager.InstanceOrNull;
         if (maybePlayer != null)
         {
             player = maybePlayer.Ship.transform;

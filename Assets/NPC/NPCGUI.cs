@@ -44,6 +44,7 @@ public class NPCGUI
         };
         rootElement.Add(healthBarWorldSpace.child);
         numController.root = rootElement;
+        numController.Setup();
     }
 
     public void UpdateUI()
@@ -57,5 +58,6 @@ public class NPCGUI
                 hp.GetPosition() + Vector3.up * healthContainerElevation;
 
         hbController.UpdateHealthbar();
+        numController.Update();
     }
 }

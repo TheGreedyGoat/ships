@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Mono.Cecil.Cil;
 using UnityCommunity.UnitySingleton;
-using UnityEditor.XR;
 using UnityEngine;
-using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
-class Player : MonoSingleton<Player>
+class PlayerInputManager : MonoSingleton<PlayerInputManager>
 {
     [SerializeField]
     private Ship ship;
@@ -31,7 +28,6 @@ class Player : MonoSingleton<Player>
     // ##    ##  ##          ##       ##    ##       ##    ##  ##    ##
     //  ######   ########    ##       ##    ######## ##     ##  ######
     //
-    public PlayerCannons PlayerCannons => PlayerCannons.Instance;
 
     public Ship Ship
     {
@@ -69,7 +65,6 @@ class Player : MonoSingleton<Player>
         this.ship = ship;
         Cam.transform.parent = ship.transform;
         Cam.transform.localPosition = ship.Data.LocalCameraPos;
-        PlayerCannons.SetupAimDisplays();
     }
 
     //
@@ -284,35 +279,42 @@ class Player : MonoSingleton<Player>
 
     void OnDirectFireLeft(InputAction action)
     {
-        Cannons.Fire(0);
+        print("FireLeft");
+        GameplayEventBus.Raise(new InputFire(0));
+        // Cannons.Fire(0);
     }
 
     void OnDirectFireRight(InputAction action)
     {
-        Cannons.Fire(1);
+        print("FireRight");
+        GameplayEventBus.Raise(new InputFire(1));
+        // Cannons.Fire(1);
+    }
+
+    void OnFPFire(InputAction _)
+    {
+        if (isFirstPerson)
+            GameplayEventBus.Raise(new InputFire(-1));
+        // Cannons.Fire(Cam.FacedBroadSide);
     }
 
     void OnFirstPersonAim(InputAction action)
     {
         isFirstPerson = action.IsPressed();
-        if (!isFirstPerson)
-        {
-            Cannons.ResetCannonRotations();
-        }
+        GameplayEventBus.Raise(new InputFirstPerson(isFirstPerson));
+        // if (!isFirstPerson)
+        // {
+        //     Cannons.ResetCannonRotations();
+        // }
     }
 
     void OnThirdPersonAim(InputAction action)
     {
         if (isFirstPerson)
             return;
-        PlayerCannons.SetAimVisibility(0, action.IsPressed());
-        PlayerCannons.SetAimVisibility(1, action.IsPressed());
-    }
-
-    void OnFPFire(InputAction _)
-    {
-        if (isFirstPerson)
-            Cannons.Fire(Cam.FacedBroadSide);
+        new Input3PAim(action.IsPressed()).Raise();
+        // PlayerCannons.SetAimVisibility(0, action.IsPressed());
+        // PlayerCannons.SetAimVisibility(1, action.IsPressed());
     }
 
     //
@@ -327,16 +329,13 @@ class Player : MonoSingleton<Player>
 
     void OnSteer(InputAction action)
     {
-        if (Ship == null)
-            return;
-        Movement.Steer(action.ReadValue<float>());
+        new InputSteer(action.ReadValue<float>()).Raise();
+        // Movement.Steer(action.ReadValue<float>());
     }
 
     void OnSailsUpDown(InputAction action)
     {
-        if (Sail == null)
-            return;
-        Sail.SailsUpDown(action.ReadValue<float>());
+        new InputSailsUpdown(action.ReadValue<float>()).Raise();
     }
 
     //
@@ -351,27 +350,28 @@ class Player : MonoSingleton<Player>
 
     void OnMouseDelta(InputAction action)
     {
-        if (Ship == null)
-            return;
-        int invertMod = GlobalValues.Instance.InvertCameraPitch ? -1 : 1;
-        var valueRaw = action.ReadValue<Vector2>();
-        Vector2 value;
-        value = valueRaw * GlobalValues.Instance.CameraSensitivity;
-        value.y *= invertMod;
-        Cam.RecieveRotationInput(value);
-        if (isFirstPerson)
-            Cannons.PlayerAim(
-                Cam.FacedBroadSide,
-                valueRaw.y
-                    * GlobalValues.Instance.AimingSensitivity
-                    * -invertMod
-            );
+        var value = action.ReadValue<Vector2>();
+        new InputMouseDelta(
+            value,
+            GlobalValues.Instance.InvertCameraPitch
+        ).Raise();
+        ;
+        // Vector2 value;
+        // value = valueRaw * GlobalValues.Instance.CameraSensitivity;
+        // value.y *= invertMod;
+        // Cam.RecieveRotationInput(value);
+        // if (isFirstPerson)
+        //     Cannons.PlayerAim(
+        //         Cam.FacedBroadSide,
+        //         valueRaw.y
+        //             * GlobalValues.Instance.AimingSensitivity
+        //             * -invertMod
+        //     );
     }
 
     void OnScroll(InputAction action)
     {
-        if (Ship == null)
-            return;
-        Cam.RecieveZoomInput(action.ReadValue<float>());
+        new InputScroll(action.ReadValue<float>()).Raise();
+        // Cam.RecieveZoomInput(action.ReadValue<float>());
     }
 }
