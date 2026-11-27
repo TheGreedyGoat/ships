@@ -49,8 +49,11 @@ public class HealthBarController
         damageBar = hC.Q<VisualElement>("Damage");
         label = hC.Q<Label>("HPLabel");
         this.hp = hp;
-        GameplayEventBus.Register<EventAttack>(this);
-        GameplayEventBus.Register<EventDisabled>(this);
+        GameplayEventBus.Register<EventAttack>(
+            this,
+            evt => evt.info.victim == hp
+        );
+        GameplayEventBus.Register<EventDisabled>(this, evt => evt.victim == hp);
         return hC;
     }
 

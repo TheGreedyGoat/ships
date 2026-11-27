@@ -16,7 +16,7 @@ namespace Fleets
         private String name;
         public String Name => name;
 
-        private List<Fleet> enemies;
+        private HashSet<Fleet> enemies;
 
         /// <summary>
         /// WIP
@@ -30,35 +30,16 @@ namespace Fleets
             GameplayEventBus.Raise(new EventFleetCreated() { NewFleet = this });
         }
 
-        /// <summary>
-        /// Make a ship join the Fleet. Does nothing, if the ship already has a fleet.
-        /// To switch the fleet it has to leave the old one first
-        /// </summary>
-        /// <param name="entity"></param>
-        public void AddMember(IFleetMember entity)
+        public void DeclareWar(Fleet other)
         {
-            if (entity.Fleet != null)
-            {
-                return;
-            }
+            enemies.Add(other);
         }
 
-        /// <summary>
-        /// Remove a Member from this fleet
-        /// </summary>
-        /// <param name="entity"> The hittable to remove</param>
-        public void RemoveMember(IFleetMember entity)
+        public void DeclarePeace(Fleet other)
         {
-            if (entity.Fleet != this)
-            {
-                Debug.Log(
-                    $"Hittable {entity} is not a part of fleet {name} and therefore cannot leave it. Obviously."
-                );
-                return;
-            }
-            entity.Fleet = null;
+            enemies.Remove(other);
         }
 
-        // public bool IsMember(IFleetMember entity) { }
+        public bool IsEnemy(Fleet other) => enemies.Contains(other);
     }
 }

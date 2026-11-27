@@ -61,7 +61,9 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
         body = GetComponent<Rigidbody>();
         ready = true;
 
-        GameplayEventBus.Register<EventDisabled>(this);
+#pragma warning disable CS0252 // Possible unintended reference comparison; left hand side needs cast
+        GameplayEventBus.Register<EventDisabled>(this, evt => evt.victim == hp);
+#pragma warning restore CS0252 // Possible unintended reference comparison; left hand side needs cast
     }
 
     void Update()
@@ -186,6 +188,8 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
         {
             buy.StartSinking();
         }
+
+        GameplayEventBus.Unregister<EventDisabled>(this);
     }
 
     void OnCollisionEnter(Collision collision)
@@ -215,12 +219,6 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
 
     public void OnGameplayEvent(EventDisabled gameplayEvent)
     {
-        print("Yes Im getting invoked");
-        if (gameplayEvent.victim is HitPoints vHP && vHP == hp)
-        {
-            print("Ouch, that was me");
-            OnDisabled();
-            GameplayEventBus.Unregister<EventDisabled>(this);
-        }
+        OnDisabled();
     }
 }

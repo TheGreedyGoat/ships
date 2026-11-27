@@ -6,20 +6,43 @@ using System.Linq;
 
 public static class GameplayEventBus
 {
-    private static readonly Dictionary<Type, List<object>> _listeners = new();
+    private static readonly Dictionary<
+        Type,
+        List<ListenerRegistration>
+    > _listeners = new();
 
-    public static void Register<T>(object listener)
+    private class ListenerRegistration
+    {
+        public object listener;
+        public Func<IGameplayEvent, bool> condition;
+    }
+
+    public static void Register<T>(
+        object listener,
+        Func<T, bool> condition = null
+    )
         where T : IGameplayEvent
     {
         var type = typeof(T);
         if (!_listeners.TryGetValue(type, out var list))
         {
-            list = new List<object>();
+            list = new List<ListenerRegistration>();
             _listeners[type] = list;
         }
-        if (!list.Contains(listener))
+        if (
+            list.Where(
+                    (r) =>
+                    {
+                        return r.listener == listener;
+                    }
+                )
+                .ToList()
+                .Count == 0
+        )
         {
-            list.Add(listener);
+            Func<IGameplayEvent, bool> eventCondition = e =>
+                e is T typedEvent && (condition?.Invoke(typedEvent) ?? true);
+            list.Add(new() { listener = listener, condition = eventCondition });
         }
     }
 
@@ -29,7 +52,11 @@ public static class GameplayEventBus
         var type = typeof(T);
         if (_listeners.TryGetValue(type, out var list))
         {
-            list.Remove(listener);
+            var found = list.Where(r => r.listener == listener).ToList();
+            foreach (var result in found)
+            {
+                list.Remove(result);
+            }
         }
     }
 
@@ -42,11 +69,16 @@ public static class GameplayEventBus
         var registrations = _listeners.Values.Where(
             (l) => l.Contains(listener)
         );
+
         var snapshot = registrations.ToArray();
 
         for (int i = 0; i < snapshot.Length; i++)
         {
-            snapshot[i].Remove(listener);
+            var found = snapshot[i].Where(r => r.listener == listener).ToList();
+            foreach (var result in found)
+            {
+                snapshot[i].Remove(result);
+            }
         }
     }
 
@@ -60,7 +92,11 @@ public static class GameplayEventBus
         var snapshot = list.ToArray();
         for (int i = 0; i < snapshot.Length; i++)
         {
-            if (snapshot[i] is IGamePlayEventListener<T> typed)
+            var registration = snapshot[i];
+            if (
+                registration.listener is IGamePlayEventListener<T> typed
+                && registration.condition(gameplayEvent)
+            )
             {
                 typed.OnGameplayEvent(gameplayEvent);
             }

@@ -1,22 +1,33 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
+using UnityEngine;
 
 namespace Fleets
 {
     public class FleetManager
-        : IGamePlayEventListener<EventFleetCreated>,
+        : MonoBehaviour,
+            IGamePlayEventListener<EventFleetCreated>,
             IGamePlayEventListener<EventJoinFleet>,
-            IGamePlayEventListener<EventRequestFleetInfo>
+            IGamePlayEventListener<EventRequestFleetInfo>,
+            IGamePlayEventListener<EventAttack>
     {
         Dictionary<IHittableObject, Fleet> fleetMembers;
         private List<Fleet> knownFleets;
 
-        public FleetManager()
+        public void Start()
         {
             GameplayEventBus.Register<EventFleetCreated>(this);
             GameplayEventBus.Register<EventJoinFleet>(this);
             GameplayEventBus.Register<EventRequestFleetInfo>(this);
+            GameplayEventBus.Register<EventAttack>(
+                this,
+                evt =>
+                {
+                    var info = evt.info;
+                    return TryGetFleetOf(info.attacker, out Fleet aFleet)
+                        && TryGetFleetOf(info.victim, out Fleet vFleet)
+                        && aFleet != vFleet;
+                }
+            );
         }
 
         private void JoinFleet(IHittableObject entity, Fleet fleet)
@@ -25,17 +36,17 @@ namespace Fleets
             fleetMembers[entity] = fleet;
         }
 
-        private bool TryGetFleetOf(IHittableObject entity, out Fleet fleet)
-        {
-            return fleetMembers.TryGetValue(entity, out fleet);
-        }
-
         private void LeaveFleet(IHittableObject entity)
         {
             if (fleetMembers.TryGetValue(entity, out _))
             {
                 fleetMembers.Remove(entity);
             }
+        }
+
+        private bool TryGetFleetOf(IHittableObject entity, out Fleet fleet)
+        {
+            return fleetMembers.TryGetValue(entity, out fleet);
         }
 
         //
@@ -50,8 +61,9 @@ namespace Fleets
 
         public void OnGameplayEvent(EventFleetCreated gameplayEvent)
         {
+            var fleet = gameplayEvent.NewFleet;
             knownFleets ??= new();
-            knownFleets.Add(gameplayEvent.NewFleet);
+            knownFleets.Add(fleet);
         }
 
         public void OnGameplayEvent(EventJoinFleet gameplayEvent)
@@ -65,17 +77,12 @@ namespace Fleets
             TryGetFleetOf(gameplayEvent.member, out fleet);
             gameplayEvent.callback.Invoke(fleet);
         }
-    }
 
-    public class EventJoinFleet : IGameplayEvent
-    {
-        public IHittableObject joining;
-        public Fleet fleet;
-    }
-
-    public class EventRequestFleetInfo : IGameplayEvent
-    {
-        public IHittableObject member;
-        public Action<Fleet> callback;
+        public void OnGameplayEvent(EventAttack gameplayEvent)
+        {
+            TryGetFleetOf(gameplayEvent.info.victim, out var vFleet);
+            TryGetFleetOf(gameplayEvent.info.attacker, out var aFleet);
+            vFleet.DeclareWar(aFleet);
+        }
     }
 }
