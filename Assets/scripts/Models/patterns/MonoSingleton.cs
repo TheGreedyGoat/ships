@@ -132,6 +132,12 @@ namespace UnityCommunity.UnitySingleton
 
         public virtual void ClearSingleton() { }
 
+        public static void EnsureInstance()
+        {
+            if (instance == null)
+                CreateInstance();
+        }
+
         public static void CreateInstance()
         {
             DestroyInstance();

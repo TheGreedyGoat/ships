@@ -8,6 +8,6 @@ public class RequestFleetInfo : RequestEvent<Fleet>
     public RequestFleetInfo(Action<Fleet> reciever, IHittableObject member)
     {
         this.member = member;
-        this.reciever = reciever;
+        _reciever = reciever;
     }
 }

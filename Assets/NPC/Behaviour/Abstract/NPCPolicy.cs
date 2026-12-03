@@ -38,8 +38,6 @@ public abstract class NPCPolicy
         }
     }
 
-    // IHittableObject
-
     public override void InitializeStates()
     {
         if (InitialGoal == null)
@@ -64,18 +62,9 @@ public abstract class NPCPolicy
         ship = GetComponent<Ship>();
     }
 
-    public abstract void OnDamaged(
-        float amount,
-        IHittableObject source,
-        bool critical
-    );
-
     public void OnGameplayEvent(EventAttack evt)
     {
-        if (evt.info.victim == ship.HP)
-        {
-            OnDamaged(evt.info.damage, evt.info.attacker, evt.info.critical);
-        }
+        if (evt.info.victim == ship.HP) { }
     }
 
     public virtual void OnGameplayEvent(EventDisabled disable) { }

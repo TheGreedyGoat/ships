@@ -1,0 +1,59 @@
+flowchart 
+    subgraph g["Check existing aggros"]
+        direction TB
+        subgraph foE ["Go through list"]
+        
+            direction TB
+            subgraph p ["Handle Neutral"]
+            
+                direction TB
+                reachedTrigger{"Aggro above trigger?"}
+                informFleet["Tell fleet to declare War"]
+
+                reachedTrigger --YES--> informFleet
+            end
+                DecayDamage
+                UpdateAggro["Check Distance etc."]
+                isE{"Enemy or Neutral"}
+                onEnemy{"MaxAggro == null OR aggro >  MaxAggro?"}
+                SetMax["MaxAggroEnemy = current"]
+                
+
+                DecayDamage --> UpdateAggro --> isE
+                isE --Neutral--> p
+                isE --Enemy--> onEnemy
+                onEnemy --YES--> SetMax
+
+                
+        end
+
+        init["MaxAggroEnemy = none"]
+        maxNull{"MaxAggroEnemy == null?"}
+        SetFocus["Focused = MaxAggroEnemy"]
+
+        init --> foE -->maxNull
+        maxNull--YES--> Exit
+
+        maxNull --NO--> SetFocus
+
+    end
+
+    subgraph "On Attack"
+        attacked["Attacked by a ship"]
+        isFriendly{"Is it in my fleet?"}
+        IncreaseAggro
+    end
+    attacked --> isFriendly
+    isFriendly --NO--> IncreaseAggro
+
+
+    subgraph "Check for new Aggros by proximity"
+        SeeShip
+        isEnemy{"Is it an enemy?"}
+        HasAggro{"Am I already aggroing this one?"}
+        ifNoAggro["Add To Aggro Memory"]
+    end
+    SeeShip --> isEnemy
+
+    isEnemy --YES--> HasAggro
+    HasAggro --NO--> ifNoAggro

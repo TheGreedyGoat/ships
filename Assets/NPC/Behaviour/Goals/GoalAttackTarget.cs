@@ -37,10 +37,6 @@ public class GoalAttackTarget : NPCGoal
         if (statesInitialized)
             return;
         base.InitializeStates();
-        if (Target == null)
-        {
-            Target = PlayerInputManager.Instance.Ship.HP;
-        }
         maxAttackDistance = Ship.Data.MaxFireRange;
 
         approach = new(

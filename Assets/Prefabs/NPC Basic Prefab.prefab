@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7244328866346358020}
   - component: {fileID: 3749162350594921502}
   - component: {fileID: 7848338668557178883}
+  - component: {fileID: 370827928565607195}
   m_Layer: 0
   m_Name: NPC Basic Prefab
   m_TagString: Untagged
@@ -47,11 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 175f6351ba2c6d14aaba352c01bbf7db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
-  stats: {fileID: 11400000, guid: 3353f7a79f2343c4e99f8dbb061567ab, type: 2}
-  fleet:
-    name: 
-    ships: []
-  rammingDamageFactor: 0.1
+  Stats: {fileID: 0}
   CannonStats: {fileID: 11400000, guid: 0b2b4116aff5ce347bbaa0d45f9a9a8b, type: 2}
   isPlayer: 0
   Data:
@@ -114,15 +111,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCCore
   ui: {fileID: 0}
-  hbv:
-    hbController:
+  GUI:
+    numController:
       damageIndicator: {fileID: 0}
-      damageBarCooldownSec: 5
       damageNumberCooldownSec: 0.1
       damageNumberLifetimeSec: 2
       damageNumberRaisingSpeedUpS: 0.1
+    hbController:
+      damageBarCooldownSec: 5
       healthBarUxml: {fileID: 0}
     HealthBarWidth: 100
     HealthBarHeight: 50
     healthContainerElevation: 0
     hp: {fileID: 0}
+--- !u!135 &370827928565607195
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5115795000483989533}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 100
+  m_Center: {x: 0, y: 0, z: 0}

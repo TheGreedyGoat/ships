@@ -373,7 +373,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1828685852591883926}
   - component: {fileID: 1019368972560607321}
-  - component: {fileID: 2276750331681185806}
   m_Layer: 6
   m_Name: Visuals
   m_TagString: Untagged
@@ -410,26 +409,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipRoll
   rollFactor: 50
---- !u!114 &2276750331681185806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2420355204570747680}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef56af41b40868a4e9e7b38b32f3b23e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Cannons
-  cannonBallPrefab: {fileID: 7690378435560379457, guid: 3be9a87baa6bc074d9ff98b71256e209, type: 3}
-  cannonforce: 500
-  cannonSpacing: 0.45
-  numBroadSides: 4
-  yOffsetGeneral: 0
-  xOffsetGeneral: 1
-  zOffsetGeneral: 0
-  maxFireDisplacementDeg: 5
 --- !u!1 &3429465688835105058
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,9 +686,10 @@ GameObject:
   - component: {fileID: 7133346480695076620}
   - component: {fileID: 181605836892656047}
   - component: {fileID: 8255319960961868829}
-  - component: {fileID: 4571301459470695069}
   - component: {fileID: 5824149579471449380}
   - component: {fileID: 7555503173454981327}
+  - component: {fileID: 3404699284304984876}
+  - component: {fileID: 1972781608124440729}
   m_Layer: 6
   m_Name: Player Ship
   m_TagString: Untagged
@@ -774,24 +754,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c382b7e5ad0124458598615c781ff2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ship
-  stats: {fileID: 11400000, guid: 8b41c1100e3d84042a8a6a36e548a1a0, type: 2}
-  environment: {fileID: 0}
   reverseForce: 0.2
+  isDisabled: 0
   vectorScaleFactor: 2
   totalForce: {x: 0, y: 0, z: 0}
-  minPropulsionAngle: 30
---- !u!114 &4571301459470695069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7745378718814754281}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a4ba7bd4e2981e44842dc96841680a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipPlayerControls
 --- !u!136 &5824149579471449380
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -827,12 +793,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e7a6aad0f88e0044888bdebd0b8d5fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buoyancy
-  swimmerOffsetX: 0.5
-  swimmerOffsetY: 0
-  swimmerOffsetZ: 1.33
-  buoyancy: 500
-  damping: 1.5
-  swimmerParent: {fileID: 502924937820479342}
+  settings: {fileID: 0}
+  SinkRate: 1
+  MinSinkRate: 0.2
+  SinkTimeSeconds: 10
+--- !u!114 &3404699284304984876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7745378718814754281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcb52308a667c3640ac9977873bdc744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitPoints
+  current: 0
+--- !u!114 &1972781608124440729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7745378718814754281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 175f6351ba2c6d14aaba352c01bbf7db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ship
+  Stats: {fileID: 0}
+  CannonStats: {fileID: 0}
+  Data:
+    CannonDecks: 1
+    CannonColumns: 1
+    MeshDimensions: {x: 0, y: 0, z: 0}
+    CannonSlotDimensions: {x: 0, y: 0, z: 0}
+    DeckHeight: 0
+    MaxFireRange: 0
+  cannons: {fileID: 0}
 --- !u!1 &7825155836474591689
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,9 +937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f25cc384b5871164a89fb2b15c472fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sail
-  sailRenderer: {fileID: 1906376411649539243}
   sailTransform: {fileID: 7781880431821237232}
-  ship: {fileID: 7133346480695076620}
   rotationSpeedDegPSec: 80
 --- !u!1 &9009334345991785328
 GameObject:

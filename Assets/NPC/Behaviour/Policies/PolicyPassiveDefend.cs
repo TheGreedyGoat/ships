@@ -4,14 +4,10 @@ public class PassiveDefend : NPCPolicy
 
     public override void InitializeStates()
     {
+        InitialGoal = new GoalPassive();
+        attack = new GoalAttackTarget();
         base.InitializeStates();
 
         attack.Setup();
     }
-
-    public override void OnDamaged(
-        float amount,
-        IHittableObject source,
-        bool critical
-    ) { }
 }

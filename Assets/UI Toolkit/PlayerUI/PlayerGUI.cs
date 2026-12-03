@@ -2,22 +2,30 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class PlayerGUI : MonoBehaviour
+public class PlayerGUI : MonoBehaviour, IGamePlayEventListener<RequestPlayerGUI>
 {
     [SerializeField]
-    PanelRenderer panelRenderer;
+    private PanelRenderer panelRenderer;
+    public PanelRenderer PanelRenderer => panelRenderer;
 
     [SerializeField]
     HealthBarController hbController;
 
-    HitPoints hp => PlayerInputManager.Instance.Ship.HP;
+    // HitPoints hp => PlayerInputManager.Instance.Ship.HP;
 
     bool guiSetup = false;
 
     private void OnEnable()
     {
         hbController = new();
-        GetComponent<PanelRenderer>().RegisterUIReloadCallback(OnUIReload);
+        panelRenderer = GetComponent<PanelRenderer>();
+        panelRenderer.RegisterUIReloadCallback(OnUIReload);
+        GameplayEventBus.Register<RequestPlayerGUI>(this);
+    }
+
+    private void OnDisable()
+    {
+        GameplayEventBus.UnregisterAllOf(this);
     }
 
     void OnUIReload(
@@ -26,8 +34,10 @@ public class PlayerGUI : MonoBehaviour
         int version
     )
     {
-        hbController.SetHealthBar(rootElement, hp);
+        // new Requ
+        // hbController.SetHealthBar(rootElement, hp);
         UpdateHealthGUI();
+        new EventPlayerGUIReload(renderer, rootElement, version).Raise();
     }
 
     void Update()
@@ -38,5 +48,10 @@ public class PlayerGUI : MonoBehaviour
     void UpdateHealthGUI()
     {
         hbController.UpdateHealthbar();
+    }
+
+    public void OnGameplayEvent(RequestPlayerGUI gameplayEvent)
+    {
+        gameplayEvent.Respond(this);
     }
 }

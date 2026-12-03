@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4660630062136918421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1597951668723339486}
+  - component: {fileID: -2843456713376022162}
+  m_Layer: 5
+  m_Name: PlayerMaster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1597951668723339486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4660630062136918421}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-2843456713376022162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4660630062136918421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b29d3f7510afcd34b99c3772b04f68b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMainManager
+  playerCamAsset: {fileID: 1146751531564379315, guid: 227244ff165c00445aa5608d7567a16c, type: 3}
+  playerUIAsset: {fileID: 2113546254426342281, guid: 6e4b4baba6ff1ff4cb8c4d8b076c106c, type: 3}
+  shipSeedAsset: {fileID: 3241124817175044574, guid: 9bb10b67110f479419521bcced197ba2, type: 3}
+  data:
+    CannonDecks: 1
+    CannonColumns: 1
+    MeshDimensions: {x: 0, y: 0, z: 0}
+    CannonSlotDimensions: {x: 0, y: 0, z: 0}
+    DeckHeight: 0
+    MaxFireRange: 0
+  stats: {fileID: 11400000, guid: 8b41c1100e3d84042a8a6a36e548a1a0, type: 2}
+  cannonStats: {fileID: 11400000, guid: 0b2b4116aff5ce347bbaa0d45f9a9a8b, type: 2}

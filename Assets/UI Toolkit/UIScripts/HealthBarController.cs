@@ -28,8 +28,6 @@ public class HealthBarController
     private float recentDamageBar = 0;
     private float currentCooldown;
 
-    [SerializeField]
-    VisualTreeAsset healthBarUxml;
     HitPoints hp;
 
     //
@@ -49,17 +47,21 @@ public class HealthBarController
         damageBar = hC.Q<VisualElement>("Damage");
         label = hC.Q<Label>("HPLabel");
         this.hp = hp;
+#pragma warning disable CS0252 // Possible unintended reference comparison; left hand side needs cast
         GameplayEventBus.Register<EventAttack>(
             this,
             evt => evt.info.victim == hp
         );
+#pragma warning restore CS0252 // Possible unintended reference comparison; left hand side needs cast
+#pragma warning disable CS0252 // Possible unintended reference comparison; left hand side needs cast
         GameplayEventBus.Register<EventDisabled>(this, evt => evt.victim == hp);
+#pragma warning restore CS0252 // Possible unintended reference comparison; left hand side needs cast
         return hC;
     }
 
     public VisualElement CreateHealthbar(HitPoints hp)
     {
-        var hC = healthBarUxml.Instantiate();
+        var hC = GlobalValues.Instance.HealthBarUxml.Instantiate();
         return SetHealthBar(hC, hp);
     }
 
@@ -68,8 +70,6 @@ public class HealthBarController
         UpdateRecentDamages();
         if (healthBar == null)
             return;
-        // if (hp.IsDisabled)
-        //     return;
         label.text = $"{Mathf.Round(hp.Current)}|{hp.Max}";
         float hpPercent =
             hp.Max > 0 ? Mathf.Clamp01(hp.Current / hp.Max) * 100f : 0f;

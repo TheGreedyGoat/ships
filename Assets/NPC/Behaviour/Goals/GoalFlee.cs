@@ -1,6 +1,3 @@
-using Unity.AI.Navigation.LowLevel;
-using UnityEngine;
-
 public class GoalFlee : NPCGoal
 {
     public IHittableObject fleeFrom;

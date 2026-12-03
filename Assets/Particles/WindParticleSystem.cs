@@ -2,19 +2,13 @@ using UnityEngine;
 
 public class WindParticleSystem : MonoBehaviour
 {
-    Transform player;
+    // Transform player;
 
     ParticleSystem system;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        var maybePlayer = PlayerInputManager.InstanceOrNull;
-        if (maybePlayer != null)
-        {
-            player = maybePlayer.Ship.transform;
-        }
-
         system = GetComponent<ParticleSystem>();
     }
 
@@ -28,10 +22,6 @@ public class WindParticleSystem : MonoBehaviour
     void Update()
     {
         var wind = WeatherManager.Instance.currentWind;
-        if (player != null)
-        {
-            transform.position = player.position;
-        }
 
         var emission = system.emission;
         emission.rateOverTimeMultiplier = wind.magnitude;

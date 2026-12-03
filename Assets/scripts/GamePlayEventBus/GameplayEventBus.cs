@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 // source: https://www.youtube.com/watch?v=331VOCEVUOo
 
@@ -8,7 +9,7 @@ public static class GameplayEventBus
 {
     private static readonly Dictionary<
         Type,
-        List<ListenerRegistration>
+        ListenerRegistration[]
     > _listeners = new();
 
     private class ListenerRegistration
@@ -23,10 +24,12 @@ public static class GameplayEventBus
     )
         where T : IGameplayEvent
     {
+        if (DebugManager.Instance.LogEventRegistrations)
+            Debug.Log($"{listener} is registering for event type {typeof(T)}");
         var type = typeof(T);
         if (!_listeners.TryGetValue(type, out var list))
         {
-            list = new List<ListenerRegistration>();
+            list = new ListenerRegistration[1];
             _listeners[type] = list;
         }
         if (
@@ -42,7 +45,7 @@ public static class GameplayEventBus
         {
             Func<IGameplayEvent, bool> eventCondition = e =>
                 e is T typedEvent && (condition?.Invoke(typedEvent) ?? true);
-            list.Add(new() { listener = listener, condition = eventCondition });
+            list[0] = new() { listener = listener, condition = eventCondition };
         }
     }
 
@@ -50,13 +53,15 @@ public static class GameplayEventBus
         where T : IGameplayEvent
     {
         var type = typeof(T);
-        if (_listeners.TryGetValue(type, out var list))
+        if (_listeners.TryGetValue(type, out var arr))
         {
+            var list = arr.ToList();
             var found = list.Where(r => r.listener == listener).ToList();
             foreach (var result in found)
             {
                 list.Remove(result);
             }
+            _listeners[type] = list.ToArray();
         }
     }
 
@@ -66,19 +71,22 @@ public static class GameplayEventBus
     /// <param name="listener"></param>
     public static void UnregisterAllOf(object listener)
     {
-        var registrations = _listeners.Values.Where(
-            (l) => l.Contains(listener)
-        );
+        var snapshot = _listeners.Values.ToList();
 
-        var snapshot = registrations.ToArray();
-
-        for (int i = 0; i < snapshot.Length; i++)
+        for (int i = 0; i < snapshot.Count; i++)
         {
-            var found = snapshot[i].Where(r => r.listener == listener).ToList();
-            foreach (var result in found)
+            List<ListenerRegistration> found = snapshot[i]
+                .Where(r => r.listener == listener)
+                .ToList();
+            if (found.Count == 0)
+                continue;
+
+            List<ListenerRegistration> snap = snapshot[i].ToList();
+            foreach (ListenerRegistration result in found)
             {
-                snapshot[i].Remove(result);
+                snap.Remove(result);
             }
+            snapshot[i] = snap.ToArray();
         }
     }
 
@@ -86,13 +94,12 @@ public static class GameplayEventBus
         where T : IGameplayEvent
     {
         var type = typeof(T);
-        if (!_listeners.TryGetValue(type, out var list))
+        if (!_listeners.TryGetValue(type, out var arr))
             return;
 
-        var snapshot = list.ToArray();
-        for (int i = 0; i < snapshot.Length; i++)
+        for (int i = 0; i < arr.Length; i++)
         {
-            var registration = snapshot[i];
+            var registration = arr[i];
             if (
                 registration.listener is IGamePlayEventListener<T> typed
                 && registration.condition(gameplayEvent)

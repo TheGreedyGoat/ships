@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [Serializable]
-public class NPCGUI
+public class NPCGUI : IGamePlayEventListener<EventPlayerGUIReload>
 {
     [SerializeField]
     private DamageNumberController numController;
@@ -26,9 +26,10 @@ public class NPCGUI
 
     public void Setup(PanelRenderer ui, HitPoints hp)
     {
-        ui.RegisterUIReloadCallback(OnUIReload);
         this.hp = hp;
         numController.hp = hp;
+        GameplayEventBus.Register<EventPlayerGUIReload>(this);
+        ui.RegisterUIReloadCallback(OnUIReload);
     }
 
     void OnUIReload(
@@ -42,6 +43,11 @@ public class NPCGUI
             child = hbController.CreateHealthbar(hp),
             Positioning = Position.Absolute,
         };
+        SetRoot(rootElement);
+    }
+
+    void SetRoot(VisualElement rootElement)
+    {
         rootElement.Add(healthBarWorldSpace.child);
         numController.root = rootElement;
         numController.Setup();
@@ -59,5 +65,14 @@ public class NPCGUI
 
         hbController.UpdateHealthbar();
         numController.Update();
+    }
+
+    public void OnGameplayEvent(EventPlayerGUIReload gameplayEvent)
+    {
+        OnUIReload(
+            gameplayEvent.renderer,
+            gameplayEvent.rootElement,
+            gameplayEvent.version
+        );
     }
 }

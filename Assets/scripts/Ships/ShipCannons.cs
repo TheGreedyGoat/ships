@@ -45,8 +45,6 @@ public class ShipCannons : MonoBehaviour
 
     public int CannonDecks => Ship.Data.CannonDecks;
     public int CannonColumns => Ship.Data.CannonColumns;
-    CameraMovement cam => CameraMovement.Instance;
-    public Cannon[] Cannons => cannons;
     public int CannonsPerBroadSide => CannonColumns * CannonDecks;
     public float[] ReloadTimes => reloadTimes;
 
@@ -55,22 +53,6 @@ public class ShipCannons : MonoBehaviour
         if (currentLocalCannonAngles == null)
             return 0;
         return currentLocalCannonAngles[side].x;
-    }
-
-    public float GetCannonYawLocal(int side)
-    {
-        if (currentLocalCannonAngles == null)
-            return 0;
-        return currentLocalCannonAngles[side].y;
-    }
-
-    public Vector3 GetCannonWorldEulers(int side)
-    {
-        if (cannons.Length == 0)
-        {
-            return Vector3.zero;
-        }
-        return cannons[Index(side, 0, 0)].transform.eulerAngles;
     }
 
     public bool IsReloading(int broadSide)
@@ -216,7 +198,6 @@ public class ShipCannons : MonoBehaviour
 
     public void PlayerAim(int side, float deltaP, float yaw)
     {
-        print(deltaP);
         SetCannonRotationRelativeToShip(
             side,
             GetCannonPitchLocal(side) + deltaP,

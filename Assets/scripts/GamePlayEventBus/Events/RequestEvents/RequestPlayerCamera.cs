@@ -1,9 +1,9 @@
 using System;
 
-public class RequestPlayerCamera : RequestEvent<CameraMovement>
+public class RequestPlayerCamera : RequestEvent<PlayerCamera>
 {
-    public RequestPlayerCamera(Action<CameraMovement> reciever)
+    public RequestPlayerCamera(Action<PlayerCamera> reciever)
     {
-        this.reciever = reciever;
+        _reciever = reciever;
     }
 }

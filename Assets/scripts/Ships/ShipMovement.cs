@@ -113,6 +113,7 @@ public class ShipMovement : MonoBehaviour
 
     public void Steer(float steerValue)
     {
+        print($"Again in Steer: {steerValue}");
         if (isDisabled)
             return;
         if (rb == null)

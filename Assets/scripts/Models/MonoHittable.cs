@@ -6,6 +6,13 @@ public abstract class MonoHittable : MonoBehaviour, IHittableObject
 {
     public abstract bool IsDisabled { get; }
 
+    [SerializeField]
+    private String name;
+    public String Name
+    {
+        get => name;
+        set => name = value;
+    }
     public abstract Vector3 GetPosition();
     public abstract Transform GetTransform();
     public abstract Vector3 GetVelocity();

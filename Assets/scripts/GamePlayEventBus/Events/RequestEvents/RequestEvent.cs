@@ -2,5 +2,10 @@ using System;
 
 public abstract class RequestEvent<T> : IGameplayEvent
 {
-    public Action<T> reciever;
+    protected Action<T> _reciever;
+
+    public void Respond(T value)
+    {
+        _reciever(value);
+    }
 }

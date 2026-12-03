@@ -25,10 +25,10 @@ public abstract class NPCGoal
 
     /// <summary>
     /// </summary>
-    protected NPCCannons cannonController;
+    protected NPCCannonController cannonController;
 
     ///
-    public NPCCannons CannonController => cannonController;
+    public NPCCannonController CannonController => cannonController;
 
     ///
     protected ShipCannons cannons => cannonController.Cannons;
@@ -45,7 +45,14 @@ public abstract class NPCGoal
 
     Rigidbody body;
 
+    /// <summary>
+    /// true if the instance is ready to go
+    /// </summary>
     protected bool isSetup = false;
+
+    /// <summary>
+    /// true if all states are initialized
+    /// </summary>
     protected bool statesInitialized = false;
 
     /// <summary>
@@ -58,18 +65,26 @@ public abstract class NPCGoal
     /// </summary>
     public bool IsDisabled = false;
 
+    /// <summary>
+    /// The current action the NPC is performing
+    /// </summary>
     public override NPCAction ActiveState
     {
         get => base.ActiveState;
         set { base.ActiveState = value; }
     }
 
+    /// <summary>
+    /// Call to setu up all actions
+    /// </summary>
     public override void InitializeStates()
     {
         statesInitialized = true;
     }
 
+    /// <summary>
     ///
+    /// </summary>
     public void Setup()
     {
         if (isSetup)
@@ -78,7 +93,7 @@ public abstract class NPCGoal
         body = GetComponent<Rigidbody>();
         movement = GetComponent<ShipMovement>();
 
-        cannonController = GetComponentInChildren<NPCCannons>();
+        cannonController = GetComponentInChildren<NPCCannonController>();
         sail = GetComponentInChildren<Sail>();
         InitializeStates();
     }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements.Experimental;
 
@@ -17,10 +18,13 @@ public class PlayerShip
     GameObject[] aimParents;
     private Ship ship;
 
+    public Ship Ship => ship;
+
     MaterialPropertyBlock matProperties;
 
     void Start()
     {
+        gameObject.name = "Player Ship";
         matProperties = new();
         GetComponents();
         RegisterEventListeners();
@@ -54,67 +58,6 @@ public class PlayerShip
         GameplayEventBus.Register<InputFirstPerson>(this, evt => !evt.active);
         GameplayEventBus.Register<Input3PAim>(this);
         GameplayEventBus.Register<RequestPlayerShip>(this);
-    }
-
-    //Steer
-    public void OnGameplayEvent(InputSteer gameplayEvent)
-    {
-        movement.Steer(gameplayEvent.value);
-    }
-
-    // Fire
-    public void OnGameplayEvent(InputFire gameplayEvent)
-    {
-        new RequestPlayerCamera(
-            (cam) =>
-            {
-                bool firstPerson = cam.IsFirstPerson;
-                switch (gameplayEvent.side)
-                {
-                    case 0:
-                    case 1:
-                        if (!firstPerson)
-                            cannons.Fire(gameplayEvent.side);
-                        break;
-                    default:
-                        if (firstPerson)
-                            cannons.Fire(cam.FacedBroadSide);
-                        break;
-                }
-            }
-        ).Raise();
-    }
-
-    /// <summary>
-    /// MouseDelta, handles cannon angles while in first Person
-    /// </summary>
-    /// <param name="gameplayEvent"></param>
-    /// <exception cref="System.NotImplementedException"></exception>
-    public void OnGameplayEvent(InputMouseDelta gameplayEvent)
-    {
-        new RequestPlayerCamera(
-            (cam) =>
-            {
-                print("Aiming");
-                if (!cam.IsFirstPerson)
-                    return;
-                float sensitivity = GlobalValues.Instance.AimingSensitivity;
-                cannons.PlayerAim(
-                    cam.FacedBroadSide,
-                    gameplayEvent.GetFinalValue(sensitivity, true).y,
-                    cam.CurrentYaw
-                );
-            }
-        ).Raise();
-    }
-
-    // Sails
-    public void OnGameplayEvent(InputSailsUpdown gameplayEvent)
-    {
-        foreach (var sail in sails)
-        {
-            sail.SailsUpDown(gameplayEvent.value);
-        }
     }
 
     public void SetupAimDisplays()
@@ -216,13 +159,84 @@ public class PlayerShip
         );
     }
 
+    //
+    //  ######      ###    ##     ## ######## ########  ##          ###    ##    ## ######## ##     ## ######## ##    ## ########  ######
+    // ##    ##    ## ##   ###   ### ##       ##     ## ##         ## ##    ##  ##  ##       ##     ## ##       ###   ##    ##    ##    ##
+    // ##         ##   ##  #### #### ##       ##     ## ##        ##   ##    ####   ##       ##     ## ##       ####  ##    ##    ##
+    // ##   #### ##     ## ## ### ## ######   ########  ##       ##     ##    ##    ######   ##     ## ######   ## ## ##    ##     ######
+    // ##    ##  ######### ##     ## ##       ##        ##       #########    ##    ##        ##   ##  ##       ##  ####    ##          ##
+    // ##    ##  ##     ## ##     ## ##       ##        ##       ##     ##    ##    ##         ## ##   ##       ##   ###    ##    ##    ##
+    //  ######   ##     ## ##     ## ######## ##        ######## ##     ##    ##    ########    ###    ######## ##    ##    ##     ######
+    //
+
+    //Steer
+    public void OnGameplayEvent(InputSteer gameplayEvent)
+    {
+        print(gameplayEvent.value);
+        movement.Steer(gameplayEvent.value);
+    }
+
+    // Fireeee
+    public void OnGameplayEvent(InputFire gameplayEvent)
+    {
+        new RequestPlayerCamera(
+            (cam) =>
+            {
+                bool firstPerson = cam.IsFirstPerson;
+                switch (gameplayEvent.side)
+                {
+                    case 0:
+                    case 1:
+                        if (!firstPerson)
+                            cannons.Fire(gameplayEvent.side);
+                        break;
+                    default:
+                        if (firstPerson)
+                            cannons.Fire(cam.FacedBroadSide);
+                        break;
+                }
+            }
+        ).Raise();
+    }
+
+    /// <summary>
+    /// MouseDelta, handles cannon angles while in first Person
+    /// </summary>
+    /// <param name="gameplayEvent"></param>
+    /// <exception cref="System.NotImplementedException"></exception>
+    public void OnGameplayEvent(InputMouseDelta gameplayEvent)
+    {
+        new RequestPlayerCamera(
+            (cam) =>
+            {
+                if (!cam.IsFirstPerson)
+                    return;
+                float sensitivity = GameSettings.Instance.AimingSensitivity;
+                cannons.PlayerAim(
+                    cam.FacedBroadSide,
+                    gameplayEvent.GetFinalValue(sensitivity, true).y,
+                    cam.CurrentYaw
+                );
+            }
+        ).Raise();
+    }
+
+    // Sails
+    public void OnGameplayEvent(InputSailsUpdown gameplayEvent)
+    {
+        foreach (var sail in sails)
+        {
+            sail.SailsUpDown(gameplayEvent.value);
+        }
+    }
+
     public void OnGameplayEvent(InputFirstPerson gameplayEvent)
     {
         cannons.ResetCannonRotations();
     }
 
     public void OnGameplayEvent(RequestPlayerShip gameplayEvent) =>
-        gameplayEvent.reciever(this);
+        gameplayEvent.Respond(this);
 
     public void OnGameplayEvent(Input3PAim gameplayEvent)
     {

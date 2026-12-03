@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public interface IHittableObject
 {
+    public String Name { get; }
+
     /// <summary>
     /// The current velocity of this instance
     /// For GOs haveing a RigidBody this should most likely be linear velocity

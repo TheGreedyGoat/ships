@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Fleets;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,13 +13,16 @@ public class NPCCore : MonoBehaviour
     Ship ship => GetComponent<Ship>();
 
     [SerializeField]
-    private PanelRenderer ui;
+    private PanelRenderer panelRenderer;
 
     [SerializeField]
     NPCGUI GUI;
 
-    NPCCannons CannonController;
+    NPCCannonController CannonController;
     ShipMovement movement;
+
+    List<IHittableObject> surrounding = new();
+    AggroMap aggros;
 
     public void Setup()
     {
@@ -24,16 +30,64 @@ public class NPCCore : MonoBehaviour
         if (CannonController == null)
         {
             GetComponentInChildren<ShipCannons>()
-                .gameObject.AddComponent<NPCCannons>();
+                .gameObject.AddComponent<NPCCannonController>();
         }
-        GUI?.Setup(ui, ship.HP);
+
+        new RequestPlayerGUI(gui =>
+        {
+            GUI.Setup(gui.PanelRenderer, GetComponent<HitPoints>());
+        }).Raise();
+
         var policy = GetComponent<NPCPolicy>();
-        policy.InitializeStates();
+        if (policy != null)
+            policy.InitializeStates();
+
+        aggros = new(ship.HP);
     }
 
     void Update()
     {
-        // if (!ship.HP.IsDestroyed)
-        GUI.UpdateUI();
+        GUI?.UpdateUI();
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (!other.gameObject.TryGetComponent<MonoHittable>(out var hittable))
+            return;
+        surrounding.Add(hittable);
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (!other.gameObject.TryGetComponent<MonoHittable>(out var hittable))
+            return;
+        surrounding.Remove(hittable);
+    }
+
+    void CheckSurroundingShips()
+    {
+        foreach (var hittable in surrounding)
+        {
+            new RequestFleetStance(
+                ship.HP,
+                hittable,
+                info =>
+                {
+                    if (info.Stance != Stance.Friendly)
+                    {
+                        aggros.AddAggro(hittable);
+                    }
+                }
+            );
+        }
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.aquamarine;
+        foreach (var hittable in surrounding)
+        {
+            Gizmos.DrawWireCube(hittable.GetPosition(), Vector3.one * 0.3f);
+        }
     }
 }

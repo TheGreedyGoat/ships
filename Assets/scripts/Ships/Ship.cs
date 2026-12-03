@@ -13,9 +13,6 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
     public CannonStats CannonStats;
 
     [SerializeField]
-    bool isPlayer = false;
-
-    [SerializeField]
     public ShipData Data;
 
     private HitPoints hp;
@@ -35,26 +32,11 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
 
     bool ready = false;
 
+    [Header("Modules")]
+    public ShipCannons cannons;
+
     void Start()
     {
-        Vector3 eulerCache = transform.eulerAngles;
-        transform.eulerAngles = Vector3.zero;
-        Bake();
-        if (isPlayer)
-        {
-            SetPlayer();
-        }
-        else
-        {
-            SetupNPC();
-        }
-
-        transform.position = new(
-            transform.position.x,
-            WaveField.Instance.GetHeight(transform.position),
-            transform.position.z
-        );
-        transform.eulerAngles = eulerCache;
         body = GetComponent<Rigidbody>();
         ready = true;
 
@@ -69,36 +51,10 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
             Destroy(gameObject);
     }
 
-    // public void SubscribeDestroyedEvent(Action action)
-    // {
-    //     if(OnDestroyed)
-    // }
-
-    ///
-    public void SetPlayer()
-    {
-        PlayerInputManager.Instance.SetPlayerShip(this);
-    }
-
-    public void SetupNPC()
-    {
-        if (PlayerInputManager.Instance.Ship == this)
-        {
-            Debug.LogWarning(
-                "Can't assign the player ship as NPC. Un- or reassign player first"
-            );
-            return;
-        }
-        var core = gameObject.GetComponent<NPCCore>();
-        if (core == null)
-        {
-            core = gameObject.AddComponent<NPCCore>();
-        }
-        core.Setup();
-    }
-
     public void Bake()
     {
+        Vector3 eulerCache = transform.eulerAngles;
+        transform.eulerAngles = Vector3.zero;
         if (isBaked)
         {
             Debug.LogWarning("Ship has already been baked");
@@ -115,8 +71,16 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
         hp = GetComponent<HitPoints>();
         hp.Max = Stats.MaxHP;
         CalculateCannonRange();
-
         isBaked = true;
+
+        transform.eulerAngles = eulerCache;
+
+        transform.position = new(
+            transform.position.x,
+            WaveField.Instance.GetHeight(transform.position),
+            transform.position.z
+        );
+        cannons = GetComponent<ShipCannons>();
     }
 
     void CalculateCannonRange()
@@ -216,6 +180,5 @@ public class Ship : MonoBehaviour, IGamePlayEventListener<EventDisabled>
     public void OnGameplayEvent(EventDisabled gameplayEvent)
     {
         OnDisabled();
-        ///dsd
     }
 }

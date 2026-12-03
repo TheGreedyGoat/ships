@@ -10,14 +10,4 @@ public class PolicyPassiveFlee : NPCPolicy
         base.InitializeStates();
         flee.Setup();
     }
-
-    public override void OnDamaged(
-        float amount,
-        IHittableObject source,
-        bool critical
-    )
-    {
-        flee.fleeFrom = source;
-        ActiveState = flee;
-    }
 }

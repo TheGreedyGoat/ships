@@ -4,16 +4,8 @@ using UnityCommunity.UnitySingleton;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-class PlayerInputManager : MonoSingleton<PlayerInputManager>
+class PlayerInputManager : MonoBehaviour //: MonoSingleton<PlayerInputManager>
 {
-    [SerializeField]
-    private Ship ship;
-    private ShipMovement _movement => Ship.GetComponent<ShipMovement>();
-    private Sail _sail => Ship.GetComponentInChildren<Sail>();
-    private ShipCannons _cannons => Ship.GetComponentInChildren<ShipCannons>();
-
-    private CameraMovement _cam => CameraMovement.Instance;
-
     private bool isFirstPerson;
 
     // [SerializeField]
@@ -29,42 +21,10 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
     //  ######   ########    ##       ##    ######## ##     ##  ######
     //
 
-    public Ship Ship
-    {
-        get => ship;
-        private set { ship = value; }
-    }
-
-    public ShipMovement Movement => _movement;
-    public Sail Sail => _sail;
-
-    public CameraMovement Cam => _cam;
-    public ShipCannons Cannons => _cannons;
-
-    public bool IsAiming => isFirstPerson;
-
     void Start()
     {
         SubscribeActions();
         // SetPlayerShip(ship);
-    }
-
-    public static void Clear()
-    {
-        if (InstanceOrNull != null)
-        {
-            if (Application.isPlaying)
-                Destroy(Instance);
-            else
-                DestroyImmediate(Instance);
-        }
-    }
-
-    public void SetPlayerShip(Ship ship)
-    {
-        this.ship = ship;
-        Cam.transform.parent = ship.transform;
-        Cam.transform.localPosition = ship.Data.LocalCameraPos;
     }
 
     //
@@ -254,8 +214,6 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
 
     void FixedUpdate()
     {
-        if (Ship == null)
-            return;
         foreach (var binding in bindings)
         {
             if (
@@ -263,7 +221,10 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
                 && binding.Mode == InputMode.WhilePressed
                 && binding.Action.IsPressed()
             )
+            {
+                print(binding.Action.name);
                 binding.Callback(binding.Action);
+            }
         }
     }
 
@@ -330,7 +291,6 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
     void OnSteer(InputAction action)
     {
         new InputSteer(action.ReadValue<float>()).Raise();
-        // Movement.Steer(action.ReadValue<float>());
     }
 
     void OnSailsUpDown(InputAction action)
@@ -353,7 +313,7 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
         var value = action.ReadValue<Vector2>();
         new InputMouseDelta(
             value,
-            GlobalValues.Instance.InvertCameraPitch
+            GameSettings.Instance.InvertCameraPitch
         ).Raise();
         ;
         // Vector2 value;
@@ -371,7 +331,7 @@ class PlayerInputManager : MonoSingleton<PlayerInputManager>
 
     void OnScroll(InputAction action)
     {
+        print("Sending scroll event");
         new InputScroll(action.ReadValue<float>()).Raise();
-        // Cam.RecieveZoomInput(action.ReadValue<float>());
     }
 }
