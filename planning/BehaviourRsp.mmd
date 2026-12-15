@@ -1,0 +1,46 @@
+flowchart LR
+    subgraph Config["Configuration — what this NPC prefers"]
+        Profile["BehaviourProfile<br/>Static choices and tuning<br/>No per-NPC runtime state"]
+    end
+
+    subgraph Situation["Situation — what this NPC knows"]
+        Assignment["NPCAssignment<br/>Role and assigned targets<br/>e.g. protectee"]
+        Damage["DamageTracker<br/>Records who caused damage"]
+        Perception["Perception<br/>Reports what is sensed"]
+        Threats["ThreatAssessment<br/>Combines threat evidence"]
+        Context["NPCContext<br/>Current facts and access<br/>to NPC capabilities"]
+
+        Assignment --> Context
+        Damage --> Threats
+        Perception --> Threats
+        Threats --> Context
+    end
+
+    subgraph Decision["Decision — what should it try to do?"]
+        Brain["NPCBrain<br/>Owns runtime state<br/>and coordinates updates"]
+        Selector["BehaviourSelector<br/>Chooses an intent"]
+        Intent["GoalIntent<br/>Goal type and optional target"]
+        Factory["GoalFactory<br/>Creates the chosen goal"]
+
+        Profile --> Selector
+        Context --> Selector
+        Brain -->|"asks for a decision"| Selector
+        Selector --> Intent
+        Intent --> Factory
+    end
+
+    subgraph Execution["Execution — how does it do that?"]
+        Goal["NPCGoalState<br/>Pursues one intent"]
+        Runner["NPCActionRunner<br/>Runs the goal's current action"]
+        Action["NPCActionState<br/>e.g. approach, intercept,<br/>aim and fire"]
+        Controls["Ship controls<br/>Movement and cannons"]
+
+        Factory -->|"creates"| Goal
+        Brain -->|"owns active goal"| Goal
+        Goal --> Runner
+        Runner --> Action
+        Action --> Controls
+    end
+
+    Context -. "provided to goal/actions" .-> Goal
+    Context -. "provided to goal/actions" .-> Action

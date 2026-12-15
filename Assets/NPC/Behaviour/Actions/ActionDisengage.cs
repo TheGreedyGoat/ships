@@ -7,11 +7,11 @@ public class ActionDisengage : NPCAction
     public IHittableObject target;
     private float? desiredDistance;
     public NPCAction onDistanceReached;
-    private Transform self;
+    private IHittableObject self;
 
     public ActionDisengage(
         IHittableObject target,
-        Transform self,
+        IHittableObject self,
         float? desiredDistance = null
     )
     {
@@ -27,11 +27,11 @@ public class ActionDisengage : NPCAction
         var targetTransform = target.GetTransform();
         if (
             desiredDistance != null
-            && Vector3.Distance(self.position, targetTransform.position)
+            && Vector3.Distance(self.GetPosition(), targetTransform.position)
                 > desiredDistance
         )
         {
-            context.ActiveState = onDistanceReached;
+            // context.ActiveState = onDistanceReached;
         }
     }
 }

@@ -1,21 +1,22 @@
 using System;
 
-public interface IRequestable<TSelf> : IGamePlayEventListener<Request<TSelf>>
+public interface IRequestable<TSelf>
+    : IGamePlayEventListener<SingleInstanceRequest<TSelf>>
 {
     TSelf RequestInstance { get; }
-    void IGamePlayEventListener<Request<TSelf>>.OnGameplayEvent(
-        Request<TSelf> request
+    void IGamePlayEventListener<SingleInstanceRequest<TSelf>>.OnGameplayEvent(
+        SingleInstanceRequest<TSelf> request
     )
     {
         request.Respond(RequestInstance);
     }
 }
 
-public sealed class Request<T> : IGameplayEvent
+public sealed class SingleInstanceRequest<T> : IGameplayEvent
 {
     private Action<T> _reciever;
 
-    public Request(Action<T> reciever)
+    public SingleInstanceRequest(Action<T> reciever)
     {
         _reciever =
             reciever ?? throw new ArgumentNullException(nameof(reciever));

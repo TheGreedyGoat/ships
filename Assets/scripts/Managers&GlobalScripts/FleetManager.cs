@@ -53,7 +53,9 @@ namespace Fleets
             {
                 GameplayEventBus.Register<EventPlayerSpawned>(this);
             });
-            GameplayEventBus.Register<Request<FleetManager>>(this);
+            GameplayEventBus.Register<SingleInstanceRequest<FleetManager>>(
+                this
+            );
         }
 
         public void Start()

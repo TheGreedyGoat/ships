@@ -22,7 +22,6 @@ public class NPCCore : MonoBehaviour
     ShipMovement movement;
 
     List<IHittableObject> surrounding = new();
-    AggroMap aggros;
 
     public void Setup()
     {
@@ -37,12 +36,6 @@ public class NPCCore : MonoBehaviour
         {
             GUI.Setup(gui.PanelRenderer, GetComponent<HitPoints>());
         }).Raise();
-
-        var policy = GetComponent<NPCPolicy>();
-        if (policy != null)
-            policy.InitializeStates();
-
-        aggros = new(ship.HP);
     }
 
     void Update()
@@ -62,24 +55,6 @@ public class NPCCore : MonoBehaviour
         if (!other.gameObject.TryGetComponent<MonoHittable>(out var hittable))
             return;
         surrounding.Remove(hittable);
-    }
-
-    void CheckSurroundingShips()
-    {
-        foreach (var hittable in surrounding)
-        {
-            new RequestFleetStance(
-                ship.HP,
-                hittable,
-                info =>
-                {
-                    if (info.Stance != Stance.Friendly)
-                    {
-                        aggros.AddAggro(hittable);
-                    }
-                }
-            );
-        }
     }
 
     void OnDrawGizmos()

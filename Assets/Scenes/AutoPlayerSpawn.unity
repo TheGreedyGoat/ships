@@ -212,7 +212,6 @@ MonoBehaviour:
   aimMeshMaterial: {fileID: 2100000, guid: fdd75dfacc9e23546bdf2796ecb3ea0a, type: 2}
   shipHullOpaque: {fileID: 2100000, guid: dc31858da3fcd0c4c83f7a055d7604c0, type: 2}
   shipHullTransp: {fileID: 2100000, guid: d87dc3ed2ed218842b6e9b0bc76009bb, type: 2}
-  AggroDamageDecayRate: 5
   playerCam: {fileID: 0}
   GUI: {fileID: 0}
   HealthBarUxml: {fileID: 9197481963319205126, guid: 7a4ec07aef8a2e24aaed78b84c192273, type: 3}
@@ -441,6 +440,9 @@ MonoBehaviour:
   InvertCameraPitch: 1
   AimingSensitivity: 0.13
   InvertCannonPitch: 0
+  AggroDamageDecayFactor: 0.01
+  AggroTargetBonus: 1
+  WarDeclarationAggroThreshold: 30
 --- !u!4 &1165387737
 Transform:
   m_ObjectHideFlags: 0
@@ -497,6 +499,53 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -42.84885, y: 156.21432, z: 252.44011}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1571370446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1571370448}
+  - component: {fileID: 1571370447}
+  m_Layer: 0
+  m_Name: test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1571370447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571370446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88a6ae4a0b9634f43936a1a7e6ca97da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCBrain
+  SecondsPerGoalEvaluation: 1
+  profile: {fileID: 11400000, guid: 7a5333da906b3cf4b847890d0e2e04eb, type: 2}
+  self: {fileID: 0}
+--- !u!4 &1571370448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571370446}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 76.60491, y: 0.00001, z: 201.07152}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -641,3 +690,4 @@ SceneRoots:
   - {fileID: 1165387737}
   - {fileID: 1003677335}
   - {fileID: 1493256811}
+  - {fileID: 1571370448}

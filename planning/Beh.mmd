@@ -1,0 +1,50 @@
+flowchart LR
+    subgraph Perception
+        p0[Threats]
+        p1[Emergency Calls]
+        p2[Perception]
+    end
+%% ------------------------------------------------
+    subgraph Decision
+        nd0[Calls vs Threats]:::note
+        d1[Priorities]
+        d2[Decision]
+    end
+%% ------------------------------------------------
+    nr0[-passive travel\n-follow target\n-assassin]:::note
+    subgraph Roles[Roles/Tasks]
+        r0
+    end
+%% ------------------------------------------------
+    subgraph Plan
+        npl0[Whats our goal rn?]:::note
+        pl0
+    end
+%% ------------------------------------------------
+    subgraph Action
+        a0
+    end
+%% ------------------------------------------------
+    subgraph Controls
+        c0
+    end
+%% ------------------------------------------------
+    subgraph unassigned
+        steering
+        sailControls
+    end
+%% ------------------------------------------------
+    p0-->p2
+    p1-->p2
+    p2 --> d2
+    nd0 --- d1
+    d1 --> d2
+    r0 --> d2
+    d2 --> pl0
+    pl0-->a0
+    a0-->c0
+
+    nr0 --- Roles
+    classDef note fill : #EC0, color: #000, stroke: #000
+
+    

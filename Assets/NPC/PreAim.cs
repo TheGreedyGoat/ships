@@ -7,13 +7,12 @@ public static class PreAim
         Transform shooter,
         Transform target,
         Vector3 targetVelocity,
-        float bulletSpeed,
-        int iterations
+        float bulletSpeed
     )
     {
         Vector3 futureTargetPos = target.transform.position;
         if (targetVelocity != Vector3.zero)
-            for (int i = 0; i < iterations; i++)
+            for (int i = 0; i < 3; i++)
             {
                 float timeToTarget =
                     Vector3.Distance(futureTargetPos, shooter.position)

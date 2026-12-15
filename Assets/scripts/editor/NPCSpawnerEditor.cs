@@ -15,7 +15,7 @@ public class NPCSpawnerEditor : Editor
         }
         if (GUILayout.Button("Spawn Player Fleet NPC"))
         {
-            new Request<FleetManager>(fm =>
+            new SingleInstanceRequest<FleetManager>(fm =>
             {
                 spawner.SpawnAroundPlayer(fm.PlayerfLeet);
             }).Raise();

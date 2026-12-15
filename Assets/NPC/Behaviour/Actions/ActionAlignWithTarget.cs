@@ -51,21 +51,21 @@ public class ActionAlignWithTarget : NPCAction
     /// <inheritdoc/>
     public override void UpdateState()
     {
-        var targetTransform = target.GetTransform();
-        context.DesiredHeading = targetTransform.forward;
+        // var targetTransform = target.GetTransform();
+        // context.DesiredHeading = targetTransform.forward;
 
-        int rangeCheck = desiredDistance.CheckDistance(
-            self.position,
-            targetTransform.position
-        );
+        // int rangeCheck = desiredDistance.CheckDistance(
+        //     self.position,
+        //     targetTransform.position
+        // );
 
-        if (rangeCheck > 0)
-        {
-            context.ActiveState = OnOutOfRange;
-        }
-        else if (rangeCheck < 0)
-        {
-            context.ActiveState = OnTooClose;
-        }
+        // if (rangeCheck > 0)
+        // {
+        //     context.ActiveState = OnOutOfRange;
+        // }
+        // else if (rangeCheck < 0)
+        // {
+        //     context.ActiveState = OnTooClose;
+        // }
     }
 }
